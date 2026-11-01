@@ -456,7 +456,10 @@ dialog::backdrop { background: rgba(0,0,0,0.7); }
 .ask-msg.wait { color: var(--text-dim); font-style: italic; }
 .ask-msg.err { border-color: rgba(248,113,113,0.5); color: var(--text-dim); }
 .ask-picks { display: flex; flex-direction: column; gap: 4px; align-self: stretch; }
-.ask-picks .qres-desc { -webkit-line-clamp: 3; }
+/* the finder's reasons are its answer: shown in full, not clamped */
+.ask-picks .qres-desc { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.qres-start { font-size: 12.5px; color: var(--text-dim); line-height: 1.45; }
+.qres-start b { color: var(--accent); font-weight: 600; }
 .ask-form { display: flex; gap: 8px; align-items: flex-end; }
 .ask-form textarea {
   flex: 1; min-height: 44px; max-height: 160px; resize: vertical; padding: 10px 12px;
@@ -1448,6 +1451,19 @@ body.app .catnav .fold-all .btn { padding: 3px 9px; font-size: 12px; }
     <button class="btn btn-secondary" id="patreonkeep">Keep it ticked</button>
     <button class="btn btn-secondary" id="patreonrecheck" hidden>I just pledged</button>
     <button class="btn btn-primary" id="patreonsignin" hidden>Sign in with Patreon</button>
+  </div>
+</div></dialog>
+
+<dialog id="pindlg"><div class="dlg">
+  <span class="eyebrow">YOUR SETUP</span>
+  <h3 id="pintitle">Remove from your setup?</h3>
+  <p id="pintext"></p>
+  <p class="dlg-hint" id="pinhint"></p>
+  <div class="dlg-actions">
+    <span class="spacer"></span>
+    <button class="btn btn-quiet" id="pincancel">Cancel</button>
+    <button class="btn btn-secondary" id="pinproject">Only this project</button>
+    <button class="btn btn-primary" id="pinsetup">From my setup</button>
   </div>
 </div></dialog>
 
@@ -14582,6 +14598,69 @@ function fnsBoot() {
   // (installed, will install, will be removed). On a first run every row
   // would say the same thing, so the state chips stay off.
   var reentry = served && (installedNow.length > 0 || placedNow.length > 0);
+  // FOLLOWING (docs/PerToolScope.md): this project follows the machine's
+  // setup on every open (the root's Always Set Up Like Last Time), so
+  // ticking or unticking an installed tool here means one of two things:
+  // a change to my setup, which every following project follows on its
+  // next open, or a change to this project only, a presence pin the
+  // project keeps. The question is asked at the tick; `pins` is what the
+  // project already pinned ('present' | 'absent'), `pinEdits` the answers
+  // given on this page ('follow' clears a pin), posted with the selection
+  // as `presence`. Never asked on a first run or in a project that does
+  // not follow: there, a tick is just a tick.
+  var following = served && reentry && !!window.FNS_FOLLOWING;
+  var pins = (served && window.FNS_PINS) || {};
+  var pinEdits = {};
+  function pinOf(n) {
+    return Object.prototype.hasOwnProperty.call(pinEdits, n) ? pinEdits[n] : (pins[n] || 'follow');
+  }
+  function askPin(n, removing, onCancel) {
+    var d = document.getElementById('pindlg');
+    var p = byName[n];
+    if (!following || !d || !p) return;
+    if (removing && pinOf(n) === 'absent') return;      // already this project's call
+    if (!removing && pinOf(n) === 'present') return;
+    document.getElementById('pintitle').textContent = removing
+      ? 'Remove ' + titleOf(p) + ' from your setup?'
+      : 'Add ' + titleOf(p) + ' to your setup?';
+    document.getElementById('pintext').textContent = removing
+      ? 'This project follows your setup. From my setup takes it out of every project that follows, on their next open. Only this project keeps it in your setup and leaves this project without it.'
+      : 'This project follows your setup. Add to my setup brings it into every project that follows, on their next open. Only this project keeps it here and out of your setup.';
+    document.getElementById('pinhint').textContent = 'The project remembers the answer; the chip on its row in Your setup says which, and Apply makes it so.';
+    document.getElementById('pinsetup').textContent = removing ? 'From my setup' : 'Add to my setup';
+    var answered = false;
+    function done() { try { d.close(); } catch (e) { /* already closed */ } }
+    document.getElementById('pinsetup').onclick = function () {
+      answered = true; done(); pinEdits[n] = 'follow'; render();
+    };
+    document.getElementById('pinproject').onclick = function () {
+      answered = true; done(); pinEdits[n] = removing ? 'absent' : 'present'; render();
+    };
+    document.getElementById('pincancel').onclick = function () { done(); };
+    d.onclose = function () { if (!answered && onCancel) onCancel(); };
+    try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+  }
+  // the chip that says whose decision a tool's presence is, on a row of
+  // Your setup (and on a card once an answer was given)
+  function pinChip(n, state, onCard) {
+    if (!following) return null;
+    var pin = pinOf(n);
+    var edited = Object.prototype.hasOwnProperty.call(pinEdits, n);
+    var c = null;
+    if (state === 'leaving' || state === 'unplaced') {
+      if (pin === 'absent') c = chip('this project only', 'hint');
+      else if (edited) c = chip('from my setup', 'hint');
+    } else if (state === 'picked') {
+      if (pin === 'present') c = chip('this project only', 'hint');
+      else if (!onCard || edited) c = chip('my setup', '');
+    }
+    if (c) c.setAttribute('data-tip', pin === 'present'
+      ? 'Pinned to this project: your setup does not have it, and this project keeps it anyway.'
+      : pin === 'absent'
+        ? 'Pinned out of this project: your setup keeps it, this project goes without.'
+        : 'Part of your setup: every project that follows the setup has it.');
+    return c;
+  }
   // The Place button: a package the catalog flags `placeonce`, and every
   // FNS family member by default (owner decision 2026-09-24: a family op
   // is dropped into networks as often as you like, so it should never have
@@ -15053,6 +15132,20 @@ function fnsBoot() {
           picked.delete(p.name); save(); render();
         });
       }
+      // In a following project the tick is a question: my setup, or only
+      // this project (docs/PerToolScope.md). A tick undone takes its answer
+      // back with it.
+      if (following) {
+        var here = installedNow.indexOf(p.name) >= 0;
+        if (!cb.checked && here) {
+          askPin(p.name, true, function () { picked.add(p.name); save(); render(); });
+        } else if (cb.checked && !here && !lockedPatreon([p.name]).length) {
+          askPin(p.name, false, function () { picked.delete(p.name); save(); render(); });
+        } else {
+          delete pinEdits[p.name];
+          render();
+        }
+      }
     });
 
     var body = document.createElement('div');
@@ -15138,6 +15231,8 @@ function fnsBoot() {
       if (here && wants) chips.appendChild(chip('installed', 'ok'));
       else if (!here && wants && !lockedPatreon([p.name]).length) chips.appendChild(chip('will install', 'up'));
       else if (here && !wants) { chips.appendChild(chip('will be removed', 'err')); el.classList.add('removing'); }
+      var pinc = pinChip(p.name, here && !wants ? 'leaving' : (wants ? 'picked' : ''), true);
+      if (pinc) chips.appendChild(pinc);
     }
     if (p.preview) {
       var pv = chip('preview · only you see this', 'hint');
@@ -15908,10 +16003,14 @@ function fnsBoot() {
   // keeping it needs nothing, because the tick is already made. Built for
   // the embedded Chromium that renders this page inside TouchDesigner: its
   // dialog close event was seen never arriving, so every button acts
-  // directly rather than waiting for one.
+  // directly rather than waiting for one. Once per visit: after the first
+  // answer the Patreon chip and the Waiting for Patreon block say it, and a
+  // modal on every further tick only stands in the way.
+  var patreonAsked = false;
   function askPatreon(names, onUntick) {
     var d = document.getElementById('patreon');
-    if (!d || !names.length) return;
+    if (!d || !names.length || patreonAsked) return;
+    patreonAsked = true;
     var pkgs = names.map(function (n) { return byName[n]; }).filter(Boolean);
     var one = pkgs.length === 1;
     var tier = lowestTier(pkgs);
@@ -16158,6 +16257,11 @@ function fnsBoot() {
     // said whenever the release has a family, so the installer never
     // has to guess (InstallerExt.FamilyWanted)
     if (companions.length) sel.family = familyOn;
+    // the answers to "my setup or only this project", per tool, for the
+    // installer to pin as each tool lands or goes (docs/PerToolScope.md);
+    // only the tools asked about on this page, so an unasked tool keeps
+    // whatever the project pinned before
+    if (following && Object.keys(pinEdits).length) sel.presence = pinEdits;
     return sel;
   }
 
@@ -16439,6 +16543,17 @@ function fnsBoot() {
       ds.className = 'qres-desc';
       ds.textContent = Array.isArray(r.why) ? r.why.join(' · ') : (r.why || p.description);
       body.appendChild(ds);
+    }
+    // the tool finder's "Try it" line: a hotkey or where the tool shows
+    // up, checked against the tool's doc on the server (groundedStart)
+    if (r.start) {
+      var st = document.createElement('span');
+      st.className = 'qres-start';
+      var sl = document.createElement('b');
+      sl.textContent = 'Try it: ';
+      st.appendChild(sl);
+      st.appendChild(document.createTextNode(r.start));
+      body.appendChild(st);
     }
     row.appendChild(body);
     return row;
@@ -16727,12 +16842,52 @@ function fnsBoot() {
    *  picks joins what is already ticked, and Back returns to the list. The
    *  Start card's finder replaces the selection instead, as a starting
    *  point does. */
+  // --- picks from the tool finder: always ADDED, never a replacement ------
+  // The finder's "Use this selection" (from Start or from the catalog) and
+  // a #add=NameA,NameB link (Discord's /findtool answers carry one) both
+  // land here: the names join whatever this browser already has ticked, or
+  // start a selection. `explicit` is the finder's own rows, ticked by the
+  // reader (a Patreon tick there already went through askPatreon); a link
+  // was not, so it follows every starting point's rule (owner, 2026-09-16)
+  // and leaves out what this account cannot install yet, naming it in the
+  // toast instead. Unknown names are dropped; nothing installs from here.
+  var ADD_MAX = 12;
+  function addNamesOf(h) {
+    h = String(h || '');
+    if (h.slice(0, 5).toLowerCase() !== '#add=') return null;
+    var names = [];
+    try { names = decodeURIComponent(h.slice(5)).split(','); } catch (e) { return null; }
+    names = names.map(function (n) { return n.trim(); })
+      .filter(function (n, i, a) { return n && a.indexOf(n) === i; }).slice(0, ADD_MAX);
+    return names.length ? names : null;
+  }
+  function clearAddHash() {
+    try { history.replaceState(null, '', location.pathname + location.search + '#catalog'); } catch (e) { /* sandboxed */ }
+  }
+  function addPicks(names, explicit) {
+    var known = names.filter(function (n) { return pickable(byName[n]); });
+    var take = explicit ? known : autoPick(known);
+    var held = known.filter(function (n) { return take.indexOf(n) === -1; });
+    var fresh = take.filter(function (n) { return !picked.has(n); });
+    take.forEach(function (n) {
+      picked.add(n);
+      if (byName[n].category) setOpen(byName[n].category, true);
+    });
+    sessionFlag('fns.welcomed', true);
+    save(); render();
+    setScreen('catalog');
+    var msg = fresh.length
+      ? fresh.length + (fresh.length === 1 ? ' tool' : ' tools') + ' added from the tool finder: '
+        + fresh.map(titleOfName).join(', ') + '.'
+      : (take.length ? 'Those tools were already ticked.' : 'Nothing to add.');
+    if (held.length) {
+      msg += ' ' + held.map(titleOfName).join(', ') + (held.length === 1 ? ' needs' : ' need')
+        + ' Patreon; tick ' + (held.length === 1 ? 'it' : 'them') + ' to add anyway.';
+    }
+    toast(msg);
+  }
   function askFromCatalog() {
-    askStart(function (names) {
-      names.forEach(function (n) { if (byName[n]) picked.add(n); });
-      save(); render();
-      landOnCatalog();
-    }, function () { setScreen('catalog'); });
+    askStart(function (names) { addPicks(names, true); }, function () { setScreen('catalog'); });
   }
   document.getElementById('askfinder').addEventListener('click', askFromCatalog);
 
@@ -16849,7 +17004,7 @@ function fnsBoot() {
     preQuiz.onclick = function () { quizStart(function (names) { choose(names, null, true); }); };
     var preAsk = document.getElementById('pre-ask');
     preAsk.hidden = !chatReady;
-    preAsk.onclick = function () { askStart(function (names) { choose(names, null, true); }); };
+    preAsk.onclick = function () { askStart(function (names) { addPicks(names, true); }); };
     document.getElementById('pre-all').onclick = function () {
       choose(bulkTools.map(function (p) { return p.name; }));
     };
@@ -18102,6 +18257,8 @@ function fnsBoot() {
     }
   }
   window.addEventListener('hashchange', function () {
+    var more = addNamesOf(location.hash);
+    if (more) { clearAddHash(); addPicks(more, false); return; }
     if (String(location.hash).toLowerCase() === '#ask' && chatReady && curScreen !== 'ask') {
       askFromCatalog();
       return;
@@ -18229,6 +18386,8 @@ function fnsBoot() {
         else if (state === 'placed' && here) chips.appendChild(chip('placed here', 'hint'));
         else if (state === 'placed' && installable(n)) chips.appendChild(chip('will be placed', 'up'));
         else if (state === 'leaving' || state === 'unplaced') chips.appendChild(chip('will be removed', 'err'));
+        var pinc = pinChip(n, state, false);
+        if (pinc) chips.appendChild(pinc);
       } else if (state === 'placed') {
         chips.appendChild(chip('in this project only', 'hint'));
       }
@@ -18246,6 +18405,7 @@ function fnsBoot() {
         act.setAttribute('aria-label', 'Keep ' + titleOf(p));
         act.addEventListener('click', function () {
           if (state === 'unplaced') placing.add(n); else picked.add(n);
+          delete pinEdits[n];          // a removal undone takes its answer back
           save(); render();
         });
       } else {
@@ -18254,6 +18414,11 @@ function fnsBoot() {
         act.addEventListener('click', function () {
           if (state === 'placed') placing.delete(n); else picked.delete(n);
           save(); render();
+          if (state === 'picked' && following && installedNow.indexOf(n) >= 0) {
+            askPin(n, true, function () { picked.add(n); save(); render(); });
+          } else {
+            delete pinEdits[n];
+          }
         });
       }
       act.type = 'button';
@@ -18385,7 +18550,11 @@ function fnsBoot() {
   // and a re-entry on the set; the site and the file land on Start once
   // per browser and on the catalog after, since a visitor comes to
   // browse, with the set one click away on the count.
-  var fromHash = screenOfHash(location.hash);
+  // a #add= link lands on the catalog with its tools added (addPicks), and
+  // the hash is cleared so a reload does not add them twice
+  var addHash = addNamesOf(location.hash);
+  if (addHash) clearAddHash();
+  var fromHash = addHash ? 'catalog' : screenOfHash(location.hash);
   var landing;
   // back where a sign-in reload left off (reloadKeepingPlace); the
   // install step re-plans, so a tool the sign-in unlocked joins the plan
@@ -18409,6 +18578,7 @@ function fnsBoot() {
   } else {
     setScreen(landing, {fromHash: true});
   }
+  if (addHash) addPicks(addHash, false);
   if (resumeInstall) document.getElementById('save').click();
   loadRecommends();
   // A store manifest was served and the installer is checking the bucket

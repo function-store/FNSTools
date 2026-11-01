@@ -697,6 +697,7 @@
   "FNS_ResetPLS": {
    "category": "Project",
    "description": "Reset stateful operators (feedback, cache, timers, counts) across the project, with a pattern-based exception list. Bound to ctrl+0.",
+   "project_data": true,
    "fits": [
     "show",
     "live",
@@ -797,6 +798,7 @@
   "midiMapper": {
    "category": "Control & mapping",
    "description": "Map MIDI controls to parameters, with a learn mode you drive by dropping a parameter on the toolbar button. Mappings are saved into the project folder by design; the tool's own settings roam through config.",
+   "project_data": true,
    "author": {
     "name": "AlphaMoonbase.berlin",
     "url": "https://alphamoonbase.de/"
@@ -812,6 +814,7 @@
   "oscMapper": {
    "category": "Control & mapping",
    "description": "Map OSC messages to parameters. Mappings are saved into the project folder by design.",
+   "project_data": true,
    "author": {
     "name": "AlphaMoonbase.berlin",
     "url": "https://alphamoonbase.de/"
@@ -841,6 +844,7 @@
   "QuickMarks": {
    "category": "Network",
    "description": "Bookmark network locations and jump back to them with Ctrl+number. Your marks show on the network editor: a list in a corner you can click, and a pin at each marked spot. Bookmarks stay project-local by design. Based on Alex Guevara's QuickMarks.",
+   "project_data": true,
    "fits": [
     "network",
     "speed"

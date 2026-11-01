@@ -1454,6 +1454,19 @@ body.app .catnav .fold-all .btn { padding: 3px 9px; font-size: 12px; }
   </div>
 </div></dialog>
 
+<dialog id="pindlg"><div class="dlg">
+  <span class="eyebrow">YOUR SETUP</span>
+  <h3 id="pintitle">Remove from your setup?</h3>
+  <p id="pintext"></p>
+  <p class="dlg-hint" id="pinhint"></p>
+  <div class="dlg-actions">
+    <span class="spacer"></span>
+    <button class="btn btn-quiet" id="pincancel">Cancel</button>
+    <button class="btn btn-secondary" id="pinproject">Only this project</button>
+    <button class="btn btn-primary" id="pinsetup">From my setup</button>
+  </div>
+</div></dialog>
+
 <dialog id="dlwarn"><div class="dlg">
   <span class="eyebrow">SINGLE DOWNLOAD</span>
   <h3>Downloading one tool on its own</h3>
@@ -2276,6 +2289,69 @@ function fnsBoot() {
   // (installed, will install, will be removed). On a first run every row
   // would say the same thing, so the state chips stay off.
   var reentry = served && (installedNow.length > 0 || placedNow.length > 0);
+  // FOLLOWING (docs/PerToolScope.md): this project follows the machine's
+  // setup on every open (the root's Always Set Up Like Last Time), so
+  // ticking or unticking an installed tool here means one of two things:
+  // a change to my setup, which every following project follows on its
+  // next open, or a change to this project only, a presence pin the
+  // project keeps. The question is asked at the tick; `pins` is what the
+  // project already pinned ('present' | 'absent'), `pinEdits` the answers
+  // given on this page ('follow' clears a pin), posted with the selection
+  // as `presence`. Never asked on a first run or in a project that does
+  // not follow: there, a tick is just a tick.
+  var following = served && reentry && !!window.FNS_FOLLOWING;
+  var pins = (served && window.FNS_PINS) || {};
+  var pinEdits = {};
+  function pinOf(n) {
+    return Object.prototype.hasOwnProperty.call(pinEdits, n) ? pinEdits[n] : (pins[n] || 'follow');
+  }
+  function askPin(n, removing, onCancel) {
+    var d = document.getElementById('pindlg');
+    var p = byName[n];
+    if (!following || !d || !p) return;
+    if (removing && pinOf(n) === 'absent') return;      // already this project's call
+    if (!removing && pinOf(n) === 'present') return;
+    document.getElementById('pintitle').textContent = removing
+      ? 'Remove ' + titleOf(p) + ' from your setup?'
+      : 'Add ' + titleOf(p) + ' to your setup?';
+    document.getElementById('pintext').textContent = removing
+      ? 'This project follows your setup. From my setup takes it out of every project that follows, on their next open. Only this project keeps it in your setup and leaves this project without it.'
+      : 'This project follows your setup. Add to my setup brings it into every project that follows, on their next open. Only this project keeps it here and out of your setup.';
+    document.getElementById('pinhint').textContent = 'The project remembers the answer; the chip on its row in Your setup says which, and Apply makes it so.';
+    document.getElementById('pinsetup').textContent = removing ? 'From my setup' : 'Add to my setup';
+    var answered = false;
+    function done() { try { d.close(); } catch (e) { /* already closed */ } }
+    document.getElementById('pinsetup').onclick = function () {
+      answered = true; done(); pinEdits[n] = 'follow'; render();
+    };
+    document.getElementById('pinproject').onclick = function () {
+      answered = true; done(); pinEdits[n] = removing ? 'absent' : 'present'; render();
+    };
+    document.getElementById('pincancel').onclick = function () { done(); };
+    d.onclose = function () { if (!answered && onCancel) onCancel(); };
+    try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+  }
+  // the chip that says whose decision a tool's presence is, on a row of
+  // Your setup (and on a card once an answer was given)
+  function pinChip(n, state, onCard) {
+    if (!following) return null;
+    var pin = pinOf(n);
+    var edited = Object.prototype.hasOwnProperty.call(pinEdits, n);
+    var c = null;
+    if (state === 'leaving' || state === 'unplaced') {
+      if (pin === 'absent') c = chip('this project only', 'hint');
+      else if (edited) c = chip('from my setup', 'hint');
+    } else if (state === 'picked') {
+      if (pin === 'present') c = chip('this project only', 'hint');
+      else if (!onCard || edited) c = chip('my setup', '');
+    }
+    if (c) c.setAttribute('data-tip', pin === 'present'
+      ? 'Pinned to this project: your setup does not have it, and this project keeps it anyway.'
+      : pin === 'absent'
+        ? 'Pinned out of this project: your setup keeps it, this project goes without.'
+        : 'Part of your setup: every project that follows the setup has it.');
+    return c;
+  }
   // The Place button: a package the catalog flags `placeonce`, and every
   // FNS family member by default (owner decision 2026-09-24: a family op
   // is dropped into networks as often as you like, so it should never have
@@ -2747,6 +2823,20 @@ function fnsBoot() {
           picked.delete(p.name); save(); render();
         });
       }
+      // In a following project the tick is a question: my setup, or only
+      // this project (docs/PerToolScope.md). A tick undone takes its answer
+      // back with it.
+      if (following) {
+        var here = installedNow.indexOf(p.name) >= 0;
+        if (!cb.checked && here) {
+          askPin(p.name, true, function () { picked.add(p.name); save(); render(); });
+        } else if (cb.checked && !here && !lockedPatreon([p.name]).length) {
+          askPin(p.name, false, function () { picked.delete(p.name); save(); render(); });
+        } else {
+          delete pinEdits[p.name];
+          render();
+        }
+      }
     });
 
     var body = document.createElement('div');
@@ -2832,6 +2922,8 @@ function fnsBoot() {
       if (here && wants) chips.appendChild(chip('installed', 'ok'));
       else if (!here && wants && !lockedPatreon([p.name]).length) chips.appendChild(chip('will install', 'up'));
       else if (here && !wants) { chips.appendChild(chip('will be removed', 'err')); el.classList.add('removing'); }
+      var pinc = pinChip(p.name, here && !wants ? 'leaving' : (wants ? 'picked' : ''), true);
+      if (pinc) chips.appendChild(pinc);
     }
     if (p.preview) {
       var pv = chip('preview · only you see this', 'hint');
@@ -3602,10 +3694,14 @@ function fnsBoot() {
   // keeping it needs nothing, because the tick is already made. Built for
   // the embedded Chromium that renders this page inside TouchDesigner: its
   // dialog close event was seen never arriving, so every button acts
-  // directly rather than waiting for one.
+  // directly rather than waiting for one. Once per visit: after the first
+  // answer the Patreon chip and the Waiting for Patreon block say it, and a
+  // modal on every further tick only stands in the way.
+  var patreonAsked = false;
   function askPatreon(names, onUntick) {
     var d = document.getElementById('patreon');
-    if (!d || !names.length) return;
+    if (!d || !names.length || patreonAsked) return;
+    patreonAsked = true;
     var pkgs = names.map(function (n) { return byName[n]; }).filter(Boolean);
     var one = pkgs.length === 1;
     var tier = lowestTier(pkgs);
@@ -3852,6 +3948,11 @@ function fnsBoot() {
     // said whenever the release has a family, so the installer never
     // has to guess (InstallerExt.FamilyWanted)
     if (companions.length) sel.family = familyOn;
+    // the answers to "my setup or only this project", per tool, for the
+    // installer to pin as each tool lands or goes (docs/PerToolScope.md);
+    // only the tools asked about on this page, so an unasked tool keeps
+    // whatever the project pinned before
+    if (following && Object.keys(pinEdits).length) sel.presence = pinEdits;
     return sel;
   }
 
@@ -5976,6 +6077,8 @@ function fnsBoot() {
         else if (state === 'placed' && here) chips.appendChild(chip('placed here', 'hint'));
         else if (state === 'placed' && installable(n)) chips.appendChild(chip('will be placed', 'up'));
         else if (state === 'leaving' || state === 'unplaced') chips.appendChild(chip('will be removed', 'err'));
+        var pinc = pinChip(n, state, false);
+        if (pinc) chips.appendChild(pinc);
       } else if (state === 'placed') {
         chips.appendChild(chip('in this project only', 'hint'));
       }
@@ -5993,6 +6096,7 @@ function fnsBoot() {
         act.setAttribute('aria-label', 'Keep ' + titleOf(p));
         act.addEventListener('click', function () {
           if (state === 'unplaced') placing.add(n); else picked.add(n);
+          delete pinEdits[n];          // a removal undone takes its answer back
           save(); render();
         });
       } else {
@@ -6001,6 +6105,11 @@ function fnsBoot() {
         act.addEventListener('click', function () {
           if (state === 'placed') placing.delete(n); else picked.delete(n);
           save(); render();
+          if (state === 'picked' && following && installedNow.indexOf(n) >= 0) {
+            askPin(n, true, function () { picked.add(n); save(); render(); });
+          } else {
+            delete pinEdits[n];
+          }
         });
       }
       act.type = 'button';
