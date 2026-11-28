@@ -139,7 +139,7 @@
       "name": "TDX Launcher Ultra",
       "author": "Function Store",
       "author_url": "https://www.functionstore.xyz/link-in-bio",
-      "url": "https://launcher.functionstore.xyz",
+      "url": "https://launcher.functionstore.tools",
       "description": "a project launcher for TouchDesigner, for Windows and macOS, with an FNSTools tab that installs the toolkit into a running session",
       "date": "2026-10-24",
       "ours": true

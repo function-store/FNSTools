@@ -316,7 +316,7 @@ TouchDesigner's built-in commands show `built-in` in the Context cell.
 ### Where your choices are kept
 
 Stars, hidden commands and presets are keyed by tool name and command id, the
-same identity [TDX Launcher Ultra](https://launcher.functionstore.xyz) uses, so
+same identity [TDX Launcher Ultra](https://launcher.functionstore.tools) uses, so
 they survive a tool moving in the network. They live in one machine-wide file
 that this palette and the launcher both read and write: a star in one is a
 star in the other, in every project on the machine, whatever config scope the
@@ -361,7 +361,7 @@ tools declare their commands there without knowing this palette exists.
 | **CommandPalette** (this page) | A consumer inside TouchDesigner: a hotkey, a ranked list, Enter runs the command | Installed like any tool |
 | [CommandRegistry](/docs/fns-commandregistry/) | Collects every command tools declare, plus TouchDesigner's own, and serves one list to whatever can run them | A core package promoted to `/sys`, installed with the toolkit's core; the launcher's companion carries the same copy |
 | [CommandKit](/docs/fns-commandkit/) | Lets any component of your own publish commands: mark a method, or declare a spec | A direct child of that component. FNS tools carry the same module in their ExtUtils and announce themselves, so they never need the kit |
-| [TDX Launcher Ultra](https://launcher.functionstore.xyz) | The other consumer, outside TouchDesigner: its tray palette lists the same commands under `>` and `?` and runs them in the session you summoned it over | A separate desktop app with its own releases |
+| [TDX Launcher Ultra](https://launcher.functionstore.tools) | The other consumer, outside TouchDesigner: its tray palette lists the same commands under `>` and `?` and runs them in the session you summoned it over | A separate desktop app with its own releases |
 
 Without the registry the palette still opens and still places TouchDesigner's
 palette components, with no tool commands to list. A component of your own

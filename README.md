@@ -92,7 +92,7 @@ Huge thanks to the contributors:
 Some links of mostly free tools/resources:
 
 - [Olib](https://td-olib.org/) by Wieland Hilker (Alphamoonbase.berlin): the de-facto free TD .tox marketplace
-- [TDX Launcher Ultra](https://launcher.functionstore.xyz): a free desktop launcher for Windows and macOS that opens each project in the TouchDesigner build it needs, with a quick-launch palette that runs your FNSTools commands. It grew out of Lucas Morgan's [TD-Launcher](https://github.com/EnviralDesign/TD-Launcher/).
+- [TDX Launcher Ultra](https://launcher.functionstore.tools): a free desktop launcher for Windows and macOS that opens each project in the TouchDesigner build it needs, with a quick-launch palette that runs your FNSTools commands. It grew out of Lucas Morgan's [TD-Launcher](https://github.com/EnviralDesign/TD-Launcher/).
 
 # License
 

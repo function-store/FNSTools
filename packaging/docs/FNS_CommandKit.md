@@ -67,7 +67,7 @@ depend on one, or to break for someone who has never installed it.
 
 CommandKit puts your component's commands in every palette that serves the
 command registry, the [CommandPalette](/docs/fns-commandpalette/) inside
-TouchDesigner and [TDX Launcher Ultra](https://launcher.functionstore.xyz)'s
+TouchDesigner and [TDX Launcher Ultra](https://launcher.functionstore.tools)'s
 (`>` / `?` in both), without your component having to know anything about
 the registry. Drop this COMP inside your component, mark the methods you want
 exposed, and they show up.
@@ -105,7 +105,7 @@ carries the kit.
 | **CommandKit** (this page) | Lets any component publish commands: mark a method, or declare a spec | A direct child of your own component. FNS tools carry the same module in their ExtUtils and announce themselves, so they never need the kit |
 | [CommandRegistry](/docs/fns-commandregistry/) | Collects every command tools declare, plus TouchDesigner's own, and serves one list to whatever can run them | A core package promoted to `/sys`, installed with the toolkit's core; the launcher's companion carries the same copy |
 | [CommandPalette](/docs/fns-commandpalette/) | A consumer inside TouchDesigner: a hotkey, a ranked list, Enter runs the command | Installed like any tool |
-| [TDX Launcher Ultra](https://launcher.functionstore.xyz) | A consumer outside TouchDesigner: its tray palette lists the same commands under `>` and `?` and runs them in the session you summoned it over | A separate desktop app with its own releases |
+| [TDX Launcher Ultra](https://launcher.functionstore.tools) | A consumer outside TouchDesigner: its tray palette lists the same commands under `>` and `?` and runs them in the session you summoned it over | A separate desktop app with its own releases |
 
 Your component talks to the registry only, through this kit, and only when
 one is present. The consumers read from the registry, so a command you
