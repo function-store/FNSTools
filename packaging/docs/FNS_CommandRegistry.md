@@ -75,7 +75,7 @@ command and forgets about it. The registry finds those tools, reads their
 commands out of the live class by reflection, validates them, and serves one
 flat list to whatever is present to run them: the
 [CommandPalette](/docs/fns-commandpalette/) inside TouchDesigner and the tray
-palette of [TDX Launcher Ultra](https://launcher.functionstore.xyz). It adds
+palette of [TDX Launcher Ultra](https://launcher.functionstore.tools). It adds
 TouchDesigner's own actions to that list, so there is something to run even
 in a project with no other tool.
 
@@ -109,7 +109,7 @@ the other.
 | **CommandRegistry** (this page) | Collects every command tools declare, plus TouchDesigner's own, and serves one list to whatever can run them | A core package promoted to `/sys`, installed with the toolkit's core; the launcher's companion carries the same copy |
 | [CommandKit](/docs/fns-commandkit/) | Lets any component publish commands: mark a method, or declare a spec | A direct child of your own component. FNS tools carry the same module in their ExtUtils and announce themselves, so they never need the kit |
 | [CommandPalette](/docs/fns-commandpalette/) | A consumer inside TouchDesigner: a hotkey, a ranked list, Enter runs the command | Installed like any tool |
-| [TDX Launcher Ultra](https://launcher.functionstore.xyz) | A consumer outside TouchDesigner: its tray palette lists the same commands under `>` and `?` and runs them in the session you summoned it over | A separate desktop app with its own releases |
+| [TDX Launcher Ultra](https://launcher.functionstore.tools) | A consumer outside TouchDesigner: its tray palette lists the same commands under `>` and `?` and runs them in the session you summoned it over | A separate desktop app with its own releases |
 
 A project can hold any subset. A tool alone announces into nothing and
 works as before; the registry alone serves the built-ins to nobody; a palette

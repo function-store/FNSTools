@@ -1,7 +1,8 @@
 // Offline checks for the tool finder's per-person limit (api/_lib/limit.js)
 // against an in-memory stand-in for Redis. node tools/test-limit.mjs
 import assert from 'node:assert/strict';
-import { take, keyOf, limits, whenAgain, ipOf } from '../api/_lib/limit.js';
+import { take, keyOf, limits, whenAgain, ipOf, heartbeat, HEARTBEAT_KEY } from '../api/_lib/limit.js';
+import { isAuthorized } from '../api/heartbeat.js';
 
 let failed = 0;
 async function check(name, fn) {
@@ -18,6 +19,10 @@ function fakeRedis(now = () => Date.now()) {
   };
   return {
     store,
+    async set(k, val, o) {
+      store.set(k, { n: val, until: now() + o.expiration.value * 1000 });
+      return 'OK';
+    },
     multi() {
       const ops = [];
       const m = {
@@ -106,5 +111,27 @@ await check('whenAgain and ipOf', () => {
   assert.equal(ipOf(new Request('https://x/', { headers: { 'x-real-ip': '198.51.100.8' } })), '198.51.100.8');
 });
 
-console.log(failed ? `\n${failed} failed` : '\nall passed');
+await check('heartbeat writes one expiring key, and reports a missing or broken store', async () => {
+  const redis = fakeRedis();
+  const r = await heartbeat({ redis, now: () => new Date('2026-11-11T09:17:00Z') });
+  assert.deepEqual(r, { ok: true, at: '2026-11-11T09:17:00.000Z' });
+  assert.deepEqual([...redis.store.keys()], [HEARTBEAT_KEY]);
+  assert.equal(redis.store.get(HEARTBEAT_KEY).until - Date.now() > 86400 * 1000, true);
+  const saved = process.env.REDIS_URL;
+  delete process.env.REDIS_URL;
+  assert.equal((await heartbeat()).ok, false);
+  if (saved !== undefined) process.env.REDIS_URL = saved;
+  const broken = { async set() { throw new Error('down'); } };
+  assert.deepEqual(await heartbeat({ redis: broken }), { ok: false, error: 'down' });
+});
+
+await check('the heartbeat route checks CRON_SECRET only when it is set', () => {
+  const req = (auth) => new Request('https://x/api/heartbeat', { headers: auth ? { authorization: auth } : {} });
+  assert.equal(isAuthorized(req(), {}), true);
+  assert.equal(isAuthorized(req(), { CRON_SECRET: 's' }), false);
+  assert.equal(isAuthorized(req('Bearer nope'), { CRON_SECRET: 's' }), false);
+  assert.equal(isAuthorized(req('Bearer s'), { CRON_SECRET: 's' }), true);
+});
+
+console.log(failed ?`\n${failed} failed` : '\nall passed');
 process.exit(failed ? 1 : 0);

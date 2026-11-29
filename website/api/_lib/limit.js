@@ -91,6 +91,32 @@ export async function take(kind, id, { redis, env = process.env } = {}) {
   }
 }
 
+export const HEARTBEAT_KEY = 'finder:heartbeat';
+
+/**
+ * Writes one short-lived key so the free Redis Cloud database counts as
+ * active: Redis Cloud deletes a free database after a stretch with no
+ * activity, and the finder alone can go days without a question. Run daily by
+ * the Vercel cron in vercel.json (api/heartbeat.js). The key holds only the
+ * time and expires after two days. Returns {ok, at} or {ok: false, error}.
+ */
+export async function heartbeat({ redis, now = () => new Date() } = {}) {
+  let r;
+  try {
+    r = redis || (await client());
+  } catch (e) {
+    return { ok: false, error: `unreachable: ${e && e.message}` };
+  }
+  if (!r) return { ok: false, error: 'REDIS_URL not configured' };
+  const at = now().toISOString();
+  try {
+    await r.set(HEARTBEAT_KEY, at, { expiration: { type: 'EX', value: 2 * 86400 } });
+    return { ok: true, at };
+  } catch (e) {
+    return { ok: false, error: e && e.message };
+  }
+}
+
 /** "in 12 minutes", "in 3 hours": when the limit lifts. */
 export function whenAgain(seconds) {
   const m = Math.ceil(seconds / 60);

@@ -27,7 +27,7 @@
    "name": "TDX Launcher Ultra",
    "kind": "Desktop app · Windows & macOS",
    "pitch": "Find the project, get the build it needs, go. Global quick-launch palette that runs your FNSTools commands, phone and browser control of a running session, git and backup panels, and a companion COMP inside TouchDesigner.",
-   "url": "https://launcher.functionstore.xyz",
+   "url": "https://launcher.functionstore.tools",
    "access": "Free"
   },
   {
@@ -36,6 +36,13 @@
    "pitch": "MIDI controller mapping without the wiring: multiple devices, banks, Smart Learn, button actions, 14-bit controls. Pro adds smoothing, pickup mode and easing curves.",
    "url": "https://tdxmap.functionstore.xyz",
    "access": "14-day Pro trial · Base and Pro with a membership or a licence key"
+  },
+  {
+   "name": "TDXCardio",
+   "kind": "Desktop app · Windows & macOS",
+   "pitch": "A heartbeat watchdog for shows: launches the project, then restarts it on a crash, a freeze or poor fps, with a screenshot, a log entry and an optional email each time. Hold for long loads, graceful restarts, several projects per machine.",
+   "url": "https://cardio.functionstore.tools",
+   "access": "Free · MIT licensed"
   }
  ]
 }

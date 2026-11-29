@@ -4,11 +4,16 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": ".",
+  "crons": [
+    { "path": "/api/heartbeat", "schedule": "17 9 * * *" }
+  ],
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
     { "source": "/plus", "destination": "/patreon/", "permanent": true },
-    { "source": "/plus/", "destination": "/patreon/", "permanent": true }
+    { "source": "/plus/", "destination": "/patreon/", "permanent": true },
+    { "source": "/docs/slideshow", "destination": "/docs/mediaplayer/", "permanent": true },
+    { "source": "/docs/slideshow/", "destination": "/docs/mediaplayer/", "permanent": true }
   ],
   "rewrites": [
     {

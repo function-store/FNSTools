@@ -1,6 +1,6 @@
 ---
-package: SlideShow
-summary: 'A slideshow of a folder of images and movies: timed or stepped with next and previous, in order or random, moving on when a movie ends, with a crossfade between slides and a fitted output resolution.'
+package: MediaPlayer
+summary: 'A media player for a folder of images and movies: timed or stepped with next and previous, in order or random, moving on when a movie ends, with a crossfade between items and a fitted output resolution.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -42,14 +42,14 @@ them, a timer to step through, a second Movie File In and a Cross TOP for the
 fade, and a Fit TOP so every picture lands at the same size. Movies bring their
 own rules on top: start from the beginning, move on when they end.
 
-SlideShow is all of that in one node. Point it at a folder of images and movies
+MediaPlayer is all of that in one node. Point it at a folder of images and movies
 and it plays them, timed or stepped, in order or shuffled, with a crossfade
 between slides. It is a quick way to fill a lobby screen, a backdrop between
 sets, or the second output while you work on the first.
 
 ## How to use it
 
-1. Create it from the **FNS** tab of the OP Create dialog. It starts on
+1. Create it from the **FNS** tab of the OP Create dialog, as **Media Player**. It starts on
    TouchDesigner's own sample movies, so it shows something the moment it is
    placed.
 2. Set **Folder** to your own folder. Every slide is fitted to **Res**, 1920 by
@@ -76,3 +76,27 @@ their own lengths. Period still applies to stills and to movies longer than it.
 ## Output
 
 - **out1** (TOP): the current slide, crossfading into the next.
+
+## Reading what it plays
+
+Another component can ask a Media Player what it plays without reaching
+inside it:
+
+- **Number of Files** (`Numfiles`): how many images and movies **Folder**
+  holds. It follows the folder, so an expression or a Parameter Execute DAT
+  that reads it hears every change.
+- **`Files()`**: the full paths of those files, in the order **Select**
+  counts them, so `Files()[n]` is what shows when Select is `n`.
+
+```python
+player = op('mediaPlayer1')
+print(player.par.Numfiles.eval(), player.Files())
+player.par.Select = 2      # show the third file
+```
+
+## Formerly SlideShow
+
+Until November 2026 this tool was called SlideShow. Its parameters kept
+their names, so a project that drives a SlideShow by parameter drives a
+Media Player the same way. A SlideShow already placed in a saved project
+keeps working as it is.
