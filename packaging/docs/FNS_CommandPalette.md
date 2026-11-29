@@ -29,6 +29,7 @@ local_keys:
   - Alt+S
   - Alt+Up
   - Alt+Down
+  - Ctrl+K
 feature_list:
   - name: Find any command on one key
     anchor: how-to-use-it
@@ -121,6 +122,9 @@ Once the palette is part of your day:
   have run before.
 - To turn a command and its values into a single row, save it as a preset with
   `Alt+S`.
+- To put a command or a preset on a Stream Deck key, select it, press
+  `Ctrl+K` and then press the key. This needs
+  [StreamDeck](/docs/fns-streamdeck/) in the project.
 - Right-click a row for its menu: Run, Star or Unstar, Hide (Delete preset on a
   preset) and, with [RadialMenu](/docs/fns-radialmenu/) installed, Add to
   radial menu, which puts the command in the first empty slot of the radial

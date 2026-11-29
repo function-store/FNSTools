@@ -6,6 +6,8 @@ features:
     anchor: why-use-it
   - name: How to use it
     anchor: how-to-use-it
+  - name: One command per slot
+    anchor: one-command-per-slot
   - name: Seeing your marks
     anchor: seeing-your-marks
 feature_list:
@@ -24,6 +26,12 @@ feature_list:
   - name: Name and clear marks from quick-launch
     anchor: how-to-use-it
     does: 'Store, jump to, name, list and clear marks from quick-launch, including slots past the first ten.'
+  - name: A command per slot
+    anchor: one-command-per-slot
+    does: 'Go to quickmark 3 and Store quickmark 3 are commands of their own, for each slot 1 to 9, ready for a favourite or a Stream Deck key.'
+  - name: Stream Deck keys
+    anchor: one-command-per-slot
+    does: 'With StreamDeck in the project, an FNS QuickMark key jumps to its slot on a tap and stores the network on screen in it on a hold.'
   - name: List marks in a corner
     anchor: seeing-your-marks
     does: 'A corner list shows each mark by number and name and highlights the one you are in; click to jump, right-click to rename.'
@@ -54,7 +62,7 @@ QuickMarks by [Alex Guevara](https://alex-guevara.com).
 - **Jump** back to it: `Ctrl+{number}`.
 - **Remove** it: `Ctrl+Alt+Shift+{number}` (`Option` instead of `Alt` on macOS).
 
-`{number}` is `0` to `9`. A setup that works well: `1` on the output chain,
+`{number}` is `1` to `9`, and `Ctrl+0` jumps to slot 0. A setup that works well: `1` on the output chain,
 `2` on whatever you are building right now, `3` on the control panel. After a
 day it is muscle memory.
 
@@ -68,6 +76,27 @@ way, switch **Active** off. QuickMarks goes quiet and your marks are kept.
 Everything is also in quick-launch: **Store quickmark**, **Go to quickmark**,
 **Name quickmark**, **List quickmarks** and **Clear quickmark**. Quick-launch
 also reaches slots past the first ten, which have no key.
+
+## One command per slot
+
+Slots 1 to 9 each have a **Go to quickmark** and a **Store quickmark** command
+of their own (**Go to quickmark 3**, **Store quickmark 3**), so a slot can be a
+favourite in the command palette or sit on a Stream Deck key with no number to
+type. Each shows the name of the mark in its slot. Going to an empty slot says
+so in the palette footer and changes nothing.
+
+With [StreamDeck](/docs/fns-streamdeck/) in the project, the Stream Deck app
+lists **FNS QuickMark** beside FNS Command. Put one on a key and pick its slot
+in the key's settings:
+
+- **Tap** the key to jump to the mark.
+- **Hold** it for half a second to store the network on screen in that slot,
+  replacing what it held. The key confirms with a tick.
+
+The key shows the slot number and the mark's name, or *empty*.
+
+A mark you store again takes the name of its new network, unless you gave it a
+name of your own, which is kept.
 
 ## Seeing your marks
 

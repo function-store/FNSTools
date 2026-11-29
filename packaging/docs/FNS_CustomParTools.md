@@ -40,6 +40,9 @@ feature_list:
   - name: Promote the hovered parameter
     anchor: quickparcustom
     does: '`Alt+X` promotes the parameter under the mouse and `Alt+\` opens it in the Component Editor, with nothing to select or drag.'
+  - name: Default and range from the hovered value
+    anchor: default-and-range-of-the-hovered-parameter
+    does: 'Commands make the hovered custom parameter''s current value its default, slider end or clamp limit, and reset any hovered parameter, ready for a palette favourite or a Stream Deck key.'
   - name: Clear dangling binds and expressions
     anchor: other-button-actions
     does: 'Switches parameters with a dangling bind or a failing expression back to constant and clears script errors, on the selected COMP and its immediate children.'
@@ -244,6 +247,27 @@ step, and a parameter driven by an export is left alone.
 All four keys can be rebound on the Custom page of QuickParCustom and are listed
 in [HotkeyManager](/docs/fns-hotkeymanager/). Its **Active** switch, also reached
 as **Toggle QuickParCustom** in quick-launch, turns the whole thing off.
+
+### Default and range of the hovered parameter
+
+Six commands act on the parameter under the mouse. Set the value with the
+slider, then run one from the palette or press its Stream Deck key:
+
+| Command | Does |
+|---|---|
+| **Reset hovered par** | Puts it back to its default, its default mode included: a parameter whose default is an expression or a bind gets that back |
+| **Set hovered par default** | Makes its current state the default: a value, or the expression or bind it is in, so a reset brings back exactly this |
+| **Set hovered par slider min** | Starts the slider at the current value |
+| **Set hovered par slider max** | Ends the slider at the current value |
+| **Set hovered par clamp min** | Clamps it so it never goes below the current value |
+| **Set hovered par clamp max** | Clamps it so it never goes above the current value |
+
+The slider ends only change what the slider shows; a typed value can still go
+past them. The clamp limits hold it. Hovering a group such as an RGB or XYZ
+parameter acts on every member, each with its own value. Default, slider and
+clamp exist on custom parameters only, so a built-in parameter gets a message;
+**Reset hovered par** works on any parameter. A parameter exported from a CHOP
+cannot have its export made a default. Each command is one undo step.
 
 QuickParCustom was a separate package until 2026-08-24. It always needed
 CustomParTools to do the promoting, so it now ships inside it.

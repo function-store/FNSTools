@@ -25,6 +25,7 @@
  "categories": [
   "Core",
   "Interface",
+  "Commands",
   "Network",
   "Parameters",
   "Project",
@@ -46,6 +47,11 @@
   "Interface": {
    "glyph": "▦",
    "pitch": "The window, the menus, the dialogs and the keys.",
+   "group": "Working in TouchDesigner"
+  },
+  "Commands": {
+   "glyph": "⌘",
+   "pitch": "Find and run any tool's actions, and publish your own.",
    "group": "Working in TouchDesigner"
   },
   "Network": {
@@ -393,7 +399,7 @@
    ]
   },
   "FNS_CommandKit": {
-   "category": "Developer",
+   "category": "Commands",
    "description": "Drop-in kit that lets ANY component publish quick-launch commands to the in-TouchDesigner command palette and the TDX launcher: decorate a promoted method, or declare a spec. Guarded: with no registry in the session nothing happens and nothing errors.",
    "fits": [
     "dev",
@@ -401,7 +407,7 @@
    ]
   },
   "FNS_CommandPalette": {
-   "category": "Interface",
+   "category": "Commands",
    "description": "A command palette inside TouchDesigner: every command your FNS tools declare and TouchDesigner's own palette components in one ranked list, opened with a hotkey and aware of what you are looking at. Manage favourites and hidden commands from its tab in Hub.",
    "fits": [
     "speed",
@@ -697,6 +703,7 @@
   "FNS_ResetPLS": {
    "category": "Project",
    "description": "Reset stateful operators (feedback, cache, timers, counts) across the project, with a pattern-based exception list. Bound to ctrl+0.",
+   "project_data": true,
    "fits": [
     "show",
     "live",
@@ -797,6 +804,7 @@
   "midiMapper": {
    "category": "Control & mapping",
    "description": "Map MIDI controls to parameters, with a learn mode you drive by dropping a parameter on the toolbar button. Mappings are saved into the project folder by design; the tool's own settings roam through config.",
+   "project_data": true,
    "author": {
     "name": "AlphaMoonbase.berlin",
     "url": "https://alphamoonbase.de/"
@@ -812,6 +820,7 @@
   "oscMapper": {
    "category": "Control & mapping",
    "description": "Map OSC messages to parameters. Mappings are saved into the project folder by design.",
+   "project_data": true,
    "author": {
     "name": "AlphaMoonbase.berlin",
     "url": "https://alphamoonbase.de/"
@@ -841,6 +850,7 @@
   "QuickMarks": {
    "category": "Network",
    "description": "Bookmark network locations and jump back to them with Ctrl+number. Your marks show on the network editor: a list in a corner you can click, and a pin at each marked spot. Bookmarks stay project-local by design. Based on Alex Guevara's QuickMarks.",
+   "project_data": true,
    "fits": [
     "network",
     "speed"
@@ -866,7 +876,7 @@
    "preview": true
   },
   "FNS_RadialMenu": {
-   "category": "Interface",
+   "category": "Commands",
    "description": "A ring of slots around the mouse in the network editor, opened with a hotkey. Each slot runs one of your FNS commands or calls your own Python callback, acting on the operator you point at or the selection. Fill and rearrange the slots in the wheel itself: click an empty slot to pick a command, Ctrl+click to reassign, Shift+click to swap, right-click to rename or clear.",
    "fits": [
     "speed",
@@ -1189,6 +1199,58 @@
    "access": "8291595",
    "placement": "none"
   },
+  "PixelSort": {
+   "category": "Visual",
+   "description": "A GPU pixel sorter: runs of pixels are picked by brightness, hue, edges, a mask or motion and sorted along straight lines, circles, spokes or a flow field, with cross sorting, per channel streaks, a mirror mode, a morph into a second image and presets.",
+   "placement": "none",
+   "fits": [
+    "art",
+    "visual",
+    "live",
+    "show"
+   ],
+   "access": "8291595",
+   "preview": true
+  },
+  "Toon": {
+   "category": "Visual",
+   "description": "A cel shader for any picture: colour is cut into flat tone bands and inked along picture edges or a render's depth, with a Kuwahara simplify for video and photos, and presets from comic to pastel.",
+   "placement": "none",
+   "fits": [
+    "art",
+    "visual",
+    "live",
+    "show"
+   ],
+   "access": "8291595",
+   "preview": true
+  },
+  "Datamosh": {
+   "category": "Visual",
+   "description": "A broken video stream on any TOP: macroblocks are pushed along the motion and never redrawn where things move, with the motion found in the picture or read from a map, block size, chroma bleed, keyframes and presets.",
+   "placement": "none",
+   "fits": [
+    "art",
+    "visual",
+    "live",
+    "show"
+   ],
+   "access": "8291595",
+   "preview": true
+  },
+  "FrequencyMod": {
+   "category": "Visual",
+   "description": "Video synth frequency modulation on any TOP: a picture bends stripes along every scanline, bunching them where it is bright, with an oscillator, rings and spokes, coarse rasters, line jitter and presets.",
+   "placement": "none",
+   "fits": [
+    "art",
+    "visual",
+    "live",
+    "show"
+   ],
+   "access": "8291595",
+   "preview": true
+  },
   "ColorGenPro": {
    "category": "Visual",
    "description": "A cosine palette generator in GLSL: the full coefficient set per channel, an RGB and D mode, blackout and soft regions, and a lookup ramp as a second output.",
@@ -1307,9 +1369,9 @@
    ],
    "access": "8323905"
   },
-  "SlideShow": {
+  "MediaPlayer": {
    "category": "Show & output",
-   "description": "A slideshow of a folder of images and movies: timed or stepped with next and previous, in order or random, moving on when a movie ends, with a crossfade between slides and a fitted output resolution.",
+   "description": "A media player for a folder of images and movies: timed or stepped with next and previous, in order or random, moving on when a movie ends, with a crossfade between items and a fitted output resolution.",
    "placement": "none",
    "fits": [
     "show",
@@ -1394,6 +1456,38 @@
    "description": "A prank in a tox. One pulse swaps the desktop wallpaper for the TouchDesigner banana and keeps the old one safe, another puts it back, and a toggle quacks on every mouse click.",
    "preview": true,
    "placement": "pane"
+  },
+  "FNS_ProjectCommands": {
+   "category": "Commands",
+   "description": "Turns your project's own scripts into commands: select a Text DAT, a COMP of scripts or a component with an extension and run Make Project Command, and they list in the command palette, ready for a Stream Deck key. Everything stays in your network and saves with the .toe.",
+   "fits": [
+    "speed",
+    "dev"
+   ],
+   "access": "free"
+  },
+  "FNS_StreamDeck": {
+   "category": "Commands",
+   "description": "Runs FNS commands and command palette presets from Elgato Stream Deck keys, with on/off state and a colour per tool shown on the key. Bind a key from the palette with Ctrl+K. Needs the FNSTools plugin for Stream Deck, a free download from its page.",
+   "fits": [
+    "speed",
+    "live",
+    "show"
+   ],
+   "nopick": true,
+   "access": "8323905",
+   "preview": true
+  },
+  "FNS_Portal": {
+   "category": "Network",
+   "description": "A node you step into to get somewhere else. Point a portal at an operator or a component, and entering it in a network editor opens that network with the view homed on the target. Drop one wherever you keep wanting to jump across a large project.",
+   "placement": "none",
+   "fits": [
+    "network",
+    "speed"
+   ],
+   "access": "8323905",
+   "preview": true
   }
  }
 }

@@ -59,7 +59,7 @@ swings to the side you swiped to.
      time reacts faster, a longer one is steadier.
 5. Use the channels for anything that should react to the direction of motion
    as well as its amount: paging through a
-   [SlideShow](/docs/slideshow/) with a gesture, or steering a scene from a
+   [MediaPlayer](/docs/mediaplayer/) with a gesture, or steering a scene from a
    crowd.
 
 ## Inputs and output

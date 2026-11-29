@@ -6,6 +6,8 @@ features:
     anchor: why-use-it
   - name: How to use it
     anchor: how-to-use-it
+  - name: Drawing without an input
+    anchor: drawing-without-an-input
   - name: Keeping the mask
     anchor: keeping-the-mask
   - name: Inputs and outputs
@@ -14,6 +16,9 @@ feature_list:
   - name: Paint and erase on the image
     anchor: how-to-use-it
     does: 'Paint on the input image with the left button and erase with the right; the panel follows the input''s aspect.'
+  - name: Draw without an input
+    anchor: drawing-without-an-input
+    does: 'With nothing wired in, the canvas takes its size from Resolution and the panel follows that aspect, so strokes stay round.'
   - name: Output the mask and the masked image
     anchor: inputs-and-outputs
     does: 'Outputs the drawn mask and the input inside the painted area, to key a composite, drive a Level or mark a projection surface.'
@@ -70,6 +75,17 @@ the input.
    input inside the painted area. Key a composite with it, drive a Level, or
    mark a projection surface.
 
+## Drawing without an input
+
+You do not need an image to draw a mask. With nothing wired in, the canvas
+is the size set by **Resolution** (1280 x 720 by default), and the panel
+takes that aspect, so a circle you draw stays a circle at 1920 x 1080,
+1080 x 1920 or 512 x 512. The outputs come out at that size too.
+
+With an input wired, **Use Input Resolution** (on by default) makes the
+canvas follow the input, as it always has. Switch it off to draw at
+**Resolution** over a wired input; the input is fitted into the canvas.
+
 ## Keeping the mask
 
 By default the mask lives in the running session and nothing is written into
@@ -81,6 +97,7 @@ megabytes.
 
 ## Inputs and outputs
 
-- **in1** (TOP): the image to draw over.
+- **in1** (TOP): the image to draw over. Optional: with nothing wired, the
+  canvas is the size of **Resolution**.
 - **out_mask** (TOP): the drawn mask.
 - **out_masked** (TOP): the input inside the painted area.

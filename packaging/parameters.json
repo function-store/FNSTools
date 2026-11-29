@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "release": "v3.2.76",
+ "release": "v3.2.78",
  "td_build": "2025.33070",
  "packages": {
   "ChopBank": [
@@ -1902,6 +1902,214 @@
     "style": "Pulse",
     "help": "Open the parameters of the Global Hog CHOP, which eats frame time on purpose so you can watch how the network copes. Ctrl+right-click on the toolbar button does the same. The button turns red while the Hog is on.",
     "page": "CookBar"
+   }
+  ],
+  "Datamosh": [
+   {
+    "name": "Active",
+    "label": "Active",
+    "style": "Toggle",
+    "help": "Off passes the picture through and cooks nothing. Turning it back on starts from a clean frame.",
+    "default": true,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Mix",
+    "label": "Mix",
+    "style": "Float",
+    "help": "How much of the moshed picture replaces the original.",
+    "default": 1.0,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Amount",
+    "label": "Amount",
+    "style": "Float",
+    "help": "How far blocks are pushed along their motion each frame. 1 follows the motion exactly, above 1 runs ahead of it, negative drags the picture backwards.",
+    "default": 1.0,
+    "section": true,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Refresh",
+    "label": "Refresh",
+    "style": "Float",
+    "help": "How quickly still areas return to the real picture, per frame. 0 never heals, 1 heals at once. Moving areas never refresh; that is the effect.",
+    "default": 0.06,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Stillspeed",
+    "label": "Still Below",
+    "style": "Float",
+    "help": "Motion slower than this counts as still and can refresh, in fractions of the screen per frame.",
+    "default": 0.0015,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Hold",
+    "label": "Hold Motion",
+    "style": "Float",
+    "help": "Keep repeating the last motion instead of following the picture, the P-frame bloom. 0 is live, 1 is frozen.",
+    "default": 0.0,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Chroma",
+    "label": "Chroma Bleed",
+    "style": "Float",
+    "help": "Colour travels further than brightness, like a broken stream. 0 keeps them together.",
+    "default": 0.0,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Keyframe",
+    "label": "Keyframe",
+    "style": "Pulse",
+    "help": "Wipe the mosh and start again from the real picture, like a new I-frame.",
+    "section": true,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Keyframeevery",
+    "label": "Keyframe Every",
+    "style": "Float",
+    "help": "Wipe automatically every this many seconds. 0 never does.",
+    "default": 0.0,
+    "page": "Datamosh"
+   },
+   {
+    "name": "Blocksize",
+    "label": "Block Size",
+    "style": "Int",
+    "help": "Size of the macroblocks in pixels. Small is a liquid smear, large is chunky video damage.",
+    "default": 16,
+    "page": "Blocks"
+   },
+   {
+    "name": "Jitter",
+    "label": "Jitter",
+    "style": "Float",
+    "help": "Each block gets its own push strength, for a broken grid. 0 moves them together.",
+    "default": 0.0,
+    "page": "Blocks"
+   },
+   {
+    "name": "Motionsource",
+    "label": "Motion Source",
+    "style": "Menu",
+    "help": "Analyze Picture finds the motion in the first input. Analyze Input 2 Picture finds it in a second moving picture and pushes the first input with it, the classic mosh of one clip into another. The map options read RG motion vectors from the second input.",
+    "default": "picture",
+    "menu": [
+     {
+      "name": "picture",
+      "label": "Analyze Picture"
+     },
+     {
+      "name": "secondpicture",
+      "label": "Analyze Input 2 Picture"
+     },
+     {
+      "name": "mapcentered",
+      "label": "Input 2: Map, 0.5 Is Still"
+     },
+     {
+      "name": "mapsigned",
+      "label": "Input 2: Signed Map"
+     }
+    ],
+    "page": "Motion"
+   },
+   {
+    "name": "Searchrange",
+    "label": "Search Range",
+    "style": "Int",
+    "help": "The furthest a block can have moved in one frame, in pixels. Larger catches faster motion and can pick wrong matches.",
+    "default": 48,
+    "section": true,
+    "page": "Motion"
+   },
+   {
+    "name": "Noisefloor",
+    "label": "Noise Floor",
+    "style": "Float",
+    "help": "A block that changed less than this counts as not moving. Raise it for noisy video.",
+    "default": 0.015,
+    "page": "Motion"
+   },
+   {
+    "name": "Mapscale",
+    "label": "Map Scale",
+    "style": "Float",
+    "help": "Multiplies the second input into screen fractions per frame. MFI Motion Blur vectors want about 0.2.",
+    "default": 1.0,
+    "section": true,
+    "page": "Motion"
+   },
+   {
+    "name": "Usemask",
+    "label": "Limit To Mask",
+    "style": "Toggle",
+    "help": "Only mosh where the third input is bright. Everywhere else shows the real picture.",
+    "default": false,
+    "page": "Mask"
+   },
+   {
+    "name": "Maskinvert",
+    "label": "Invert Mask",
+    "style": "Toggle",
+    "help": "Mosh where the mask is dark instead.",
+    "default": false,
+    "page": "Mask"
+   },
+   {
+    "name": "Preset",
+    "label": "Preset",
+    "style": "Menu",
+    "help": "Pick a look. Every other setting goes back to its default, then the look applies.",
+    "default": "smear",
+    "menu": [
+     {
+      "name": "smear",
+      "label": "Classic Smear"
+     },
+     {
+      "name": "bloom",
+      "label": "P-Frame Bloom"
+     },
+     {
+      "name": "melt",
+      "label": "Slow Melt"
+     },
+     {
+      "name": "blocks",
+      "label": "Big Blocks"
+     },
+     {
+      "name": "chroma",
+      "label": "Chroma Bleed"
+     },
+     {
+      "name": "pull",
+      "label": "Pull Back"
+     }
+    ],
+    "page": "Presets"
+   },
+   {
+    "name": "Presetname",
+    "label": "Save As",
+    "style": "Str",
+    "help": "Name for Save Preset. An existing name is replaced.",
+    "default": "my look",
+    "page": "Presets"
+   },
+   {
+    "name": "Savepreset",
+    "label": "Save Preset",
+    "style": "Pulse",
+    "help": "Keep the current settings as a preset inside this component.",
+    "page": "Presets"
    }
   ],
   "EaseInterpolator": [
@@ -9189,6 +9397,15 @@
     "page": "Mapping"
    },
    {
+    "name": "Lookchannels",
+    "label": "Look Angle Channels",
+    "style": "Str",
+    "help": "Two channels on the Source CHOP holding running look angles in degrees (right, then up), wrapped to 360 or not: while Active, each frame's change turns the view like a viewer drag, unsmoothed and with no dead zone. A game's held-cursor mouse look feeds them (the GTB Controls COMP outputs lookyaw and lookpitch). Empty, or channels the Source lacks: off.",
+    "default": "lookyaw lookpitch",
+    "section": true,
+    "page": "Mapping"
+   },
+   {
     "name": "Rendertop",
     "label": "Render TOP",
     "style": "TOP",
@@ -11378,6 +11595,15 @@
     "page": "Flight"
    },
    {
+    "name": "Headlook",
+    "label": "Head Look",
+    "style": "Toggle",
+    "help": "The Pitch axis tilts the HEAD -- the camera, under Rigid and Chase coupling -- instead of the nose, so the camera stick looks up and down while the body flies level and climbs on Rise, the way a game's drone or helicopter leaves the right stick to the camera. The tilt holds while the stick is held and comes back to the horizon on Head Return (Coupling page) when it is let go. Under every Flight Physics: Assisted simply never pitches the nose (Level Pitch brings it home), a Helicopter keeps only Forward to tip its nose, and Forces keeps an elevator only in the GTA stick layout, where the nose was on Forward already. Not part of any preset.",
+    "default": false,
+    "section": true,
+    "page": "Flight"
+   },
+   {
     "name": "Speedscale",
     "label": "Speed-Scaled Turning",
     "style": "Toggle",
@@ -11627,6 +11853,23 @@
     "style": "Float",
     "help": "How quickly the airflow kills yaw rate, per second.",
     "default": 2.5,
+    "page": "Forces"
+   },
+   {
+    "name": "Dyntailangle",
+    "label": "Tail Strike Angle",
+    "style": "Float",
+    "help": "How far the nose may rise while the aircraft is on the ground, in degrees; 0 turns the limit off. Set it a few degrees under the pitch at which this airframe's tail touches the ground. Nothing else stops the nose there: below lift-off speed Level Hold asks for the whole Stall Angle by itself, and the stick asks for more. The nose eases onto the limit rather than hitting it, and takes off pitched at most this far, so a lower angle also means a longer take-off roll.",
+    "default": 0.0,
+    "section": true,
+    "page": "Forces"
+   },
+   {
+    "name": "Dyntailarm",
+    "label": "Tail Arm",
+    "style": "Float",
+    "help": "How far behind the body's origin the tail reaches, in world units. Above the ground the Tail Strike limit opens up with height, by height over this length, so the tail cannot swing down into the runway just after lift-off, and it closes again on the way back down, which is what keeps a nose-high landing off its tail. Measure to the rearmost point of the model.",
+    "default": 5.0,
     "page": "Forces"
    },
    {
@@ -11907,6 +12150,14 @@
     "page": "Walking"
    },
    {
+    "name": "Fallspeed",
+    "label": "Max Fall Speed",
+    "style": "Float",
+    "help": "Terminal velocity on foot, in units per second: a body that leaves the ground never falls faster than this, however far it drops. 40 is person-sized (a real skydiver is about 55). 0 removes the limit -- which is how a long fall once reached millions of units a second and tunnelled through the floor on the next teleport.",
+    "default": 40.0,
+    "page": "Walking"
+   },
+   {
     "name": "Aircontrol",
     "label": "Air Control",
     "style": "Float",
@@ -11985,7 +12236,7 @@
     "name": "Wallcollide",
     "label": "Wall Collision",
     "style": "Toggle",
-    "help": "Stop walking through walls. Off by default because it costs a second render and pick every frame you are moving -- the same trap the ground probe has -- and it is bypassed entirely while off. Terrain underfoot does not need this; only vertical surfaces in your way do.",
+    "help": "Stop walking, driving and flying through walls. Walking and Driving probe horizontally: a car slides along a wall and keeps only the speed that runs along it, so set Stand-off to about half the car length. Flight probes along the full 3D velocity, so a dive into a building or a climb into an overhang is caught too, and the speed into the surface is dropped; floors and roofs are left to the ground probe. Set the Stand-off of an aircraft to about half its span. Off by default because it costs a second render and pick every frame you are moving -- the same trap the ground probe has -- and it is bypassed entirely while off.",
     "default": false,
     "section": true,
     "page": "Walking"
@@ -12526,7 +12777,7 @@
     "name": "Headreturn",
     "label": "Head Return",
     "style": "Float",
-    "help": "Seconds for a released head to come back to the road, under Driving. A view left on the door mirror is not a feature, it is being lost. Only under Rigid and Chase, where this component turns the head.",
+    "help": "Seconds for a released head to come back to the road, under Driving -- and, under Flight with Head Look on, for its tilt to come back to the horizon. A view left on the door mirror is not a feature, it is being lost. Only under Rigid and Chase, where this component turns the head.",
     "default": 0.6,
     "page": "Coupling"
    },
@@ -15609,6 +15860,56 @@
     "page": "Style"
    }
   ],
+  "FNS_Portal": [
+   {
+    "name": "Toop",
+    "label": "To OP",
+    "style": "OP",
+    "help": "The operator to show. Entering the portal opens its network and homes the view on it. Wins over Inside COMP when both are set.",
+    "default": "",
+    "page": "Custom"
+   },
+   {
+    "name": "Or",
+    "label": "or",
+    "style": "Header",
+    "help": "",
+    "default": "",
+    "page": "Custom"
+   },
+   {
+    "name": "Insidecomp",
+    "label": "Inside COMP",
+    "style": "COMP",
+    "help": "The component to open when To OP is empty.",
+    "default": "",
+    "page": "Custom"
+   },
+   {
+    "name": "Onenter",
+    "label": "On Enter",
+    "style": "Toggle",
+    "help": "Jump as soon as the portal is entered in a network editor. Off: only the Jump pulse jumps, and the portal can be entered like any COMP.",
+    "default": false,
+    "section": true,
+    "page": "Custom"
+   },
+   {
+    "name": "Backportal",
+    "label": "Back Portal",
+    "style": "Toggle",
+    "help": "After a jump, leave a temporary portal beside the destination that leads back here. Zoom into it, or enter it, to return. It disappears when you go elsewhere and is never saved with the project.",
+    "default": true,
+    "page": "Custom"
+   },
+   {
+    "name": "Jump",
+    "label": "Jump",
+    "style": "Pulse",
+    "help": "Send the network editor to the destination now.",
+    "page": "Custom"
+   }
+  ],
   "FNS_PreviewPanel": [
    {
     "name": "Restubt3d",
@@ -15690,6 +15991,41 @@
      }
     ],
     "page": "Picker"
+   }
+  ],
+  "FNS_ProjectCommands": [
+   {
+    "name": "Newscript",
+    "label": "New Project Script",
+    "style": "Pulse",
+    "help": "Add a script to this project and select it. Makes the project_commands COMP in the network you are looking at when the project has none.",
+    "page": "Project Commands"
+   },
+   {
+    "name": "Rescan",
+    "label": "Rescan Project Scripts",
+    "style": "Pulse",
+    "help": "Read every command source again. Changes are picked up by themselves; use this after tagging something by hand or pasting a scripts COMP in from another project.",
+    "page": "Project Commands"
+   },
+   {
+    "name": "Status",
+    "label": "Status",
+    "style": "Str",
+    "help": "Where the commands were found, or why none were. A readout; not saved.",
+    "default": "",
+    "readonly": true,
+    "section": true,
+    "page": "Project Commands"
+   },
+   {
+    "name": "Scripts",
+    "label": "Scripts",
+    "style": "Str",
+    "help": "How many scripts are registered as commands. Methods of marked components are listed under their own names.",
+    "default": "",
+    "readonly": true,
+    "page": "Project Commands"
    }
   ],
   "FNS_ProSceneChanger": [
@@ -20458,6 +20794,52 @@
     "page": "Space Maker"
    }
   ],
+  "FNS_StreamDeck": [
+   {
+    "name": "Active",
+    "label": "Active",
+    "style": "Toggle",
+    "help": "Serve the Stream Deck plugin on this machine. Off = nothing listens. Loopback only; the plugin authenticates with a per-user token kept in %APPDATA%/FNSTools/streamdeck.",
+    "default": false,
+    "page": "Stream Deck"
+   },
+   {
+    "name": "Port",
+    "label": "First Port",
+    "style": "Int",
+    "help": "The first port tried. The next 19 are tried in turn, so several TD sessions can run side by side; each writes the port it took for the plugin to find.",
+    "default": 9940,
+    "page": "Stream Deck"
+   },
+   {
+    "name": "Status",
+    "label": "Status",
+    "style": "Str",
+    "help": "What the bridge is doing now. A readout; not saved.",
+    "default": "",
+    "readonly": true,
+    "section": true,
+    "page": "Stream Deck"
+   },
+   {
+    "name": "Boundport",
+    "label": "Bound Port",
+    "style": "Str",
+    "help": "The port this session serves on, empty when stopped.",
+    "default": "",
+    "readonly": true,
+    "page": "Stream Deck"
+   },
+   {
+    "name": "Decks",
+    "label": "Connected Decks",
+    "style": "Str",
+    "help": "How many Stream Deck plugin connections this session has. Normally 0 or 1.",
+    "default": "",
+    "readonly": true,
+    "page": "Stream Deck"
+   }
+  ],
   "FNS_SwapOps": [
    {
     "name": "Active",
@@ -22002,6 +22384,7 @@
     "label": "Analyze",
     "style": "Pulse",
     "help": "Analyze the timeline audio now with EssentiaTD (batch mode).",
+    "section": true,
     "page": "Analysis"
    },
    {
@@ -22011,6 +22394,14 @@
     "help": "What the analysis is doing.",
     "default": "",
     "readonly": true,
+    "page": "Analysis"
+   },
+   {
+    "name": "Analyzeall",
+    "label": "Analyze Everything",
+    "style": "Toggle",
+    "help": "Run every analyzer (rhythm, loudness, spectral, tonal) and the drum detector whatever the layers show, so the analysis CHOP dragged off MEDIA carries every channel. Off runs only what the shown layers need. Keeping the analysis from MEDIA's drag switches it on.",
+    "default": false,
     "page": "Analysis"
    },
    {
@@ -22048,11 +22439,28 @@
     "page": "Analysis"
    },
    {
+    "name": "Bpmmin",
+    "label": "BPM Min",
+    "style": "Int",
+    "help": "Lowest tempo the beat tracker considers.",
+    "default": 60,
+    "page": "Analysis"
+   },
+   {
+    "name": "Bpmmax",
+    "label": "BPM Max",
+    "style": "Int",
+    "help": "Highest tempo the beat tracker considers.",
+    "default": 180,
+    "page": "Analysis"
+   },
+   {
     "name": "Showonsets",
     "label": "Show Onsets",
     "style": "Toggle",
     "help": "Draw every onset (each new sound) as a line.",
     "default": false,
+    "section": true,
     "page": "Analysis"
    },
    {
@@ -22062,6 +22470,145 @@
     "help": "Colour of the onset lines.",
     "size": 3,
     "default": 0.35,
+    "page": "Analysis"
+   },
+   {
+    "name": "Onsetmethod",
+    "label": "Onset Method",
+    "style": "Menu",
+    "help": "EssentiaTD Rhythm's onset detector.",
+    "default": "complex",
+    "menu": [
+     {
+      "name": "hfc",
+      "label": "HFC"
+     },
+     {
+      "name": "complex",
+      "label": "Complex"
+     },
+     {
+      "name": "flux",
+      "label": "Flux"
+     },
+     {
+      "name": "melflux",
+      "label": "Mel Flux"
+     },
+     {
+      "name": "rms",
+      "label": "RMS"
+     },
+     {
+      "name": "superflux",
+      "label": "SuperFlux"
+     }
+    ],
+    "page": "Analysis"
+   },
+   {
+    "name": "Onsetsensitivity",
+    "label": "Onset Sensitivity",
+    "style": "Float",
+    "help": "Higher finds more onsets.",
+    "default": 0.5,
+    "page": "Analysis"
+   },
+   {
+    "name": "Showkicks",
+    "label": "Show Kicks",
+    "style": "Toggle",
+    "help": "Draw the kicks EssentiaTD's drum detector found (hits in 30-150 Hz) as lines on the timeline. On a full mix a bass line can fire it too. Needs EssentiaTD's drums build of the Rhythm CHOP (Drums page).",
+    "default": false,
+    "section": true,
+    "page": "Analysis"
+   },
+   {
+    "name": "Kickcolor",
+    "label": "Kick Color",
+    "style": "RGBA",
+    "help": "Colour of the kick lines.",
+    "size": 3,
+    "default": 1.0,
+    "page": "Analysis"
+   },
+   {
+    "name": "Kicksensitivity",
+    "label": "Kick Sensitivity",
+    "style": "Float",
+    "help": "0 to 1: higher fires more kicks. At 0 only a kick louder than anything recent fires. Changing it analyzes again.",
+    "default": 0.5,
+    "page": "Analysis"
+   },
+   {
+    "name": "Showperc",
+    "label": "Show Perc",
+    "style": "Toggle",
+    "help": "Draw the mid-band hits (200-2500 Hz: snares, claps, rims, toms) as lines. The least reliable of the three: on a full mix a guitar or a voice can fire it. Needs EssentiaTD's drums build of the Rhythm CHOP (Drums page).",
+    "default": false,
+    "section": true,
+    "page": "Analysis"
+   },
+   {
+    "name": "Perccolor",
+    "label": "Perc Color",
+    "style": "RGBA",
+    "help": "Colour of the perc lines.",
+    "size": 3,
+    "default": 0.3,
+    "page": "Analysis"
+   },
+   {
+    "name": "Percsensitivity",
+    "label": "Perc Sensitivity",
+    "style": "Float",
+    "help": "0 to 1: higher fires more perc hits. At 0 only a hit louder than anything recent fires. Changing it analyzes again.",
+    "default": 0.5,
+    "page": "Analysis"
+   },
+   {
+    "name": "Showhats",
+    "label": "Show Hats",
+    "style": "Toggle",
+    "help": "Draw the high-band hits (10-20 kHz: hi-hats, cymbals) as lines. Quiet input loses quiet hats; bring the level up if they go missing. Needs EssentiaTD's drums build of the Rhythm CHOP (Drums page).",
+    "default": false,
+    "section": true,
+    "page": "Analysis"
+   },
+   {
+    "name": "Hatcolor",
+    "label": "Hat Color",
+    "style": "RGBA",
+    "help": "Colour of the hat lines.",
+    "size": 3,
+    "default": 0.65,
+    "page": "Analysis"
+   },
+   {
+    "name": "Hatsensitivity",
+    "label": "Hat Sensitivity",
+    "style": "Float",
+    "help": "0 to 1: higher fires more hats. At 0 only a hat louder than anything recent fires. Changing it analyzes again.",
+    "default": 0.5,
+    "page": "Analysis"
+   },
+   {
+    "name": "Drumwindow",
+    "label": "Drum Window",
+    "style": "Menu",
+    "help": "FFT size of the drum detector, separate from the rhythm analysis. 2048 catches kicks better; 1024 reacts about 10 ms sooner. Changing it analyzes again.",
+    "default": "2048",
+    "section": true,
+    "menu": [
+     {
+      "name": "1024",
+      "label": "1024 (faster)"
+     },
+     {
+      "name": "2048",
+      "label": "2048 (better kicks)"
+     }
+    ],
     "page": "Analysis"
    },
    {
@@ -22099,6 +22646,18 @@
      {
       "name": "pitch",
       "label": "Pitch"
+     },
+     {
+      "name": "low",
+      "label": "Low Band Energy (30-150 Hz)"
+     },
+     {
+      "name": "mid",
+      "label": "Mid Band Energy (200-2500 Hz)"
+     },
+     {
+      "name": "high",
+      "label": "High Band Energy (10-20 kHz)"
      }
     ],
     "page": "Analysis"
@@ -22162,64 +22721,6 @@
     "help": "Also run the tonal analysis to show the key below.",
     "default": false,
     "section": true,
-    "page": "Analysis"
-   },
-   {
-    "name": "Onsetmethod",
-    "label": "Onset Method",
-    "style": "Menu",
-    "help": "EssentiaTD Rhythm's onset detector.",
-    "default": "complex",
-    "menu": [
-     {
-      "name": "hfc",
-      "label": "HFC"
-     },
-     {
-      "name": "complex",
-      "label": "Complex"
-     },
-     {
-      "name": "flux",
-      "label": "Flux"
-     },
-     {
-      "name": "melflux",
-      "label": "Mel Flux"
-     },
-     {
-      "name": "rms",
-      "label": "RMS"
-     },
-     {
-      "name": "superflux",
-      "label": "SuperFlux"
-     }
-    ],
-    "page": "Analysis"
-   },
-   {
-    "name": "Onsetsensitivity",
-    "label": "Onset Sensitivity",
-    "style": "Float",
-    "help": "Higher finds more onsets.",
-    "default": 0.5,
-    "page": "Analysis"
-   },
-   {
-    "name": "Bpmmin",
-    "label": "BPM Min",
-    "style": "Int",
-    "help": "Lowest tempo the beat tracker considers.",
-    "default": 60,
-    "page": "Analysis"
-   },
-   {
-    "name": "Bpmmax",
-    "label": "BPM Max",
-    "style": "Int",
-    "help": "Highest tempo the beat tracker considers.",
-    "default": 180,
     "page": "Analysis"
    },
    {
@@ -22702,6 +23203,761 @@
     "style": "Pulse",
     "help": "Open this tool's README.",
     "page": "About"
+   }
+  ],
+  "FrequencyMod": [
+   {
+    "name": "Active",
+    "label": "Active",
+    "style": "Toggle",
+    "help": "Off passes the picture through and cooks nothing.",
+    "default": true,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Mix",
+    "label": "Mix",
+    "style": "Float",
+    "help": "How much of the effect replaces the original picture. 0 is the original, 1 is fully modulated.",
+    "default": 1.0,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Geometry",
+    "label": "Geometry",
+    "style": "Menu",
+    "help": "The path each scan follows. Straight scans at Angle, Rings scan outward from the centre, Spokes scan around it.",
+    "default": "straight",
+    "section": true,
+    "menu": [
+     {
+      "name": "straight",
+      "label": "Straight"
+     },
+     {
+      "name": "rings",
+      "label": "Rings"
+     },
+     {
+      "name": "spokes",
+      "label": "Spokes"
+     }
+    ],
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Angle",
+    "label": "Angle",
+    "style": "Float",
+    "help": "Direction of a straight scan in degrees. 0 scans left to right, so the stripes stand upright.",
+    "default": 0.0,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Centerx",
+    "label": "Center X",
+    "style": "Float",
+    "help": "Middle of the rings or spokes, 0 to 1 across the picture.",
+    "default": 0.5,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Centery",
+    "label": "Center Y",
+    "style": "Float",
+    "help": "Middle of the rings or spokes, 0 to 1 up the picture.",
+    "default": 0.5,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Carrier",
+    "label": "Carrier",
+    "style": "Float",
+    "help": "Base frequency: how many stripes fit across one scan where the modulation is at its centre value.",
+    "default": 40.0,
+    "section": true,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Depth",
+    "label": "Depth",
+    "style": "Float",
+    "help": "Frequency modulation depth: extra stripes across a scan at full modulation. Each scan integrates this, so bright areas bunch the stripes and everything after them shifts. Negative spreads them instead.",
+    "default": 120.0,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Modcenter",
+    "label": "Modulation Center",
+    "style": "Float",
+    "help": "The modulator value that leaves the frequency at Carrier. 0 means brightness only adds stripes, 0.5 lets dark areas take stripes away.",
+    "default": 0.0,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Chirp",
+    "label": "Chirp",
+    "style": "Float",
+    "help": "Sweeps the carrier along each scan. 0 is even, 1 runs from none at the start to double at the end, negative reverses it.",
+    "default": 0.0,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Scanfrom",
+    "label": "Integrate From",
+    "style": "Menu",
+    "help": "Where each scan holds still while it adds up frequency. Everything after a change shifts, so Middle halves the drift on moving video and keeps it balanced.",
+    "default": "start",
+    "menu": [
+     {
+      "name": "start",
+      "label": "Start"
+     },
+     {
+      "name": "middle",
+      "label": "Middle"
+     },
+     {
+      "name": "end",
+      "label": "End"
+     }
+    ],
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Feedback",
+    "label": "Operator Feedback",
+    "style": "Float",
+    "help": "The stripe just drawn pushes the next one, as feedback does on an FM synth operator, in cycles. Low values lean the stripes toward a sawtooth; from about 0.3 they tear into noise.",
+    "default": 0.0,
+    "section": true,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Feedbackfollow",
+    "label": "Follow Modulator",
+    "style": "Toggle",
+    "help": "Scale the feedback by the modulator, so only bright areas lean and tear.",
+    "default": false,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Phase",
+    "label": "Phase",
+    "style": "Float",
+    "help": "Slides every stripe along the scan, in cycles. 1 is one whole stripe.",
+    "default": 0.0,
+    "section": true,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Speed",
+    "label": "Speed",
+    "style": "Float",
+    "help": "Stripes travelling along the scan, in cycles per second. 0 holds them still and costs nothing per frame.",
+    "default": 0.0,
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Pixelformat",
+    "label": "Pixel Format",
+    "style": "Menu",
+    "help": "Bit depth of the output. Use Input follows the first input, so HDR and float pictures keep their range.",
+    "default": "useinput",
+    "section": true,
+    "menu": [
+     {
+      "name": "useinput",
+      "label": "Use Input"
+     },
+     {
+      "name": "rgba8fixed",
+      "label": "8-bit Fixed"
+     },
+     {
+      "name": "rgba16fixed",
+      "label": "16-bit Fixed"
+     },
+     {
+      "name": "rgba16float",
+      "label": "16-bit Float"
+     },
+     {
+      "name": "rgba32float",
+      "label": "32-bit Float"
+     }
+    ],
+    "page": "Frequency Mod"
+   },
+   {
+    "name": "Modsource",
+    "label": "Source",
+    "style": "Menu",
+    "help": "Which picture drives the frequency. Input 2 lets one picture bend the stripes while the first supplies colour. An unwired Input 2 reads as black.",
+    "default": "input1",
+    "menu": [
+     {
+      "name": "input1",
+      "label": "Input 1"
+     },
+     {
+      "name": "input2",
+      "label": "Input 2"
+     }
+    ],
+    "page": "Modulator"
+   },
+   {
+    "name": "Key",
+    "label": "Key",
+    "style": "Menu",
+    "help": "What value is read from each pixel of the source.",
+    "default": "brightness",
+    "menu": [
+     {
+      "name": "brightness",
+      "label": "Brightness"
+     },
+     {
+      "name": "red",
+      "label": "Red"
+     },
+     {
+      "name": "green",
+      "label": "Green"
+     },
+     {
+      "name": "blue",
+      "label": "Blue"
+     },
+     {
+      "name": "alpha",
+      "label": "Alpha"
+     },
+     {
+      "name": "hue",
+      "label": "Hue"
+     },
+     {
+      "name": "saturation",
+      "label": "Saturation"
+     }
+    ],
+    "page": "Modulator"
+   },
+   {
+    "name": "Low",
+    "label": "Low",
+    "style": "Float",
+    "help": "Source values at or below this count as 0.",
+    "default": 0.0,
+    "section": true,
+    "page": "Modulator"
+   },
+   {
+    "name": "High",
+    "label": "High",
+    "style": "Float",
+    "help": "Source values at or above this count as 1.",
+    "default": 1.0,
+    "page": "Modulator"
+   },
+   {
+    "name": "Gamma",
+    "label": "Gamma",
+    "style": "Float",
+    "help": "Curve applied to the source after Low and High. Below 1 lifts the midtones, above 1 favours the highlights.",
+    "default": 1.0,
+    "page": "Modulator"
+   },
+   {
+    "name": "Invertkey",
+    "label": "Invert",
+    "style": "Toggle",
+    "help": "Use the source upside down, so dark areas drive the frequency.",
+    "default": false,
+    "page": "Modulator"
+   },
+   {
+    "name": "Slew",
+    "label": "Slew",
+    "style": "Float",
+    "help": "Smooths the modulator along each scan, in samples. 0 follows every pixel, higher rounds the stripes off.",
+    "default": 0.0,
+    "section": true,
+    "page": "Modulator"
+   },
+   {
+    "name": "Preblur",
+    "label": "Pre Blur",
+    "style": "Int",
+    "help": "Blurs the modulator in both directions before it is read, in pixels. Slew only works along a scan; this also keeps neighbouring lines in agreement. 0 skips the blur and costs nothing.",
+    "default": 0,
+    "section": true,
+    "page": "Modulator"
+   },
+   {
+    "name": "Framesmooth",
+    "label": "Frame Smoothing",
+    "style": "Float",
+    "help": "Smooths the modulator over time, so stripes stop shimmering on noisy video. 0 is off and costs nothing; while on it cooks every frame the output is used.",
+    "default": 0.0,
+    "page": "Modulator"
+   },
+   {
+    "name": "Oscactive",
+    "label": "Oscillator",
+    "style": "Toggle",
+    "help": "A second frequency modulator with no picture involved, added on top of the source.",
+    "default": false,
+    "page": "Oscillator"
+   },
+   {
+    "name": "Oscshape",
+    "label": "Shape",
+    "style": "Menu",
+    "help": "Waveform of the oscillator.",
+    "default": "sine",
+    "menu": [
+     {
+      "name": "sine",
+      "label": "Sine"
+     },
+     {
+      "name": "triangle",
+      "label": "Triangle"
+     },
+     {
+      "name": "saw",
+      "label": "Saw"
+     },
+     {
+      "name": "square",
+      "label": "Square"
+     }
+    ],
+    "page": "Oscillator"
+   },
+   {
+    "name": "Oscfreq",
+    "label": "Frequency",
+    "style": "Float",
+    "help": "Oscillator cycles across one scan.",
+    "default": 6.0,
+    "section": true,
+    "page": "Oscillator"
+   },
+   {
+    "name": "Oscamount",
+    "label": "Amount",
+    "style": "Float",
+    "help": "Extra stripes across a scan at the oscillator peak. Higher bends harder.",
+    "default": 20.0,
+    "page": "Oscillator"
+   },
+   {
+    "name": "Oscslant",
+    "label": "Slant",
+    "style": "Float",
+    "help": "Oscillator cycles added from the first scan to the last, which tilts the ripple across the lines.",
+    "default": 0.0,
+    "section": true,
+    "page": "Oscillator"
+   },
+   {
+    "name": "Oscspeed",
+    "label": "Speed",
+    "style": "Float",
+    "help": "Oscillator cycles per second. 0 holds it still and costs nothing per frame.",
+    "default": 0.0,
+    "page": "Oscillator"
+   },
+   {
+    "name": "Lines",
+    "label": "Scan Lines",
+    "style": "Int",
+    "help": "How many scans make up the picture. 0 follows the picture, one per pixel; lower gives a coarse raster.",
+    "default": 0,
+    "page": "Lines"
+   },
+   {
+    "name": "Gap",
+    "label": "Line Gap",
+    "style": "Float",
+    "help": "Dark space between scan lines, as a fraction of a line.",
+    "default": 0.0,
+    "page": "Lines"
+   },
+   {
+    "name": "Step",
+    "label": "Dot Step",
+    "style": "Int",
+    "help": "Holds each scan for this many samples, breaking the stripes into dots. 1 is continuous.",
+    "default": 1,
+    "section": true,
+    "page": "Lines"
+   },
+   {
+    "name": "Slant",
+    "label": "Slant",
+    "style": "Float",
+    "help": "Stripe cycles added from the first scan to the last, which leans the stripes. Rings round this to whole cycles so it closes.",
+    "default": 0.0,
+    "section": true,
+    "page": "Lines"
+   },
+   {
+    "name": "Jitter",
+    "label": "Line Jitter",
+    "style": "Float",
+    "help": "A random phase offset per scan, in cycles, for a wobbling unstable signal.",
+    "default": 0.0,
+    "page": "Lines"
+   },
+   {
+    "name": "Seed",
+    "label": "Seed",
+    "style": "Int",
+    "help": "Changes the random pattern of Line Jitter.",
+    "default": 1,
+    "page": "Lines"
+   },
+   {
+    "name": "Animatejitter",
+    "label": "Animate Jitter",
+    "style": "Toggle",
+    "help": "Draw a new jitter pattern over time.",
+    "default": false,
+    "page": "Lines"
+   },
+   {
+    "name": "Jitterhold",
+    "label": "Hold Frames",
+    "style": "Int",
+    "help": "Frames each jitter pattern is held. 1 changes it every frame.",
+    "default": 4,
+    "page": "Lines"
+   },
+   {
+    "name": "Displace",
+    "label": "Displace",
+    "style": "Float",
+    "help": "Brightness pushes each scan off its path, in pixels at 720p. Most visible with Scan Lines and a Line Gap, where it gives the classic raster relief. Negative pushes the other way.",
+    "default": 0.0,
+    "section": true,
+    "page": "Lines"
+   },
+   {
+    "name": "Waveform",
+    "label": "Waveform",
+    "style": "Menu",
+    "help": "How a stripe is drawn. Lines are hard edged; Sine and Triangle are soft; Saw ramps one way.",
+    "default": "lines",
+    "menu": [
+     {
+      "name": "lines",
+      "label": "Lines"
+     },
+     {
+      "name": "sine",
+      "label": "Sine"
+     },
+     {
+      "name": "triangle",
+      "label": "Triangle"
+     },
+     {
+      "name": "saw",
+      "label": "Saw"
+     }
+    ],
+    "page": "Look"
+   },
+   {
+    "name": "Linewidth",
+    "label": "Line Width",
+    "style": "Float",
+    "help": "Share of each cycle that is lit, 0 to 1.",
+    "default": 0.35,
+    "page": "Look"
+   },
+   {
+    "name": "Softness",
+    "label": "Softness",
+    "style": "Float",
+    "help": "Extra blur on the edge of each line, as a fraction of a cycle.",
+    "default": 0.0,
+    "page": "Look"
+   },
+   {
+    "name": "Invertlook",
+    "label": "Invert Stripes",
+    "style": "Toggle",
+    "help": "Swap the stripes and the spaces between them.",
+    "default": false,
+    "page": "Look"
+   },
+   {
+    "name": "Colormode",
+    "label": "Stripe Color",
+    "style": "Menu",
+    "help": "Where the stripes take their colour from. Color Ramp reads the fourth input, such as a ColorGen lookup; unwired it reads as white.",
+    "default": "color",
+    "section": true,
+    "menu": [
+     {
+      "name": "color",
+      "label": "Color"
+     },
+     {
+      "name": "picture",
+      "label": "Picture"
+     },
+     {
+      "name": "ramp",
+      "label": "Color Ramp"
+     }
+    ],
+    "page": "Look"
+   },
+   {
+    "name": "Foreground",
+    "label": "Color",
+    "style": "RGBA",
+    "help": "Colour of the stripes.",
+    "size": 3,
+    "default": 1.0,
+    "page": "Look"
+   },
+   {
+    "name": "Rampby",
+    "label": "Ramp By",
+    "style": "Menu",
+    "help": "What picks the colour from the ramp: each stripe gets its own, or it follows the modulator, the position along the scan, or the position across the lines.",
+    "default": "stripe",
+    "menu": [
+     {
+      "name": "stripe",
+      "label": "Stripe Number"
+     },
+     {
+      "name": "modulation",
+      "label": "Modulator"
+     },
+     {
+      "name": "along",
+      "label": "Along The Scan"
+     },
+     {
+      "name": "across",
+      "label": "Across The Lines"
+     }
+    ],
+    "page": "Look"
+   },
+   {
+    "name": "Rampstripes",
+    "label": "Stripes Per Ramp",
+    "style": "Int",
+    "help": "How many stripes it takes to run through the ramp once.",
+    "default": 16,
+    "page": "Look"
+   },
+   {
+    "name": "Rampoffset",
+    "label": "Ramp Offset",
+    "style": "Float",
+    "help": "Slides the lookup along the ramp, 1 is once around.",
+    "default": 0.0,
+    "page": "Look"
+   },
+   {
+    "name": "Bgmode",
+    "label": "Background",
+    "style": "Menu",
+    "help": "What shows between the stripes. Transparent gives stripes you can composite.",
+    "default": "color",
+    "section": true,
+    "menu": [
+     {
+      "name": "color",
+      "label": "Color"
+     },
+     {
+      "name": "picture",
+      "label": "Picture"
+     },
+     {
+      "name": "transparent",
+      "label": "Transparent"
+     }
+    ],
+    "page": "Look"
+   },
+   {
+    "name": "Bgcolor",
+    "label": "Background Color",
+    "style": "RGBA",
+    "help": "Colour behind the stripes.",
+    "size": 3,
+    "default": 0.0,
+    "page": "Look"
+   },
+   {
+    "name": "Chromatic",
+    "label": "Chromatic FM",
+    "style": "Toggle",
+    "help": "Give red, green and blue slightly different modulation for analog colour fringing.",
+    "default": false,
+    "section": true,
+    "page": "Look"
+   },
+   {
+    "name": "Chromadepth",
+    "label": "Depth Spread",
+    "style": "Float",
+    "help": "How far red and blue depths move from green. 0.05 is 5 percent either way.",
+    "default": 0.05,
+    "page": "Look"
+   },
+   {
+    "name": "Chromaphase",
+    "label": "Phase Spread",
+    "style": "Float",
+    "help": "Slides red and blue stripes apart, in cycles.",
+    "default": 0.08,
+    "page": "Look"
+   },
+   {
+    "name": "Gate",
+    "label": "Gate",
+    "style": "Toggle",
+    "help": "Hide the stripes where the modulator is low, so the subject stands alone on the background.",
+    "default": true,
+    "page": "Gate"
+   },
+   {
+    "name": "Gatelow",
+    "label": "Threshold",
+    "style": "Float",
+    "help": "Modulator value below which the stripes are hidden.",
+    "default": 0.05,
+    "page": "Gate"
+   },
+   {
+    "name": "Gatesoft",
+    "label": "Softness",
+    "style": "Float",
+    "help": "How gradually the stripes fade in above Threshold.",
+    "default": 0.02,
+    "page": "Gate"
+   },
+   {
+    "name": "Usemask",
+    "label": "Limit To Mask",
+    "style": "Toggle",
+    "help": "Only show the effect where the third input is bright; everywhere else shows the original picture.",
+    "default": false,
+    "section": true,
+    "page": "Gate"
+   },
+   {
+    "name": "Maskinvert",
+    "label": "Invert Mask",
+    "style": "Toggle",
+    "help": "Show the effect where the mask is dark instead.",
+    "default": false,
+    "page": "Gate"
+   },
+   {
+    "name": "Preset",
+    "label": "Preset",
+    "style": "Menu",
+    "help": "Pick a look. Every other setting goes back to its default, then the look applies.",
+    "default": "contour",
+    "menu": [
+     {
+      "name": "contour",
+      "label": "Contour"
+     },
+     {
+      "name": "etching",
+      "label": "Fine Etching"
+     },
+     {
+      "name": "bold",
+      "label": "Bold Stripes"
+     },
+     {
+      "name": "raster",
+      "label": "Scan Raster"
+     },
+     {
+      "name": "dots",
+      "label": "Dot Scan"
+     },
+     {
+      "name": "ripple",
+      "label": "Oscillator Ripple"
+     },
+     {
+      "name": "wobble",
+      "label": "Line Wobble"
+     },
+     {
+      "name": "rings",
+      "label": "Rings"
+     },
+     {
+      "name": "burst",
+      "label": "Burst"
+     },
+     {
+      "name": "picture",
+      "label": "Picture Color"
+     },
+     {
+      "name": "soft",
+      "label": "Soft Waves"
+     },
+     {
+      "name": "diagonal",
+      "label": "Diagonals"
+     },
+     {
+      "name": "relief",
+      "label": "Raster Relief"
+     },
+     {
+      "name": "torn",
+      "label": "Torn Signal"
+     },
+     {
+      "name": "fringe",
+      "label": "Chroma Fringe"
+     },
+     {
+      "name": "palette",
+      "label": "Palette Stripes"
+     }
+    ],
+    "page": "Presets"
+   },
+   {
+    "name": "Presetname",
+    "label": "Save As",
+    "style": "Str",
+    "help": "Name for Save Preset. An existing name is replaced.",
+    "default": "my look",
+    "section": true,
+    "page": "Presets"
+   },
+   {
+    "name": "Savepreset",
+    "label": "Save Preset",
+    "style": "Pulse",
+    "help": "Keep the current settings as a preset inside this component.",
+    "page": "Presets"
    }
   ],
   "InfinityCHOP": [
@@ -23461,6 +24717,24 @@
     "page": "Custom"
    },
    {
+    "name": "Useinputres",
+    "label": "Use Input Resolution",
+    "style": "Toggle",
+    "help": "On: with an input wired, the canvas takes the input's resolution and aspect. Off, or with no input: the canvas uses Resolution below.",
+    "default": true,
+    "section": true,
+    "page": "Custom"
+   },
+   {
+    "name": "Resolution",
+    "label": "Resolution",
+    "style": "Int",
+    "help": "Canvas width and height in pixels, used when no input is wired or Use Input Resolution is off. The panel follows this aspect, so strokes stay round.",
+    "size": 2,
+    "default": 1280,
+    "page": "Custom"
+   },
+   {
     "name": "Showinput",
     "label": "Show Input",
     "style": "Toggle",
@@ -23525,6 +24799,91 @@
     "label": "Bake Mask Now",
     "style": "Pulse",
     "help": "Capture the current mask into the component now, without waiting for a project save. Only with Save Mask With Project on.",
+    "page": "Custom"
+   }
+  ],
+  "MediaPlayer": [
+   {
+    "name": "Res",
+    "label": "Res",
+    "style": "XYZW",
+    "help": "The output resolution. 1920 by 1080 unless you set it.",
+    "size": 2,
+    "default": 0.0,
+    "page": "Custom"
+   },
+   {
+    "name": "Folder",
+    "label": "Folder",
+    "style": "Folder",
+    "help": "The folder of images to play.",
+    "default": "",
+    "page": "Custom"
+   },
+   {
+    "name": "Select",
+    "label": "Select",
+    "style": "Int",
+    "help": "The slide shown now. Next, Prev and the timer set it; set it yourself to jump to a slide.",
+    "default": 0,
+    "page": "Custom"
+   },
+   {
+    "name": "Period",
+    "label": "Period",
+    "style": "Float",
+    "help": "Seconds per slide. 0 stops the timer, so slides change only on Next and Prev.",
+    "default": 10.0,
+    "page": "Custom"
+   },
+   {
+    "name": "Autoskipondone",
+    "label": "Auto-Skip on Done",
+    "style": "Toggle",
+    "help": "For movies: go to the next slide when the current movie reaches its end, without waiting for Period. Stills are unaffected.",
+    "default": false,
+    "page": "Custom"
+   },
+   {
+    "name": "Opacity",
+    "label": "Crossfade Opacity",
+    "style": "Float",
+    "help": "How strongly the previous slide lingers through the crossfade: higher is a longer fade.",
+    "default": 0.9,
+    "section": true,
+    "page": "Custom"
+   },
+   {
+    "name": "Random",
+    "label": "Random",
+    "style": "Toggle",
+    "help": "Shuffle the order, with a new shuffle each time the folder has played through.",
+    "default": false,
+    "section": true,
+    "page": "Custom"
+   },
+   {
+    "name": "Next",
+    "label": "Next",
+    "style": "Pulse",
+    "help": "Step to the next slide.",
+    "section": true,
+    "page": "Custom"
+   },
+   {
+    "name": "Prev",
+    "label": "Prev",
+    "style": "Pulse",
+    "help": "Step back to the previous slide.",
+    "page": "Custom"
+   },
+   {
+    "name": "Numfiles",
+    "label": "Number of Files",
+    "style": "Int",
+    "help": "How many images and movies Folder holds, the count Files() lists and Select steps through. Derived from the folder listing; typing a number here breaks the link.",
+    "default": 0,
+    "section": true,
     "page": "Custom"
    }
   ],
@@ -26214,6 +27573,530 @@
     "page": "About"
    }
   ],
+  "PixelSort": [
+   {
+    "name": "Active",
+    "label": "Active",
+    "style": "Toggle",
+    "help": "Off passes the picture through and cooks nothing.",
+    "default": true,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Mix",
+    "label": "Mix",
+    "style": "Float",
+    "help": "How much of the sorted picture replaces the original.",
+    "default": 1.0,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Geometry",
+    "label": "Geometry",
+    "style": "Menu",
+    "help": "The lines pixels are sorted along: straight, around circles, or out along spokes from the centre.",
+    "default": "straight",
+    "section": true,
+    "menu": [
+     {
+      "name": "straight",
+      "label": "Straight"
+     },
+     {
+      "name": "circles",
+      "label": "Circles"
+     },
+     {
+      "name": "spokes",
+      "label": "Spokes"
+     },
+     {
+      "name": "flow",
+      "label": "Flow Field"
+     }
+    ],
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Angle",
+    "label": "Angle",
+    "style": "Float",
+    "help": "Direction of a straight sort in degrees. 0 is vertical and pixel-exact; other angles are resampled once on the way back.",
+    "default": 0.0,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Centerx",
+    "label": "Center X",
+    "style": "Float",
+    "help": "Middle of the circles and spokes, 0 to 1 across the picture.",
+    "default": 0.5,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Centery",
+    "label": "Center Y",
+    "style": "Float",
+    "help": "Middle of the circles and spokes, 0 to 1 up the picture.",
+    "default": 0.5,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Flowamount",
+    "label": "Flow Amount",
+    "style": "Float",
+    "help": "How far the lines wander, in pixels.",
+    "default": 60.0,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Flowscale",
+    "label": "Flow Scale",
+    "style": "Float",
+    "help": "Size of the swirls: smaller is broader. Amount times Scale above about 0.5 starts to fold.",
+    "default": 0.005,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Flowspeed",
+    "label": "Flow Speed",
+    "style": "Float",
+    "help": "How fast the swirls drift over time. 0 holds them still.",
+    "default": 0.0,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Crosssort",
+    "label": "Cross Sort",
+    "style": "Toggle",
+    "help": "After the first sort, sort again across it. Costs a second pass.",
+    "default": false,
+    "section": true,
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Pixelformat",
+    "label": "Pixel Format",
+    "style": "Menu",
+    "help": "Bit depth of the sorted picture. Use Input follows the first input, so HDR and float pictures keep their range. Per Channel always sorts at 8 bits.",
+    "default": "useinput",
+    "section": true,
+    "menu": [
+     {
+      "name": "useinput",
+      "label": "Use Input"
+     },
+     {
+      "name": "rgba8fixed",
+      "label": "8-bit Fixed"
+     },
+     {
+      "name": "rgba16fixed",
+      "label": "16-bit Fixed"
+     },
+     {
+      "name": "rgba16float",
+      "label": "16-bit Float"
+     },
+     {
+      "name": "rgba32float",
+      "label": "32-bit Float"
+     }
+    ],
+    "page": "Pixel Sort"
+   },
+   {
+    "name": "Span",
+    "label": "Span",
+    "style": "Menu",
+    "help": "What makes a run of pixels to sort. Whole Line sorts everything; Waves are near-equal runs.",
+    "default": "threshold",
+    "menu": [
+     {
+      "name": "none",
+      "label": "Whole Line"
+     },
+     {
+      "name": "threshold",
+      "label": "Threshold"
+     },
+     {
+      "name": "random",
+      "label": "Random Lengths"
+     },
+     {
+      "name": "edges",
+      "label": "Between Edges"
+     },
+     {
+      "name": "waves",
+      "label": "Waves"
+     },
+     {
+      "name": "mask",
+      "label": "Mask Input"
+     },
+     {
+      "name": "motion",
+      "label": "Moving Things"
+     },
+     {
+      "name": "both",
+      "label": "Threshold And Moving"
+     }
+    ],
+    "page": "Intervals"
+   },
+   {
+    "name": "Invert",
+    "label": "Invert Span",
+    "style": "Toggle",
+    "help": "Sort the pixels the rule would have left alone, and leave the others.",
+    "default": false,
+    "page": "Intervals"
+   },
+   {
+    "name": "Thresholdby",
+    "label": "Threshold By",
+    "style": "Menu",
+    "help": "Which value Low and High test.",
+    "default": "brightness",
+    "section": true,
+    "menu": [
+     {
+      "name": "brightness",
+      "label": "Brightness"
+     },
+     {
+      "name": "hue",
+      "label": "Hue"
+     },
+     {
+      "name": "saturation",
+      "label": "Saturation"
+     },
+     {
+      "name": "depth",
+      "label": "Depth"
+     }
+    ],
+    "page": "Intervals"
+   },
+   {
+    "name": "Low",
+    "label": "Low",
+    "style": "Float",
+    "help": "Lowest value that can be part of a run (0 to 1).",
+    "default": 0.25,
+    "page": "Intervals"
+   },
+   {
+    "name": "High",
+    "label": "High",
+    "style": "Float",
+    "help": "Highest value that can be part of a run (0 to 1).",
+    "default": 0.8,
+    "page": "Intervals"
+   },
+   {
+    "name": "Edgethreshold",
+    "label": "Edge Threshold",
+    "style": "Float",
+    "help": "How strong a change in brightness ends a run.",
+    "default": 0.1,
+    "page": "Intervals"
+   },
+   {
+    "name": "Threshold",
+    "label": "Motion Threshold",
+    "style": "Float",
+    "help": "How fast a pixel must move to count as moving, in the units of the motion input.",
+    "default": 0.03,
+    "page": "Intervals"
+   },
+   {
+    "name": "Runlength",
+    "label": "Run Length",
+    "style": "Int",
+    "help": "Average run length in pixels.",
+    "default": 80,
+    "section": true,
+    "page": "Intervals"
+   },
+   {
+    "name": "Runvariation",
+    "label": "Run Variation",
+    "style": "Float",
+    "help": "How much run lengths vary: 0 even, 1 wildly different.",
+    "default": 0.8,
+    "page": "Intervals"
+   },
+   {
+    "name": "Minspan",
+    "label": "Shortest Run",
+    "style": "Int",
+    "help": "Runs shorter than this many pixels are left alone, which removes speckle.",
+    "default": 6,
+    "section": true,
+    "page": "Intervals"
+   },
+   {
+    "name": "Maxrun",
+    "label": "Longest Run",
+    "style": "Int",
+    "help": "Cut runs at this many pixels. 0 means no limit.",
+    "default": 0,
+    "page": "Intervals"
+   },
+   {
+    "name": "Length",
+    "label": "Length",
+    "style": "Float",
+    "help": "How much of each run gets sorted, from its start. 1 sorts all of it; lower leaves short streaks.",
+    "default": 1.0,
+    "page": "Intervals"
+   },
+   {
+    "name": "Skip",
+    "label": "Skip Chance",
+    "style": "Float",
+    "help": "The chance that a run is left unsorted.",
+    "default": 0.0,
+    "page": "Intervals"
+   },
+   {
+    "name": "Seed",
+    "label": "Seed",
+    "style": "Int",
+    "help": "Changes the random pattern of run lengths and skipped runs.",
+    "default": 1,
+    "section": true,
+    "page": "Intervals"
+   },
+   {
+    "name": "Animateseed",
+    "label": "Animate Seed",
+    "style": "Toggle",
+    "help": "A new random pattern every frame.",
+    "default": false,
+    "page": "Intervals"
+   },
+   {
+    "name": "Sortby",
+    "label": "Sort By",
+    "style": "Menu",
+    "help": "What each run is ordered by. Speed needs the motion input.",
+    "default": "brightness",
+    "menu": [
+     {
+      "name": "brightness",
+      "label": "Brightness"
+     },
+     {
+      "name": "lightness",
+      "label": "Lightness"
+     },
+     {
+      "name": "intensity",
+      "label": "Intensity"
+     },
+     {
+      "name": "minimum",
+      "label": "Minimum"
+     },
+     {
+      "name": "maximum",
+      "label": "Maximum"
+     },
+     {
+      "name": "hue",
+      "label": "Hue"
+     },
+     {
+      "name": "saturation",
+      "label": "Saturation"
+     },
+     {
+      "name": "red",
+      "label": "Red"
+     },
+     {
+      "name": "green",
+      "label": "Green"
+     },
+     {
+      "name": "blue",
+      "label": "Blue"
+     },
+     {
+      "name": "speed",
+      "label": "Speed"
+     },
+     {
+      "name": "depth",
+      "label": "Depth"
+     }
+    ],
+    "page": "Sorting"
+   },
+   {
+    "name": "Direction",
+    "label": "Direction",
+    "style": "Menu",
+    "help": "Which end of each run the highest values go to.",
+    "default": "up",
+    "menu": [
+     {
+      "name": "up",
+      "label": "Highest Up"
+     },
+     {
+      "name": "down",
+      "label": "Highest Down"
+     }
+    ],
+    "page": "Sorting"
+   },
+   {
+    "name": "Perchannel",
+    "label": "Per Channel",
+    "style": "Toggle",
+    "help": "Sort red, green and blue separately, for chromatic streaks. Ignores Sort By.",
+    "default": false,
+    "section": true,
+    "page": "Sorting"
+   },
+   {
+    "name": "Mirror",
+    "label": "Mirror",
+    "style": "Toggle",
+    "help": "Highest values go to the middle of each run and fall away to both ends.",
+    "default": false,
+    "page": "Sorting"
+   },
+   {
+    "name": "Speedscale",
+    "label": "Speed Scale",
+    "style": "Float",
+    "help": "Multiplies speed before it is used as a sort key.",
+    "default": 6.0,
+    "page": "Sorting"
+   },
+   {
+    "name": "Usemask",
+    "label": "Limit Output To Mask",
+    "style": "Toggle",
+    "help": "Only show the sorted picture where the mask input is bright.",
+    "default": false,
+    "page": "Mask"
+   },
+   {
+    "name": "Maskinvert",
+    "label": "Invert Mask",
+    "style": "Toggle",
+    "help": "Use the mask input upside down.",
+    "default": false,
+    "page": "Mask"
+   },
+   {
+    "name": "Morph",
+    "label": "Morph",
+    "style": "Toggle",
+    "help": "Rearrange this picture into the fifth input: the pixel of rank r goes where rank r sits in that picture.",
+    "default": false,
+    "page": "Morph"
+   },
+   {
+    "name": "Morphamount",
+    "label": "Amount",
+    "style": "Float",
+    "help": "0 is the original picture, 1 is fully rearranged. Animate this for a transition.",
+    "default": 1.0,
+    "page": "Morph"
+   },
+   {
+    "name": "Preset",
+    "label": "Preset",
+    "style": "Menu",
+    "help": "Pick a look. Every other setting goes back to its default, then the look applies.",
+    "default": "classic",
+    "menu": [
+     {
+      "name": "classic",
+      "label": "Classic"
+     },
+     {
+      "name": "meltdown",
+      "label": "Meltdown"
+     },
+     {
+      "name": "rain",
+      "label": "Rain"
+     },
+     {
+      "name": "contour",
+      "label": "Contour"
+     },
+     {
+      "name": "spectrum",
+      "label": "Spectrum"
+     },
+     {
+      "name": "crosshatch",
+      "label": "Crosshatch"
+     },
+     {
+      "name": "bars",
+      "label": "Glitch Bars"
+     },
+     {
+      "name": "burst",
+      "label": "Burst"
+     },
+     {
+      "name": "vortex",
+      "label": "Vortex"
+     },
+     {
+      "name": "tear",
+      "label": "Motion Tear"
+     },
+     {
+      "name": "chromatic",
+      "label": "Chromatic"
+     },
+     {
+      "name": "flame",
+      "label": "Flame"
+     },
+     {
+      "name": "smoke",
+      "label": "Smoke"
+     },
+     {
+      "name": "reassemble",
+      "label": "Reassemble"
+     }
+    ],
+    "page": "Presets"
+   },
+   {
+    "name": "Presetname",
+    "label": "Save As",
+    "style": "Str",
+    "help": "Name for Save Preset. An existing name is replaced.",
+    "default": "my look",
+    "section": true,
+    "page": "Presets"
+   },
+   {
+    "name": "Savepreset",
+    "label": "Save Preset",
+    "style": "Pulse",
+    "help": "Keep the current settings as a preset in this component.",
+    "page": "Presets"
+   }
+  ],
   "PrismTOP": [
    {
     "name": "Res",
@@ -27314,82 +29197,6 @@
     "page": "Callbacks"
    }
   ],
-  "SlideShow": [
-   {
-    "name": "Res",
-    "label": "Res",
-    "style": "XYZW",
-    "help": "The output resolution. 1920 by 1080 unless you set it.",
-    "size": 2,
-    "default": 0.0,
-    "page": "Custom"
-   },
-   {
-    "name": "Folder",
-    "label": "Folder",
-    "style": "Folder",
-    "help": "The folder of images to play.",
-    "default": "",
-    "page": "Custom"
-   },
-   {
-    "name": "Select",
-    "label": "Select",
-    "style": "Int",
-    "help": "The slide shown now. Next, Prev and the timer set it; set it yourself to jump to a slide.",
-    "default": 0,
-    "page": "Custom"
-   },
-   {
-    "name": "Period",
-    "label": "Period",
-    "style": "Float",
-    "help": "Seconds per slide. 0 stops the timer, so slides change only on Next and Prev.",
-    "default": 10.0,
-    "page": "Custom"
-   },
-   {
-    "name": "Autoskipondone",
-    "label": "Auto-Skip on Done",
-    "style": "Toggle",
-    "help": "For movies: go to the next slide when the current movie reaches its end, without waiting for Period. Stills are unaffected.",
-    "default": false,
-    "page": "Custom"
-   },
-   {
-    "name": "Opacity",
-    "label": "Crossfade Opacity",
-    "style": "Float",
-    "help": "How strongly the previous slide lingers through the crossfade: higher is a longer fade.",
-    "default": 0.9,
-    "section": true,
-    "page": "Custom"
-   },
-   {
-    "name": "Random",
-    "label": "Random",
-    "style": "Toggle",
-    "help": "Shuffle the order, with a new shuffle each time the folder has played through.",
-    "default": false,
-    "section": true,
-    "page": "Custom"
-   },
-   {
-    "name": "Next",
-    "label": "Next",
-    "style": "Pulse",
-    "help": "Step to the next slide.",
-    "section": true,
-    "page": "Custom"
-   },
-   {
-    "name": "Prev",
-    "label": "Prev",
-    "style": "Pulse",
-    "help": "Step back to the previous slide.",
-    "page": "Custom"
-   }
-  ],
   "ThresholdColor": [
    {
     "name": "Comparator",
@@ -27504,6 +29311,205 @@
     "help": "Width of the soft edge around the threshold; pixels near it fade between their colour and black instead of cutting hard. 0 is a hard cut.",
     "default": 0.0,
     "page": "Custom"
+   }
+  ],
+  "Toon": [
+   {
+    "name": "Active",
+    "label": "Active",
+    "style": "Toggle",
+    "help": "Off passes the picture through and cooks nothing.",
+    "default": true,
+    "page": "Toon"
+   },
+   {
+    "name": "Mix",
+    "label": "Mix",
+    "style": "Float",
+    "help": "How much of the toon picture replaces the original. 0 is the original, 1 is fully toon.",
+    "default": 1.0,
+    "page": "Toon"
+   },
+   {
+    "name": "Bands",
+    "label": "Tone Bands",
+    "style": "Int",
+    "help": "How many flat tones each colour is cut into, shadow to highlight. 2 is hard poster, 8 barely reads as bands.",
+    "default": 4,
+    "section": true,
+    "page": "Toon"
+   },
+   {
+    "name": "Bandsoft",
+    "label": "Band Softness",
+    "style": "Float",
+    "help": "Width of the step between two tones, as a fraction of a band. 0 is a razor edge that can crawl on moving gradients, 1 is no banding.",
+    "default": 0.08,
+    "page": "Toon"
+   },
+   {
+    "name": "Shadowfloor",
+    "label": "Shadow Floor",
+    "style": "Float",
+    "help": "Brightness of the darkest tone. 0 lets shadows go to black, higher keeps colour in them.",
+    "default": 0.16,
+    "page": "Toon"
+   },
+   {
+    "name": "Saturation",
+    "label": "Saturation",
+    "style": "Float",
+    "help": "Colour intensity after banding. 1 keeps the picture, 0 is greyscale.",
+    "default": 1.25,
+    "page": "Toon"
+   },
+   {
+    "name": "Simplify",
+    "label": "Simplify",
+    "style": "Float",
+    "help": "Flatten areas before banding while keeping edges, in pixels at 720p. Use 2 to 6 on video and photos; 0 skips the step and costs nothing.",
+    "default": 0.0,
+    "section": true,
+    "page": "Toon"
+   },
+   {
+    "name": "Linesource",
+    "label": "Line Source",
+    "style": "Menu",
+    "help": "Where the ink comes from. Picture Edges works on anything. Depth needs a Render TOP below and only inks real shapes, not textures.",
+    "default": "picture",
+    "menu": [
+     {
+      "name": "picture",
+      "label": "Picture Edges"
+     },
+     {
+      "name": "depth",
+      "label": "Depth"
+     },
+     {
+      "name": "both",
+      "label": "Depth And Picture"
+     }
+    ],
+    "page": "Lines"
+   },
+   {
+    "name": "Render",
+    "label": "Render TOP",
+    "style": "TOP",
+    "help": "The Render TOP whose depth draws the ink and tells the background from the scene. It must be the render this picture came from. Empty uses picture edges only.",
+    "default": "",
+    "page": "Lines"
+   },
+   {
+    "name": "Linewidth",
+    "label": "Line Width",
+    "style": "Float",
+    "help": "Ink half-width in pixels at 720p; it scales with output height so a recording keeps the same weight. 0 removes the lines.",
+    "default": 1.2,
+    "section": true,
+    "page": "Lines"
+   },
+   {
+    "name": "Linestrength",
+    "label": "Line Strength",
+    "style": "Float",
+    "help": "Opacity of the ink. 0 leaves bands only.",
+    "default": 1.0,
+    "page": "Lines"
+   },
+   {
+    "name": "Linecolor",
+    "label": "Line Color",
+    "style": "RGBA",
+    "help": "Colour of the ink lines.",
+    "size": 3,
+    "default": 0.07,
+    "page": "Lines"
+   },
+   {
+    "name": "Edgethreshold",
+    "label": "Edge Threshold",
+    "style": "Float",
+    "help": "How strong a colour change becomes a line. Lower inks more detail, higher keeps only the strongest edges.",
+    "default": 0.1,
+    "section": true,
+    "page": "Lines"
+   },
+   {
+    "name": "Depththreshold",
+    "label": "Depth Threshold",
+    "style": "Float",
+    "help": "How large a depth break becomes a line, relative to depth. Lower draws creases between surfaces too, higher keeps only silhouettes.",
+    "default": 0.03,
+    "section": true,
+    "page": "Lines"
+   },
+   {
+    "name": "Linefade",
+    "label": "Fade Distance",
+    "style": "Float",
+    "help": "World distance at which depth lines have faded away, so the far distance stays calm.",
+    "default": 900.0,
+    "page": "Lines"
+   },
+   {
+    "name": "Bandbackground",
+    "label": "Band Background",
+    "style": "Toggle",
+    "help": "Also cut the empty background, such as a sky gradient, into tones. Off leaves it smooth.",
+    "default": false,
+    "page": "Lines"
+   },
+   {
+    "name": "Preset",
+    "label": "Preset",
+    "style": "Menu",
+    "help": "Pick a look. Every other setting goes back to its default, then the look applies.",
+    "default": "comic",
+    "menu": [
+     {
+      "name": "comic",
+      "label": "Comic"
+     },
+     {
+      "name": "poster",
+      "label": "Poster"
+     },
+     {
+      "name": "paint",
+      "label": "Painterly"
+     },
+     {
+      "name": "ink",
+      "label": "Ink Drawing"
+     },
+     {
+      "name": "pastel",
+      "label": "Pastel"
+     },
+     {
+      "name": "bold",
+      "label": "Bold Lines"
+     }
+    ],
+    "page": "Presets"
+   },
+   {
+    "name": "Presetname",
+    "label": "Save As",
+    "style": "Str",
+    "help": "Name for Save Preset. An existing name is replaced.",
+    "default": "my look",
+    "page": "Presets"
+   },
+   {
+    "name": "Savepreset",
+    "label": "Save Preset",
+    "style": "Pulse",
+    "help": "Keep the current settings as a preset inside this component.",
+    "page": "Presets"
    }
   ],
   "TopToMidi": [
@@ -28679,6 +30685,7 @@
    "overlay",
    "toolbar"
   ],
+  "Datamosh": [],
   "EaseInterpolator": [],
   "ExpressionPOP": [
    "opmenu"
@@ -28789,9 +30796,11 @@
    "overlay",
    "toolbar"
   ],
+  "FNS_Portal": [],
   "FNS_PreviewPanel": [
    "panebar"
   ],
+  "FNS_ProjectCommands": [],
   "FNS_ProSceneChanger": [],
   "FNS_QuickCollapse": [],
   "FNS_QuickPane": [],
@@ -28819,6 +30828,7 @@
   ],
   "FNS_SimpleSceneChanger": [],
   "FNS_SpaceMaker": [],
+  "FNS_StreamDeck": [],
   "FNS_SwapOps": [
    "toolbar"
   ],
@@ -28833,12 +30843,14 @@
   "FNS_VSCodeTools": [
    "toolbar"
   ],
+  "FrequencyMod": [],
   "InfinityCHOP": [],
   "InstanceTrailer": [],
   "KinectSinglePlayer": [],
   "LayerSep3D": [],
   "LinkOPs": [],
   "MaskDraw": [],
+  "MediaPlayer": [],
   "midiMapper": [
    "hub",
    "toolbar"
@@ -28852,6 +30864,7 @@
   "Particles2D_POP": [],
   "ParticlesGpuUltimate": [],
   "PasteFromClipboard": [],
+  "PixelSort": [],
   "PrismTOP": [
    "opmenu"
   ],
@@ -28862,10 +30875,10 @@
    "opmenu"
   ],
   "SeqMod": [],
-  "SlideShow": [],
   "ThresholdColor": [
    "opmenu"
   ],
+  "Toon": [],
   "TopToMidi": []
  },
  "surface_entries": {
@@ -29620,6 +31633,14 @@
    "help": "Open the author's page in your browser."
   },
   {
+   "name": "Version",
+   "label": "Version",
+   "style": "Str",
+   "help": "Version of this component.",
+   "default": "",
+   "readonly": true
+  },
+  {
    "name": "Build",
    "label": "Build Number",
    "style": "Int",
@@ -29640,14 +31661,6 @@
    "label": "Touch Build",
    "style": "Str",
    "help": "TouchDesigner build this component was last saved with.",
-   "default": "",
-   "readonly": true
-  },
-  {
-   "name": "Version",
-   "label": "Version",
-   "style": "Str",
-   "help": "FNS_CommandKit version.",
    "default": "",
    "readonly": true
   },

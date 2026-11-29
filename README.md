@@ -52,7 +52,7 @@ Working with a coding agent? FNSTools ships an agent skill: run **Install agent 
 
 ## For tool developers
 
-Building a tool that publishes into the toolkit, a button on the toolbar, an entry in a pane bar or the main menu, a tab in the palette, a settings page? Download the developer kit, [`FNSTools-DevKit.zip`](https://storage.functionstore.tools/fnstools/latest/FNSTools-DevKit.zip): the eleven registries, each as its own `.tox`, with a README. Drop the ones your tool publishes into at the root of a development project. No picker, no updater, so take the kit of the release you target. Each registry page on [functionstore.tools/docs](https://functionstore.tools/docs/) carries its contract, and the pattern itself is in [docs/RegistryScheme.md](docs/RegistryScheme.md).
+Building a tool that publishes into the toolkit, a button on the toolbar, an entry in a pane bar or the main menu, a tab in the palette, a settings page? Download the developer kit, [`FNSTools-DevKit.zip`](https://storage.functionstore.tools/fnstools/latest/FNSTools-DevKit.zip): the twelve registries, each as its own `.tox`, with a README. Drop the ones your tool publishes into at the root of a development project. No picker, no updater, so take the kit of the release you target. Each registry page on [functionstore.tools/docs](https://functionstore.tools/docs/) carries its contract, and the pattern itself is in [docs/RegistryScheme.md](docs/RegistryScheme.md).
 
 ## Updates
 

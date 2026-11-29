@@ -68,7 +68,9 @@ one.
 ## Resetting and saving defaults
 
 - **One parameter:** hover it and press `Ctrl+Shift+R` to put it back to its
-  default.
+  default. The same is **Reset hovered par** of
+  [CustomParTools](/docs/fns-custompartools/#default-and-range-of-the-hovered-parameter),
+  which can also set the hovered parameter's default and range.
 - **The whole page:** Ctrl+right-click the button, or press
   `Ctrl+Shift+Alt+R`, to reset every parameter on the selected operator's
   open page.

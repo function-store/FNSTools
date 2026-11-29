@@ -18,7 +18,7 @@ You can also use [the online picker](/get/) and paste its install command into t
 
 ## Building a tool against FNSTools
 
-A tool publishes into the toolkit's registries: a button on the toolbar, an entry in a pane bar or the main menu, a tab in the palette, a settings page. To build one without installing the toolkit, download the developer kit, [`FNSTools-DevKit.zip`](https://storage.functionstore.tools/fnstools/latest/FNSTools-DevKit.zip): the eleven registries, each as its own `.tox`, with a README. Drag the ones your tool publishes into at the root of a development project; one is enough, and they work together. No picker, no updater, so take the kit of the release you target. Each registry's page in the [docs](/docs/) carries its contract; stamp a host into your component from the registry and register from your component's init.
+A tool publishes into the toolkit's registries: a button on the toolbar, an entry in a pane bar or the main menu, a tab in the palette, a settings page. To build one without installing the toolkit, download the developer kit, [`FNSTools-DevKit.zip`](https://storage.functionstore.tools/fnstools/latest/FNSTools-DevKit.zip): the twelve registries, each as its own `.tox`, with a README. Drag the ones your tool publishes into at the root of a development project; one is enough, and they work together. No picker, no updater, so take the kit of the release you target. Each registry's page in the [docs](/docs/) carries its contract; stamp a host into your component from the registry and register from your component's init.
 
 ## Add or remove tools later
 
