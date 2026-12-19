@@ -15,7 +15,7 @@ The shared **core** is installed with your first tool selection. It consists mai
 
 ## Registries are the backbone
 
-A registry owns one place in TouchDesigner's interface and decides what appears there. There are nine.
+A registry coordinates one part of TouchDesigner, from a row of toolbar buttons to the settings that tools save. All twelve are available individually in the [FNSTools DevKit](/dev/).
 
 | Registry | The surface it owns |
 |---|---|
@@ -26,12 +26,15 @@ A registry owns one place in TouchDesigner's interface and decides what appears 
 | [PaneTypeRegistry](/docs/fns-panetyperegistry/) | the pane-type menu |
 | [PaletteRegistry](/docs/fns-paletteregistry/) | tabs in the Palette Browser |
 | [TimelineRegistry](/docs/fns-timelineregistry/) | panels in the timeline |
+| [PaneSearchRegistry](/docs/fns-panesearchregistry/) | controls in each network editor's find bar |
+| [OverlayRegistry](/docs/fns-overlayregistry/) | layers and corner panels over the network editor |
 | [HubRegistry](/docs/fns-hubregistry/) | the tabs of the Hub window |
-| [ConfigRegistry](/docs/fns-configregistry/) | the settings file |
+| [ConfigRegistry](/docs/fns-configregistry/) | tool settings saved in the project or a shared file |
+| [CommandRegistry](/docs/fns-commandregistry/) | actions available to command palettes and launchers |
 
 A tool that wants a toolbar button carries a small host, and the host publishes one entry into the toolbar registry. The registry decides the order, the visibility and the placement from there, which is why you can reorder or hide anything from [Hub](/docs/fns-hub/) and have it stay that way.
 
-Registries list the installed tools. You can also clone a registry and add a host to your own component to register it, for example as a toolbar entry.
+To [add a host to your component](/dev/#quickstart), drop the registry `.tox` inside the COMP and set its **Registration** parameters. The first host starts the shared registry, even without FNSTools installed. The [command registry](/dev/#command) discovers tagged tools and needs no host.
 
 ## No tool depends on another tool
 

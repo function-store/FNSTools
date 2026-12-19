@@ -1,6 +1,6 @@
 ---
 package: FNS_MainMenuRegistry
-summary: 'TD main-menu surface registry, including project-name display. The raw master, promoted to /sys.'
+summary: 'Add a panel to the main menu bar and position it beside a built-in item using the Registration page inside your tool.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -14,13 +14,13 @@ feature_list:
     does: 'Holds the order, visibility and left or right placement of every main-menu entry, TouchDesigner''s own items and the ones tools publish alike.'
   - name: Edit from the Hub MainMenu tab
     anchor: how-to-use-it
-    does: 'The MainMenu tab of Hub reorders, hides or groups entries, so a tool''s entry can sit between TouchDesigner''s own items.'
+    does: 'The full toolkit adds a MainMenu tab in Hub to reorder, hide or group entries. In the DevKit, position your entry on its host.'
   - name: Restore TouchDesigner's order
     anchor: how-to-use-it
     does: 'The TD button in that tab puts TouchDesigner''s own items back in their original order, all visible.'
   - name: Publish an entry from a tool
     anchor: for-tool-authors
-    does: 'A tool ships a small host copy of the registry beside its widget to get a main-menu entry, reachable globally as op.FNS_MAINMENUREGISTRY.'
+    does: 'Drop the registry inside your panel, choose a Canonical Name and turn on Auto-register to add the panel to the menu bar.'
     authors: true
   - name: Pin next to a stock item
     anchor: for-tool-authors
@@ -51,8 +51,8 @@ it.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. You arrange
-the bar from Hub:
+In the DevKit, position your widget from its host's **Registration** page.
+The **full FNSTools toolkit** also lets you arrange the bar from Hub.
 
 1. Left-click the **FNS** button at the right end of the main-menu bar and pick
    the **MainMenu** tab.
@@ -73,15 +73,14 @@ as **Menu Bar Order**, **Menu Bar Side** and **Displayed** (see
 
 ## For tool authors
 
-A tool that wants a main-menu entry ships a small host copy of this registry
-alongside its widget, the way BorderlessTD's project name and the hub's own
-FNS button do. The quickest start is to drop the panel COMP on the FNS button
-and pick **MainMenu**; the COMP gets a self-registering host and appears at
-once.
+**With the [DevKit](/dev/#mainmenu)**, drop `FNS_MainMenuRegistry.tox`
+inside your panel COMP and select the new host. On **Registration**, leave
+**Widget COMP** at `..` for the parent panel, give it a unique **Canonical
+Name** and turn on **Auto-register**. Save the host with your tool. It
+starts the shared registry if the project doesn't have one.
 
-On the host, **Widget COMP** is the panel to publish (the host's parent by
-default), **Canonical Name** its unique name, and **Auto-register** keeps it
-published. Placement:
+**With the full FNSTools toolkit**, you can also drop the panel on the FNS
+button and pick **MainMenu**. Hub adds the host for you.
 
 - **Menu Bar Side** set to left packs the entry after TouchDesigner's left
   cluster; right, the default, puts it before the corner on the right.

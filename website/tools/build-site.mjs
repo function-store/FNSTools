@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { devPage, registryIds } from './build-dev.mjs';
 import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
@@ -588,6 +589,7 @@ const navLinks = [
   ['/#get', 'Install'],
   ['/#tools', 'Tools'],
   ['/docs/', 'Docs'],
+  ['/dev/', 'Dev'],
   ['/community/', 'Community'],
   ['/patreon/', 'Patreon'],
   ['/about/', 'About'],
@@ -648,7 +650,7 @@ const forTD = (title) => (/touchdesigner/i.test(title) ? title : `${title} for T
 
 /** head() options: `crumbs` adds breadcrumb data; `noindex` keeps a page out of search and the sitemap;
  *  `toolList` loads the shared tool row's stylesheet and script. */
-function head(title, description, canonical, { crumbs = null, noindex = false, toolList = false } = {}) {
+function head(title, description, canonical, { crumbs = null, noindex = false, toolList = false, devVersion = '' } = {}) {
   if (!noindex) sitemapUrls.add(canonical);
   return `<!doctype html>
 <html lang="en">
@@ -677,7 +679,9 @@ ${shareTags(canonical)}
 <link rel="stylesheet" href="/site-nav.css">
 <link rel="stylesheet" href="/docs.css?v=${docsStyleVersion}">${toolList ? `
 <link rel="stylesheet" href="/tool-list.css?v=${toolListVersion}">
-<script src="/tool-list.js?v=${toolListVersion}" defer></script>` : ''}
+<script src="/tool-list.js?v=${toolListVersion}" defer></script>` : ''}${devVersion ? `
+<link rel="stylesheet" href="/dev.css?v=${devVersion}">
+<script src="/dev.js?v=${devVersion}" defer></script>` : ''}
 </head>
 <body>`;
 }
@@ -719,6 +723,7 @@ const FOOTER = `<footer class="site">
     <div>© 2026 FNSTools · Built for TouchDesigner</div>
     <div class="footer-links">
       <a href="/docs/">Docs</a>
+      <a href="/dev/">DevKit</a>
       <a href="/changelog/">Changelog</a>
       <a href="/community/">Community</a>
       <a href="/patreon/">Patreon</a>
@@ -1092,9 +1097,10 @@ function sidebar(currentSlug) {
   const endGuides = guides.filter((g) => g.section === 'reference');
   const reference = sideGroup('§', 'Reference', [
     `      <li><a href="/features/">Feature list</a></li>`,
+    `      <li><a href="/dev/">Developer kit</a></li>`,
     `      <li><a href="/docs/${PARAMS_SLUG}/"${currentSlug === PARAMS_SLUG ? ' aria-current="page"' : ''}>Common parameters</a></li>`,
     ...endGuides.map(guideItem),
-  ].join('\n'), 2 + endGuides.length);
+  ].join('\n'), 3 + endGuides.length);
   return `<aside class="docs-side" id="docs-side">
   <div class="docs-search"><div id="search"></div></div>
 ${guideGroup}
@@ -1148,6 +1154,9 @@ for (const p of pages) {
   const badges = [
     `<span class="badge badge-cat">${GLYPH[p.category] || '·'} ${esc(p.category)}</span>`,
   ];
+  if (registryIds.has(p.name)) {
+    badges.push(`<a class="badge" href="/dev/#${registryIds.get(p.name)}">In the DevKit →</a>`);
+  }
   // A gated package is documented exactly like a free one — the decision was
   // "visible and locked", so the page is public and complete. What differs is
   // one badge and one callout saying how to get it.
@@ -1488,6 +1497,7 @@ ${sidebar(null)}
   <h1>Documentation</h1>
   <p class="lede">Setup instructions, shortcuts and reference for FNSTools.</p>
   <p class="docs-index-note">For controls shared by all tools, see the <a href="/docs/${PARAMS_SLUG}/">common parameters</a> page. To find a tool by what it does, search the <a href="/features/">feature list</a>.</p>
+  <p class="docs-index-note">Building a TouchDesigner tool? <a href="/dev/">Explore the registries and download the DevKit →</a></p>
   <p class="docs-index-note">Access labels show the lowest Patreon tier required. <a href="/patreon/">Membership and licence details →</a></p>
 ${guideCards}
 ${surfaceFilter()}
@@ -1781,6 +1791,28 @@ ${jsonLd({ '@graph': [
   fs.writeFileSync(landing, out);
 } else {
   console.warn('note: website/index.html does not exist yet — tool catalogue not injected');
+}
+
+// ---------------------------------------------------- /dev/ — developer kit
+{
+  const body = devPage({ pages, bucket: BUCKET, esc, md, highlight, featuresOf, parameters: PARAMS.packages });
+  checkLinks(body, 'content/dev/', null);
+  if (problems.length) {
+    console.error('build refused — unresolved developer kit links:\n' + problems.join('\n'));
+    process.exit(1);
+  }
+  const url = `${SITE}/dev/`;
+  const devVersion = createHash('sha256').update(fs.readFileSync(path.join(WEB, 'dev.css')))
+    .update(fs.readFileSync(path.join(WEB, 'dev.js'))).digest('hex').slice(0, 12);
+  fs.mkdirSync(path.join(WEB, 'dev'), { recursive: true });
+  fs.writeFileSync(path.join(WEB, 'dev', 'index.html'), `${head(
+    'FNSTools DevKit | Registries for TouchDesigner',
+    'Build TouchDesigner mods that work together. Drop a registry inside your tool, set its custom parameters and try the standalone DevKit in a fresh project.',
+    url, { crumbs: [['DevKit', url]], devVersion })}
+${header('/dev/')}
+${body}
+${FOOT}`);
+  console.log(`built /dev/ (${registryIds.size} registries)`);
 }
 
 // --------------------------------------------------- /patreon/ — the gate

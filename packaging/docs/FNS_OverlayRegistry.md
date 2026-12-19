@@ -25,7 +25,7 @@ feature_list:
     does: Tools can pin small clickable panels to a corner of the network editor that keep their size at any zoom and stack without overlapping.
   - name: Manage layers and widgets in Hub
     anchor: arranging-the-overlay
-    does: 'FNS_Hub''s Overlay tab lists every layer and widget: reorder them, hide one without switching its tool off, or move a widget to another corner.'
+    does: 'The full toolkit adds an Overlay tab in Hub to reorder layers, hide them or move a widget to another corner.'
   - name: Publish a layer
     anchor: for-tool-authors
     does: 'A tool hands over one TOP through a host copy of the registry, or from Python with RegisterWidget(), and the registry composites it with the rest.'
@@ -55,10 +55,14 @@ are looking at, and shows it above the nodes. Your network is left as it is.
 
 ## How to use it
 
-There is nothing to set up. The registry installs with the tools that draw on
-the network editor, such as [Cook Bar](/docs/cookbar/) and
-[QuickMarks](/docs/quickmarks/), and is promoted to `/sys` (global shortcut
-`op.FNS_OVERLAYREGISTRY`) like the toolkit's other registries.
+With the [DevKit](/dev/#overlay), you can [publish a layer](#publishing-a-layer)
+by dropping the registry inside your tool and pointing **Layer TOP** at
+your output TOP.
+
+In the full toolkit, the registry installs with tools that draw on the
+network editor, such as [Cook Bar](/docs/cookbar/) and
+[QuickMarks](/docs/quickmarks/). Both workflows start the shared registry
+in `/sys` with the shortcut `op.FNS_OVERLAYREGISTRY`.
 
 Switch one of those tools on and its drawing appears over the network editor
 you work in:
@@ -79,7 +83,7 @@ network editor, such as Cook Bar's Top List or QuickMarks' mark list. A widget
 keeps its size on screen at any zoom and stays in its corner as you pan or
 change networks. Widgets in the same corner stack without overlapping.
 
-The **Overlay** tab of [FNS_Hub](/docs/fns-hub/) lists every layer and every
+In the full toolkit, the **Overlay** tab of [Hub](/docs/fns-hub/) lists every layer and every
 corner widget in one place:
 
 - **To change which drawing sits on top**, reorder the layers.
@@ -95,8 +99,10 @@ your other FNSTools settings.
 
 ## For tool authors
 
-This section is for people writing their own tools that draw on the network
-editor.
+**With the [DevKit](/dev/#overlay)**, drop `FNS_OverlayRegistry.tox` inside
+the tool that draws the overlay. It creates the shared registry if needed.
+You can publish a TOP layer through custom parameters. Corner panels use
+the [panel widget API](#corner-widgets).
 
 ### Publishing a layer
 
@@ -104,13 +110,13 @@ A tool hands over one TOP, its layer. The registry composites it with every
 other layer and shows the result. What the layer draws is entirely up to the
 tool.
 
-To publish a layer, ship a small **host** copy of this registry in the tool.
-Its Registration page names the layer TOP (**Layer TOP**), a canonical name,
-its stacking order (**Layer Order**: higher draws on top), whether the user
-shows it (**Displayed**, a plain switch that never turns the tool off) and
-whether the tool is drawing (**Layer Active**, which follows the tool's
-**Active** unless you point it at something else). The layer is drawn only
-when both are on.
+Select the embedded host and open **Registration**. Set **Layer TOP** to
+the output TOP in your tool, choose a unique **Canonical Name** and set
+**Layer Order**. Higher numbers draw on top. Turn on **Auto-register** and
+save the tool with the host inside.
+
+**Displayed** controls visibility. **Layer Active** follows the tool's
+**Active** switch when present. Both must be on for the layer to draw.
 
 Pick the order by what the layer draws:
 

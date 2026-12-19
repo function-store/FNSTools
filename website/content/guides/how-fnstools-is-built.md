@@ -7,7 +7,7 @@ summary: The machinery under the toolkit, explained once. How one dropped file b
 
 [Architecture](/docs/guides/architecture/) is the same story in one page. This one is for the curious: people who want to know why the toolkit behaves the way it does, tool authors who want to ship something through the same rail, and anyone building their own TouchDesigner distribution who would like to borrow the parts that worked. Each tool has its own page for the everyday questions. This one is about the ideas the tools share.
 
-Everything here describes the toolkit as released on 2026-09-08 (v3.1.4). Counts change with every release; the shape stays the same.
+This guide describes the toolkit as released on 2026-09-08 (v3.1.4). For the current registry list, examples and standalone download, see the [FNSTools DevKit](/dev/).
 
 ## The shape in one paragraph
 
@@ -60,7 +60,7 @@ Three consequences fall out of the pattern:
 
 - Partial installs are possible at all. A registry discovers contributions, so a missing tool is just missing entries. The pre-3.0 toolkit was a monolith whose installer copied real buttons into the bar on every launch, and it could only be installed whole.
 - Surfaces degrade gracefully. The ToolbarRegistry injects into TD's stock bookmark bar whether or not any FNS tool has contributed a widget to it, so a single tool dropped into a bare project still shows its button.
-- The toolkit can be extended with the machinery it is built on. The registry masters ship raw and cloneable; your own component can carry a host and appear on the toolbar, the nav bar or the OP menu like any FNS tool. [Hub](/docs/fns-hub/) is the management surface: drop a panel component on the FNS button and it is stamped with a host and registered.
+- With the [DevKit](/dev/#quickstart), drop a registry inside your tool and set the host's **Registration** parameters. The first host starts the shared registry. The full FNSTools toolkit also includes [Hub](/docs/fns-hub/). Dropping a panel on its FNS button adds a host and registers the panel for you.
 
 ## Dependencies are derived
 

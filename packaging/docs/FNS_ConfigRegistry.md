@@ -1,6 +1,6 @@
 ---
 package: FNS_ConfigRegistry
-summary: 'There are a couple of components whose states/contents you''ll probably want to synchronize between your projects, such as OpTemplates, ExprHotStrings, or Global ResetPLS exceptions.'
+summary: 'Keep settings with your project or use the full toolkit to share tool settings between projects.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -15,22 +15,22 @@ features:
 feature_list:
   - name: Settings page for every tool
     anchor: the-settings-page
-    does: 'OpenSettingsUI() opens one page, served by Console on localhost, listing every registered tool with its version and editable parameters.'
+    does: 'In the full toolkit, OpenSettingsUI() opens a Console page listing every registered tool with its version and editable parameters.'
   - name: Sync settings across projects
     anchor: where-your-settings-are-kept
-    does: 'Gathers every tool''s custom parameters, plus extra state from tools like OpTemplates, into one JSON file in the User Palette, outside the .toe.'
+    does: 'With global scope in the full toolkit, one JSON file in the User Palette holds each tool''s custom parameters and any extra state.'
   - name: Automatic load and save
     anchor: where-your-settings-are-kept
-    does: 'Each tool loads its section once per session, which can be turned off per tool; settings save on project pre-save and before an update.'
+    does: 'With global scope, tools can load settings once per session. The toolkit saves them before a project save or an update.'
   - name: Save All and Load All
     anchor: how-to-use-it
-    does: 'One pulse, or a quick-launch command, syncs every tool''s settings to or from the JSON file at once.'
+    does: 'With global scope, one pulse or quick-launch command syncs every tool''s settings to or from the JSON file.'
   - name: Global or per project
     anchor: where-your-settings-are-kept
-    does: 'Settings either roam through the one file to every project on the machine, or stay in the project file.'
+    does: 'The DevKit keeps settings in the project file. The full toolkit also lets you share them across projects on the same machine.'
   - name: Host copy per tool
     anchor: making-a-tool-remember-its-settings
-    does: 'A tool persists its settings by carrying a small host copy, shown as its Registry page, which forwards to the single promoted /sys registry.'
+    does: 'Drop ConfigRegistry inside a tool, choose a Canonical Name and turn on Auto-register. The DevKit uses project scope. The full toolkit also supports global scope.'
     authors: true
 ---
 
@@ -55,9 +55,10 @@ the `.toe`.
 
 ## How to use it
 
-ConfigRegistry is one of the toolkit's **core** packages, always installed,
-so there is nothing to add. Change a tool's settings as usual and save the
-project; open another project and the tool comes up the way you left it.
+With the **DevKit**, settings stay in the project. See
+[Making a tool remember its settings](#making-a-tool-remember-its-settings)
+to set up a host. The **full FNSTools toolkit** also provides a settings
+window and can share settings between projects.
 
 - **To see every tool's settings in one place**, run **Open FNS settings**
   from quick-launch, or call `op.FNS_CONFIGREGISTRY.OpenSettingsUI()`. See
@@ -126,18 +127,19 @@ or stay on project.
 
 ## Making a tool remember its settings
 
-ConfigRegistry ships as its own package, promoted to `/sys` (global shortcut
-`op.FNS_CONFIGREGISTRY`). Every tool that wants its settings to persist
-carries a small **host** copy of it, visible as the tool's own `Registry`
-page (the `Cf`-prefixed section; every control in it is listed under
-[What it adds to a registered tool](#registry-section)).
+**With the [DevKit](/dev/#config)**, drop `FNS_ConfigRegistry.tox` inside
+your tool. Open **Registration** on the embedded host. Keep **Tool COMP**
+at `..`, give it a stable **Canonical Name**, choose **Persist Parameters**
+and any **Exclude Pars** or **Exclude Pages**, then turn on **Auto-register**.
+Save the tool with its host inside. The host starts the shared registry if
+needed. With **Promote Parameters** on, the tool's own **Registry** page
+also shows the [settings controls](#registry-section).
 
 Tools carry a host copy of the registry, but every host forwards to the
 promoted `/sys` global, so there is exactly one source of settings however
 many tools you have installed. Removing a tool's host means that tool's
 settings stop syncing, and nothing else breaks.
 
-For a component of your own, [ConfigHost](/docs/fns-confighost/) is the same
-host as a standalone package: drop it in, give it a canonical name, and the
-component's parameters join the file. Its page also shows how to save state
-that is not a parameter.
+[ConfigHost](/docs/fns-confighost/) is also available as a separate download.
+It follows the same scope rules. Its guide shows how to save extra state,
+such as rows in a table.

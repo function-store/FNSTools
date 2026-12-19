@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <!-- Small line icons double as controls in the illustrations. -->
+    <path id="icon-toolbar" d="M3 5h18v14H3zM3 12h18M6 8.5h1m3 0h1m3 0h1"/>
+    <path id="icon-navbar" d="M3 5h18v14H3zM7 9l3 3-3 3m6-6 3 3-3 3"/>
+    <path id="icon-mainmenu" d="M3 5h18M3 10h18M3 15h12M3 20h8"/>
+    <path id="icon-opmenu" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7"/>
+    <path id="icon-panesearch" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6"/>
+    <path id="icon-timeline" d="M3 8h18v11H3zM7 12v3m5-12v18m5-9v3"/>
+    <path id="icon-panetype" d="M3 4h18v16H3zM10 4v16m0-8h11"/>
+    <path id="icon-palette" d="M3 6h7l2 3h9v11H3zM3 12h18"/>
+    <path id="icon-overlay" d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+    <path id="icon-hub" d="M3 4h18v16H3zM3 10h18M9 4v6m6-6v6"/>
+    <path id="icon-config" d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8M7 4h4v4H7zm6 6h4v4h-4zm-4 6h4v4H9z"/>
+    <path id="icon-command" d="M9 9H6a3 3 0 1 1 3-3v12a3 3 0 1 1-3-3h12a3 3 0 1 1-3 3V6a3 3 0 1 1 3 3z"/>
+    <path id="icon-download" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+    <path id="icon-enlarge" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6M7 10h6m-3-3v6"/>
+    <path id="icon-features" d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/>
+
+    <!-- A small generative viewer. Rotate one loop into a 32-strand rosette. -->
+    <linearGradient id="wire-light" x2="0.85" y2="1">
+      <stop stop-color="#fff5b0"/><stop offset=".48" stop-color="#ffbb23"/><stop offset="1" stop-color="#e74a08"/>
+    </linearGradient>
+    <ellipse id="petal" cx="26" cy="0" rx="33" ry="15" transform="rotate(32 26 0)"/>
+    <g id="petals-2"><use href="#petal"/><use href="#petal" transform="rotate(11.25)"/></g>
+    <g id="petals-4"><use href="#petals-2"/><use href="#petals-2" transform="rotate(22.5)"/></g>
+    <g id="petals-8"><use href="#petals-4"/><use href="#petals-4" transform="rotate(45)"/></g>
+    <g id="petals-16"><use href="#petals-8"/><use href="#petals-8" transform="rotate(90)"/></g>
+    <g id="bloom" fill="none" stroke="url(#wire-light)" stroke-width="1.25">
+      <use href="#petals-16"/><use href="#petals-16" transform="rotate(180)"/>
+    </g>
+    <g id="wave" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M0 0h184M2-3v6m4-8V5m4-7V2m4-10V8m4-20v24m4-21V9m4-23v28m4-24v20m4-17V7m4-11V4m4-6v4m4-8V6m4-16v20m4-25v30m4-27v24m4-18V6m4-16v20m4-15V5m4-8v6m4-11V8m4-13v10m4-7V2m4-6v8m4-11V7m4-18v22m4-25v28m4-24v20m4-15V5m4-14v18m4-15V6m4-8V2m4-6v8m4-11V7m4-18v22m4-24v26m4-19V6m4-16v20m4-17V7m4-12v10m4-8V3m4-9v12m4-10V4m4-6v4m4-7v10m4-9V4m4-6V2"/>
+    </g>
+    <!-- The registry examples use a 640 × 314 editor. Its controls are also
+         used in workspace.svg. Positions follow the TD demos in content/media. -->
+    <g id="td-window-icon">
+      <path d="M0 0h14v14H0z" fill="#6f734f"/>
+      <path d="M2 0v14M12 0v14M0 2h14M0 12h14" stroke="#1b1d17" stroke-width="1.5"/>
+      <circle cx="7" cy="7" r="4.7" fill="#15170f"/>
+      <circle cx="7" cy="7" r="2.6" fill="#bec292"/>
+    </g>
+    <g id="td-title">
+      <path d="M0 0h640v21H0z" fill="#444342"/>
+      <use href="#td-window-icon" x="5" y="3"/>
+      <text x="25" y="14.8" fill="#f2f2f2">TouchDesigner 2025.33070: studio.toe</text>
+      <path d="M534 10h10m31-4h9v9h-9zM616 6l9 9m-9 0 9-9" fill="none" stroke="#ddd"/>
+    </g>
+    <g id="td-menu">
+      <path d="M0 0h640v21H0z" fill="#27292d"/>
+      <text y="15"><tspan x="7">File</tspan><tspan x="39">Edit</tspan><tspan x="73">Dialogs</tspan><tspan x="128">Help</tspan></text>
+      <path d="M166 2h23v17h-23zM191 2h25v17h-25zM218 2h62v17h-62zM282 2h55v17h-55z" stroke="#62646c" fill="#35373f"/>
+      <path d="M167 3h21v15h-21z" fill="#c08243"/>
+      <text x="169" y="14.7" fill="#23170d" font-size="11.5">O|I</text>
+      <text y="14.6"><tspan x="197" fill="#797b84">60</tspan><tspan x="228">FPS  60</tspan><tspan x="297">GPU</tspan><tspan x="360">Realtime</tspan></text>
+      <path d="M343 5h11v11h-11zM345 7l7 7m0-7-7 7" fill="none" stroke="#b1b1b3"/>
+      <path d="M417 2h220v17H417z" fill="#393b42" stroke="#505159"/>
+    </g>
+    <g id="td-bookmark-bar">
+      <path d="M0 0h640v21H0z" fill="#303134"/>
+      <path d="M1 2h18v17H1zM21 2h18v17H21zM47 3v15" stroke="#63656e" fill="none"/>
+      <path d="M4 5h12v10H4zm2 8 4-5 4 5M24 12l6 3 6-3M30 5v8m-3-3 3 3 3-3" fill="none" stroke="#b2b4c1" stroke-width="1.4"/>
+    </g>
+    <g id="td-back" stroke="#b9bbca" fill="none" stroke-linejoin="round">
+      <path d="M5 10 11 5v3h6v4h-6v3z"/>
+    </g>
+    <g id="td-panebar">
+      <path d="M0 0h640v21H0z" fill="#353740"/>
+      <path d="M0 .5h640v20H0zM21 0v20M42 0v20M63 0v20M84 0v20M105 0v20M126 0v20M147 0v20M553 0v20M576 0v20M597 0v20M618 0v20" stroke="#646571" fill="none"/>
+      <g fill="#b3b6c5">
+        <path d="M5 8h11l-5.5 6zM27 6h9v9h-9zM115.5 3l2 5h5.5l-4.5 3.5 1.8 5-4.8-3.1-4.8 3.1 1.8-5L108 8h5.5z"/>
+        <use href="#td-back" x="42"/><use href="#td-back" transform="translate(84 0) scale(-1 1)" opacity=".4"/>
+        <path d="M89 10h11m-5.5-5v10M130 9l6.5-5 6.5 5m-11-1v8h9V8M560 10h9m-4.5-4.5v9M598 5m5 1h9v9h-9zM628.5 4v11m-4-4 4 4 4-4" stroke="#b3b6c5" stroke-width="1.5" fill="none"/>
+        <text x="583" y="15">0</text>
+      </g>
+      <text x="154" y="15">/  project1  /  &gt;&gt;</text>
+    </g>
+
+    <!-- Operator families have their own rails, ports, flags and viewer frames. -->
+    <g id="td-flags" stroke="currentColor" fill="none" stroke-width="1.2">
+      <path d="M0 14h14M0 28h14M0 42h14M0 56h14" opacity=".48"/>
+      <circle cx="7" cy="7" r="4.2"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/>
+      <path d="M2 26l4-8 2 2 4-4-4 9-2-2z" stroke="none" fill="currentColor"/>
+      <path d="M4.6 50a2.7 2.7 0 0 1 4.8-1.6l1-2.2a1.8 1.8 0 0 1 2.7 1.6" stroke-linecap="round"/>
+      <circle cx="6.4" cy="51" r="2.6" fill="currentColor"/>
+    </g>
+    <g id="td-star">
+      <rect width="14" height="14" fill="#242529" stroke="#6b6c6d"/>
+      <path d="m7 1 1.6 4.4L13 7 8.6 8.6 7 13 5.4 8.6 1 7l4.4-1.6z" fill="#515359"/>
+    </g>
+    <g id="td-comp">
+      <path d="M0 0h121v12H0zM0 78h121v-8H0zM0 12h8v58H0z" fill="#222324" stroke="#6c6e70"/>
+      <rect x="8" y="12" width="113" height="58" fill="#717273" stroke="#898b8e"/>
+      <path d="M8 12h14v58H8z" fill="#222324" stroke="#53565b"/>
+      <use href="#td-flags" x="8" y="12" color="#9b9d9e"/>
+      <path d="M12 44l6 6m-6 0 6-6" stroke="#9b9d9e" stroke-width="2.4"/>
+      <rect x="26" y="15" width="86" height="52" fill="#0d0d0f"/>
+      <use href="#bloom" transform="translate(69 41) scale(.47)"/>
+      <path d="M115 33h6v16h-6z" fill="#494268" stroke="#8983ac"/>
+      <rect y="80" width="105" height="14" fill="#232427" stroke="#6b6c6d"/>
+      <use href="#td-star" x="107" y="80"/>
+      <text x="3" y="91">my_tool</text>
+    </g>
+    <g id="td-top">
+      <rect x="18" width="103" height="67" fill="#747476" stroke="#939396"/>
+      <path d="M0 0h20v67H0zM6 0v67M0 27h6v13H0zM114 27h7v13h-7z" fill="#4a4468" stroke="#8983ac"/>
+      <use href="#td-flags" x="6" color="#b4a9d8"/>
+      <path d="M9 35h8m-4-4 4 4-4 4" fill="none" stroke="#b4a9d8" stroke-width="2.2"/>
+      <rect x="23" y="3" width="88" height="61" fill="#111114"/>
+      <use href="#bloom" transform="translate(67 33.5) scale(.52)"/>
+      <rect y="69" width="89" height="14" fill="#232427" stroke="#6b6c6d"/>
+      <rect x="91" y="69" width="14" height="14" fill="#222326" stroke="#6b6c6d"/>
+      <circle cx="98" cy="76" r="4" fill="#253752"/>
+      <use href="#td-star" x="107" y="69"/>
+    </g>
+    <g id="td-patch" fill="#d0d1d6" font-family="Consolas, 'Liberation Mono', monospace" font-size="13">
+      <path d="M172 156C210 156 217 162 257 162M378 162C420 162 424 156 467 156" stroke="#9d91cc" stroke-width="1.6" fill="none"/>
+      <rect x="45" y="109" width="133" height="106" fill="#104213" stroke="#10dd10" stroke-width="2"/>
+      <use href="#td-comp" x="51" y="115"/>
+      <use href="#td-top" x="257" y="128.5"/><text x="260" y="208.5">level1</text>
+      <use href="#td-top" x="467" y="122.5"/><text x="470" y="202.5">null1</text>
+    </g>
+
+    <!-- The background contribution extends the ruler. The stock transport
+         stays put and the current frame still lines up with the timecode. -->
+    <g id="td-time-settings" font-size="9.5">
+      <path d="M0 0h149v68H0z" fill="#37393f"/>
+      <path d="M1 1h147v13H1z" fill="#374767" stroke="#647494"/>
+      <text x="5" y="11">/　 Time: /</text>
+      <path d="M35 17h36v11H35zm0 13h36v11H35zm0 13h36v11H35zm0 13h36v10H35zM110 17h36v11h-36zm0 13h36v11h-36zm0 13h36v11h-36zm0 13h36v10h-36z" fill="#464950" stroke="#666972" stroke-width=".75"/>
+      <text y="26"><tspan x="4">Start</tspan><tspan x="39">1</tspan><tspan x="77">End</tspan><tspan x="114">600</tspan></text>
+      <text y="39"><tspan x="4">RStart</tspan><tspan x="39">1</tspan><tspan x="77">REnd</tspan><tspan x="114">600</tspan></text>
+      <text y="52"><tspan x="4">FPS</tspan><tspan x="39">60</tspan><tspan x="77">BPM</tspan><tspan x="114">120</tspan></text>
+      <text y="65"><tspan x="4">Reset</tspan><tspan x="39">1</tspan><tspan x="77">T Sig</tspan><tspan x="114">4 / 4</tspan></text>
+    </g>
+    <g id="td-ruler">
+      <path d="M0 0h490v33H0z" fill="#0b0b0c"/>
+      <path d="M.5 1h489v11H.5z" fill="#374767" stroke="#647494"/>
+      <path d="M.5 1h15v11H.5zM474 1h15v11h-15z" fill="#3c3e42" stroke="#73757a"/>
+      <path d="M5 6.5h7m466 0h7" stroke="#bbb" stroke-dasharray="1 2"/>
+      <path d="M81 14v16m82-16v16m82-16v16m81-16v16m82-16v16" stroke="#46484c"/>
+      <text y="25" font-size="10" fill="#a2a3a8"><tspan x="4">1</tspan><tspan x="84">100</tspan><tspan x="166">200</tspan><tspan x="248">300</tspan><tspan x="329">400</tspan><tspan x="411">500</tspan><tspan x="468">600</tspan></text>
+      <path d="M147 13v20" stroke="#bac08b"/>
+    </g>
+    <g id="td-transport" font-size="10">
+      <path d="M0 0h490v35H0z" fill="#37393f"/>
+      <g stroke="#62646b" stroke-width=".9">
+        <path d="M4 3h54v14H4zM326 3h29v29h-29zM423 18h31v14h-31z" fill="#be824a"/>
+        <path d="M4 18h54v14H4zM61 3h123v29H61zM185 3h47v29h-47zM185 17h47M235 3h29v29h-29zM266 3h28v29h-28zM296 3h28v29h-28zM357 3h28v29h-28zM387 3h28v29h-28zM456 18h31v14h-31z" fill="none"/>
+      </g>
+      <path d="M62 4h121v27H62zM186 4h45v12h-45zM186 18h45v13h-45z" fill="#080809"/>
+      <text x="6" y="14" fill="#1e130a">TimeCode</text><text x="17" y="29">Beats</text>
+      <g fill="#76a4ff">
+        <text x="68" y="25" font-family="Consolas, monospace" font-size="16.5" font-weight="bold">00:00:03.00</text>
+        <text x="189" y="14">fps: 60</text><text x="189" y="28">F: 180</text>
+      </g>
+      <path d="M244 13h1.7v9H244zM246 17.5l5-4v8zm5 0 5-4v8zM277 13h2v9h-2zm4 0h2v9h-2zm25 4.5 7-5v10zM368 17h7v1.5h-7zM397 17h9v1.5h-9zm4-4h1.5v9H401z"/>
+      <path d="M338 12v11l7-5.5z" fill="#211208"/>
+      <text x="424" y="14">Range Limit</text><text x="428" y="29" fill="#211208">Loop</text><text x="460" y="29">Once</text>
+    </g>
+    <g id="dev-editor">
+      <rect width="640" height="314" fill="#191a1d"/>
+      <use href="#td-title"/>
+      <use href="#td-menu" y="21"/>
+      <use href="#td-bookmark-bar" y="42"/>
+      <use href="#td-panebar" y="63"/>
+      <use href="#td-patch"/>
+      <use href="#td-time-settings" y="246"/>
+      <use href="#td-ruler" x="150" y="246"/>
+      <use href="#td-transport" x="150" y="279"/>
+    </g>
+
+    <!-- currentColor is the explanatory outline, keyed to the legend. -->
+    <g id="example-toolbar">
+      <rect data-focus="" x="55" y="42" width="116" height="21" fill="#27282c" stroke="currentColor" stroke-width="2"/>
+      <use href="#bloom" transform="translate(72 52.5) scale(.17)"/>
+      <text x="91" y="58" font-size="15" fill="currentColor" font-weight="600">My Tool</text>
+      <path d="M151 56v19l5-5 4 9 4-2-4-9 7-1z" fill="#fafafa" stroke="#07070a" stroke-width="1.25"/>
+    </g>
+    <g id="example-toolbar-meter">
+      <!-- The manager example can show these two registrations independently. -->
+      <g id="td-bar-button">
+        <rect x="55" y="43" width="116" height="19" fill="#232427" stroke="#62646b"/>
+        <use href="#bloom" transform="translate(72 52.5) scale(.17)"/>
+        <text x="91" y="58" font-size="15">My Tool</text>
+      </g>
+      <g id="td-bar-meter">
+        <rect data-focus="" x="179" y="42" width="172" height="21" fill="#191a1d" stroke="currentColor" stroke-width="2"/>
+        <text x="186" y="57">Out</text>
+        <path d="M214 49h90m-90 7h90" stroke="#37383a" stroke-width="4"/>
+        <g stroke-width="4" stroke-dasharray="4 1">
+          <path d="M214 49h65m-65 7h65" stroke="#70ce7f"/>
+          <path d="M279 49h15m-15 7h5" stroke="#e9b64d"/>
+        </g>
+        <text x="310" y="57" fill="#fff">−6 dB</text>
+      </g>
+    </g>
+    <g id="example-overlay">
+      <rect data-focus="" x="250" y="122" width="135" height="96" fill="transparent" stroke="currentColor" stroke-width="2"/>
+      <path d="M249 99h137v21H249z" fill="#292a30"/>
+      <path d="M249 119h81" stroke="currentColor" stroke-width="3"/>
+      <text x="255" y="114" fill="currentColor" font-size="14" font-weight="600">0.38 ms</text>
+    </g>
+    <g id="example-overlay-corner">
+      <path d="M0 84h640v162H0z" fill="#191a1d"/>
+      <use href="#td-patch" transform="translate(175 44) scale(.73)"/>
+      <rect data-focus="" x="12" y="96" width="164" height="100" fill="#222327" stroke="currentColor" stroke-width="2"/>
+      <path d="M13 97h162v24H13zM13 145h162v24H13z" fill="#34353a"/>
+      <text x="21" y="114" fill="#fff" font-weight="600">Cook time</text>
+      <path d="M154 106h11l-5.5 6z"/>
+      <g font-family="Consolas, monospace" font-size="13">
+        <text y="138"><tspan x="21">level1</tspan><tspan x="108">0.38 ms</tspan></text>
+        <text y="162"><tspan x="21">my_tool</tspan><tspan x="108">0.21 ms</tspan></text>
+        <text y="186"><tspan x="21">null1</tspan><tspan x="108">0.03 ms</tspan></text>
+      </g>
+    </g>
+    <g id="example-timeline">
+      <path d="M0 225h640v54H0zM0 279h149v35H0z" fill="#37393f"/>
+      <use href="#td-time-settings" y="225"/>
+      <use href="#td-ruler" x="150" y="225"/>
+      <rect data-focus="" x="151" y="255" width="487" height="23" fill="#141517" stroke="currentColor" stroke-width="1.8"/>
+      <use href="#wave" transform="translate(153 266.5) scale(1.31 .63)"/>
+      <use href="#wave" transform="translate(394 266.5) scale(1.31 .63)"/>
+      <path d="M297 238v41" stroke="#eeeecf" stroke-width="1.5"/>
+    </g>
+    <g id="example-timeline-transport">
+      <path d="M150 279h490v35H150z" fill="#37393f"/>
+      <use href="#td-transport" transform="translate(150 282.5) scale(.8)"/>
+      <rect data-focus="" x="546" y="282" width="90" height="29" fill="#272930" stroke="currentColor" stroke-width="2"/>
+      <path d="M591 283v27" stroke="#797b84"/>
+      <path d="M552 296.5l6-4v8zm78 0-6-4v8z" fill="currentColor"/>
+      <text y="301" fill="#fff"><tspan x="562">Cue</tspan><tspan x="599">Cue</tspan></text>
+    </g>
+    <g id="example-timeline-graph">
+      <rect x="17" y="58" width="606" height="188" fill="#393a40" stroke="#787983"/>
+      <rect x="17" y="58" width="606" height="21" fill="#344666" stroke="#71819c"/>
+      <text x="24" y="73" font-size="13" font-weight="bold" fill="#d0dbf2">Animation Editor</text>
+      <text x="585" y="73">?　×</text>
+      <path d="M18 80h604v21H18z" fill="#454952"/>
+      <path d="M183 79v167M18 101h604" stroke="#757781"/>
+      <text y="95"><tspan x="25">Animation Settings</tspan><tspan x="190">Channel Editor</tspan></text>
+      <rect data-focus="" x="509" y="81" width="108" height="18" stroke="currentColor" stroke-width="2" fill="#292b30"/>
+      <path d="M563 82v16" stroke="#70727b"/>
+      <text y="95" fill="currentColor" font-weight="600"><tspan x="523">KEY</tspan><tspan x="569">UNKEY</tspan></text>
+      <g font-size="11">
+        <path d="M62 105h115v16H62zM62 124h115v16H62zM62 143h115v16H62z" fill="#42454e" stroke="#62646b"/>
+        <text y="117"><tspan x="24">Path</tspan><tspan x="66">/project1/animation1</tspan></text>
+        <text y="136"><tspan x="24">Names</tspan><tspan x="66">tx ty</tspan></text>
+        <text x="84" y="155">Add Channels</text>
+        <path d="M22 166h137v17H22z" fill="#8cae26"/><path d="M22 184h137v17H22z" fill="#4aab23"/>
+        <text x="28" y="179" fill="#fff">tx</text><text x="28" y="197" fill="#fff">ty</text>
+        <text y="116"><tspan x="191">Grid</tspan><tspan x="224">L　M　S</tspan><tspan x="301">Snap</tspan><tspan x="346">X　1.0　　 Y　1.0</tspan></text>
+      </g>
+      <path d="M185 123h436v122H185z" fill="#1d1d1d"/>
+      <path d="M185 146h436m-436 25h436m-436 25h436m-436 25h436M215 123v122m64-122v122m64-122v122m64-122v122m64-122v122m64-122v122m64-122v122" stroke="#353536"/>
+      <path d="M215 234C242 234 242 163 279 163S314 180 343 180C405 180 407 139 471 139S578 151 599 151" fill="none" stroke="#55b438" stroke-width="1.6"/>
+      <path d="M215 234l64-19h192l128 19" stroke="#9ebc2e" fill="none" stroke-width="1.6"/>
+      <g fill="#55b438">
+        <circle cx="279" cy="163" r="3"/><circle cx="343" cy="180" r="3"/><circle cx="471" cy="139" r="3"/>
+      </g>
+      <g fill="#9ebc2e"><circle cx="279" cy="215" r="3"/><circle cx="471" cy="215" r="3"/></g>
+      <path d="M330 123v122M215 123v122M599 123v122" stroke="#8baef6"/>
+      <path d="M215 124h31v13h-31zM568 124h31v13h-31z" fill="#86a8ef"/>
+      <text y="134" font-size="10" fill="#0b1634"><tspan x="219">1</tspan><tspan x="574">600</tspan></text>
+    </g>
+
+    <g id="example-navbar">
+      <path d="M149 64h231v19H149z" fill="#353740"/>
+      <rect data-focus="" x="150" y="63" width="93" height="21" fill="#303036" stroke="currentColor" stroke-width="2"/>
+      <path d="M158 77l9-9m-8 0h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="177" y="78" fill="currentColor" font-size="13" font-weight="600">Jump to</text>
+      <text x="250" y="78">/  project1  /  &gt;&gt;</text>
+    </g>
+    <g id="example-mainmenu">
+      <path d="M160 21h480v21H160z" fill="#27292d"/>
+      <text x="168" y="36">Tutorials</text>
+      <rect data-focus="" x="222" y="21" width="114" height="21" fill="#292a30" stroke="currentColor" stroke-width="2"/>
+      <text x="248" y="36" fill="currentColor" font-size="13.5" font-weight="600">studio.toe</text>
+      <circle cx="236" cy="31.5" r="3" fill="currentColor"/>
+      <path d="M347 23h21v17h-21z" fill="#c08243"/>
+      <text x="349" y="36" fill="#23170d">O|I</text>
+      <path d="M372 23h26v17h-26zM401 23h58v17h-58zM462 23h48v17h-48zM517 26h11v11h-11zM519 28l7 7m0-7-7 7" fill="#35373f" stroke="#747781"/>
+      <text y="36"><tspan x="378">60</tspan><tspan x="411">FPS 60</tspan><tspan x="473">GPU</tspan><tspan x="535">Realtime</tspan></text>
+    </g>
+    <g id="td-opmenu">
+      <path d="M90 90h466v172H90z" fill="#000" opacity=".48"/>
+      <rect x="86" y="85" width="466" height="173" fill="#1c1e28" stroke="#84858c"/>
+      <rect x="86" y="85" width="466" height="23" fill="#334565" stroke="#75839b"/>
+      <text x="93" y="101" font-size="14" font-weight="bold" fill="#d0dbf2">OP Create Dialog</text>
+      <rect x="89" y="111" width="162" height="21" fill="#1a1c25" stroke="#777984"/>
+      <g transform="translate(88 136)" font-size="13.5" text-anchor="middle" fill="#e1e2ea">
+        <path d="M0 0h58v21H0z" fill="#121213"/><path d="M58 0h57v21H58z" fill="#584790"/>
+        <path d="M115 0h58v21h-58z" fill="#32491e"/><path d="M173 0h57v21h-57z" fill="#223f5d"/>
+        <path d="M230 0h58v21h-58z" fill="#185269"/><path d="M288 0h58v21h-58z" fill="#554a1b"/>
+        <path d="M346 0h57v21h-57z" fill="#502d3e"/><path d="M403 0h59v21h-59z" fill="#254237"/>
+        <text y="15"><tspan x="29">COMP</tspan><tspan x="86">TOP</tspan><tspan x="144">CHOP</tspan><tspan x="202">SOP</tspan><tspan x="259">POP</tspan><tspan x="317">MAT</tspan><tspan x="375">DAT</tspan><tspan x="432">Custom</tspan></text>
+      </g>
+      <text x="93" y="174" fill="#858694">TOP</text>
+    </g>
+    <g id="example-opmenu">
+      <use href="#td-opmenu"/>
+      <path d="M94 114v15" stroke="#e1e2e8"/>
+      <rect data-focus="" x="258" y="111" width="197" height="21" fill="#303038" stroke="currentColor" stroke-width="2"/>
+      <path d="M279 112v19m82-19v19m43-19v19" stroke="#71727a"/>
+      <path d="m268 115 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="currentColor"/>
+      <text y="126" font-size="13"><tspan x="288">Favorites</tspan><tspan x="367">Blur</tspan><tspan x="412">Noise</tspan></text>
+      <g fill="#a898d0" font-size="13">
+        <text y="194"><tspan x="96">Add</tspan><tspan x="248">Composite</tspan><tspan x="398">Level</tspan></text>
+        <text y="213"><tspan x="96">Blur</tspan><tspan x="248">Constant</tspan><tspan x="398">Noise</tspan></text>
+        <text y="232"><tspan x="96">Cache</tspan><tspan x="248">Crop</tspan><tspan x="398">Null</tspan></text>
+      </g>
+    </g>
+    <g id="example-opmenu-search">
+      <use href="#td-opmenu"/>
+      <text x="94" y="126" font-size="14">grain</text>
+      <path d="M128 114v15" stroke="#e1e2e8"/>
+      <rect data-focus="" x="90" y="179" width="150" height="23" fill="#352b58" stroke="currentColor" stroke-width="2"/>
+      <text x="96" y="195" font-size="14" fill="#e6e3ff">Noise</text>
+    </g>
+    <g id="example-opmenu-menu">
+      <use href="#td-opmenu"/>
+      <text x="94" y="126" font-size="14">noise</text>
+      <rect x="90" y="179" width="150" height="23" fill="#352b58" stroke="#655191"/>
+      <text x="96" y="195" font-size="14" fill="#e6e3ff">Noise</text>
+      <path d="M180 190l16-10v20z" fill="#34363d" stroke="#888995"/>
+      <rect x="195" y="147" width="168" height="106" fill="#34363d" stroke="#888995"/>
+      <g font-size="13" fill="#e3e3ed">
+        <text x="205" y="165">Help</text>
+        <text x="205" y="189">Python Help</text>
+        <text x="205" y="213">Operator Snippets</text>
+        <rect data-focus="" x="199" y="222" width="160" height="26" fill="#404454" stroke="currentColor" stroke-width="2"/>
+        <text x="205" y="240" fill="currentColor" font-weight="600">Print type</text>
+      </g>
+    </g>
+    <g id="example-opmenu-alternative">
+      <use href="#td-opmenu"/>
+      <text x="94" y="126" font-size="14">noise</text>
+      <rect x="90" y="179" width="150" height="23" fill="#352b58" stroke="#655191"/>
+      <rect data-focus="" x="136" y="179" width="42" height="23" fill="#42335e" stroke="currentColor" stroke-width="2"/>
+      <text x="96" y="195" font-size="14" fill="#e6e3ff">Noise<tspan x="141" fill="currentColor">&gt;&gt;&gt;</tspan></text>
+    </g>
+    <g id="example-panesearch">
+      <path d="M0 84h640v22H0z" fill="#393a3e" stroke="#606168"/>
+      <path d="M41 86h134v18H41zM177 86h21v18h-21zM199 86h21v18h-21zM348 89h12v12h-12z" fill="#464850" stroke="#71747b"/>
+      <text y="99"><tspan x="4">Find:</tspan><tspan x="46">level</tspan><tspan x="226">1 node(s) found</tspan><tspan x="366">Home to Selected</tspan></text>
+      <use href="#td-back" x="177" y="85"/><use href="#td-back" transform="translate(220 85) scale(-1 1)"/>
+      <path d="M350 91l8 8m-8 0 8-8" stroke="#c1c3ce" stroke-width="1.4"/>
+      <rect data-focus="" x="474" y="85" width="101" height="20" fill="#33353c" stroke="currentColor" stroke-width="2"/>
+      <text x="482" y="100" fill="currentColor" font-size="13">Depth</text>
+      <rect x="525" y="87" width="46" height="16" fill="#484b54"/>
+      <text x="530" y="99">2</text>
+    </g>
+
+    <g id="example-panetype">
+      <path d="M1 64h19v18H1z" fill="#586278"/><path d="M5 71h11l-5.5 6z" fill="#e1e2eb"/>
+      <rect x="4" y="87" width="181" height="202" fill="#050506" opacity=".56"/>
+      <rect x="1" y="84" width="180" height="202" fill="#30323b" stroke="#828390"/>
+      <path d="M2 85h178v19H2z" fill="#475371"/>
+      <text x="12" y="99" fill="#edeef4">Network Editor</text>
+      <text x="12" y="118">Panel</text>
+      <text x="12" y="137">Geometry Viewer</text>
+      <text x="12" y="156">TOP Viewer</text>
+      <text x="12" y="175">CHOP Viewer</text>
+      <text x="12" y="194">Animation Editor</text>
+      <text x="12" y="213">Parameters</text>
+      <text x="12" y="232">Textport and DATs</text>
+      <text x="12" y="251">OP Browser</text>
+      <rect data-focus="" x="4" y="260" width="174" height="23" fill="#383940" stroke="currentColor" stroke-width="2"/>
+      <text x="12" y="276" fill="currentColor" font-weight="600" font-size="14">My Tool</text>
+    </g>
+    <g id="example-palette">
+      <!-- The browser is docked to the left of the network pane. -->
+      <path d="M0 63h640v183H0z" fill="#191a1d"/>
+      <use href="#td-panebar" x="185" y="63"/>
+      <use href="#td-patch" transform="translate(186 39) scale(.71)"/>
+      <path d="M0 63h184v182H0z" fill="#30323a" stroke="#6b6d79"/>
+      <path d="M2 66h89v23H2z" fill="#212228"/>
+      <text x="27" y="82">Palette</text>
+      <rect data-focus="" x="92" y="66" width="89" height="23" fill="#41434a" stroke="currentColor" stroke-width="2"/>
+      <text x="115" y="82" font-size="13" fill="currentColor">Presets</text>
+      <path d="M3 93h178v22H3z" fill="#444650"/>
+      <path d="M9 101h9l-4.5 5z" fill="#babecb"/>
+      <text x="24" y="108">My presets</text>
+      <path d="M3 117h178v39H3zM3 200h178v39H3z" fill="#292b33"/>
+      <path d="M8 120h34v34H8zM8 161h34v34H8zM8 202h34v34H8z" fill="#141417"/>
+      <use href="#bloom" transform="translate(25 137) scale(.28)"/>
+      <use href="#bloom" transform="translate(25 178) scale(.28 .16)"/>
+      <use href="#bloom" transform="translate(25 219) scale(.15 .28)"/>
+      <text x="51" y="141">Bloom</text><text x="51" y="182">Halo</text><text x="51" y="223">Orbit</text>
+    </g>
+
+    <!-- Parameters and the two separate FNSTools interfaces that display
+         registered tabs and commands. The underlying pane remains in view. -->
+    <g id="td-settings">
+      <path d="M0 0h290v52H0z" fill="#404040"/>
+      <path d="M88 4h51v20H88zM88 28h51v20H88z" fill="#515151"/>
+      <text text-anchor="end" fill="#d0d0d0"><tspan x="83" y="19">Intensity</tspan><tspan x="83" y="43">Speed</tspan></text>
+      <text x="93" y="19" font-family="Consolas, monospace">0.72</text>
+      <text x="93" y="43" font-family="Consolas, monospace">0.4</text>
+      <path d="M141 14h143m-143 24h143" stroke="#292929" stroke-width="2"/>
+      <path d="M240 7h8v14h-8zM194 31h8v14h-8z" fill="#656565" stroke="#373737"/>
+    </g>
+    <g id="example-config">
+      <path d="M334 84h306v145H334z" fill="#404040"/>
+      <path d="M334 84h306v40H334z" fill="#232323"/>
+      <rect x="408" y="87" width="225" height="16" fill="#383838"/>
+      <text x="340" y="100" fill="#eee" font-weight="bold">Container</text>
+      <text x="413" y="100" font-family="Consolas, monospace" fill="#eee">my_tool</text>
+      <text y="120" font-size="14" font-weight="bold" fill="#dfdfdf"><tspan x="341">?</tspan><tspan x="362" fill="#f3c55e">?</tspan><tspan x="382">i</tspan><tspan x="598">+</tspan><tspan x="618">◎</tspan></text>
+      <text y="140"><tspan x="344" fill="#fafafa">Settings</tspan><tspan x="403">Registry</tspan><tspan x="462">Layout</tspan><tspan x="511">Panel</tspan><tspan x="553">Look</tspan><tspan x="593">...</tspan></text>
+      <path d="M339 145h294" stroke="#aaa"/><path d="M339 145h57" stroke="#ededed" stroke-width="2.5"/>
+      <use href="#td-settings" x="342" y="154"/>
+      <rect data-focus="" x="340" y="152" width="293" height="56" fill="none" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <g id="td-hub">
+      <rect x="181" y="88" width="433" height="162" fill="#000" opacity=".45"/>
+      <rect x="177" y="84" width="433" height="162" fill="#0c0c0c" stroke="#666"/>
+      <path d="M177 84h433v22H177z" fill="#484746"/>
+      <use href="#td-window-icon" x="181" y="88"/>
+      <text x="201" y="99" fill="#fafafa">FNS Hub</text>
+      <path d="M505 95h9m31-4h8v8h-8zM585 91l8 8m-8 0 8-8" stroke="#ddd" fill="none"/>
+      <path d="M179 109h85v19h-85zm86 0h85v19h-85zm86 0h85v19h-85zm86 0h85v19h-85zm86 0h85v19h-85zM179 129h85v19h-85zm86 0h85v19h-85zm86 0h85v19h-85zm86 0h85v19h-85z" fill="#292929"/>
+      <rect x="524" y="130" width="83" height="18" fill="#362714"/>
+      <g text-anchor="middle" fill="#bcbcbc" font-size="11.5">
+        <text y="123"><tspan x="222">Console</tspan><tspan x="308">Toolbar</tspan><tspan x="394">Navbar</tspan><tspan x="480">MainMenu</tspan><tspan x="566">OpMenu</tspan></text>
+        <text y="143"><tspan x="222">Commands</tspan><tspan x="308">Overlay</tspan><tspan x="394">Hotkeys</tspan><tspan x="480">SearchWords</tspan><tspan x="566" fill="currentColor" font-weight="bold">My Tool</tspan></text>
+      </g>
+    </g>
+    <g id="example-hub">
+      <use href="#td-hub"/>
+      <rect data-focus="" x="185" y="154" width="298" height="86" fill="#404040" stroke="currentColor" stroke-width="2"/>
+      <text x="194" y="173" fill="#eee">Settings</text>
+      <path d="M190 178h288" stroke="#aaa"/><path d="M190 178h57" stroke="#ededed" stroke-width="2"/>
+      <use href="#td-settings" x="189" y="182"/>
+    </g>
+    <g id="example-hub-panel">
+      <use href="#td-hub"/>
+      <rect data-focus="" x="185" y="154" width="298" height="86" fill="#131313" stroke="currentColor" stroke-width="2"/>
+      <path d="M192 160h90v74h-90zM289 160h90v74h-90zM386 160h90v74h-90z" fill="#242424" stroke="#484848"/>
+      <use href="#bloom" transform="translate(237 187) scale(.4)"/>
+      <use href="#bloom" transform="translate(334 187) scale(.53 .22)"/>
+      <use href="#bloom" transform="translate(431 187) scale(.26 .4) rotate(45)"/>
+      <text text-anchor="middle" y="226"><tspan x="237">Bloom</tspan><tspan x="334">Halo</tspan><tspan x="431">Orbit</tspan></text>
+    </g>
+    <g id="example-hub-viewer">
+      <use href="#td-hub"/>
+      <rect data-focus="" x="185" y="154" width="417" height="86" fill="#141414" stroke="currentColor" stroke-width="2"/>
+      <path d="M319 155h149v84H319z" fill="#000"/>
+      <use href="#bloom" transform="translate(393.5 197) scale(.73)"/>
+    </g>
+    <g id="example-command">
+      <rect x="95" y="93" width="458" height="140" fill="#050506" opacity=".5"/>
+      <rect x="91" y="89" width="458" height="140" fill="#1b1b1e" stroke="#434348"/>
+      <path d="M98 96h444v34H98z" fill="#28282d"/>
+      <text x="108" y="119" font-size="18" fill="#f0f0f7">reset</text>
+      <path d="M150 103v20" stroke="#cacbd2"/>
+      <rect data-focus="" x="98" y="138" width="444" height="25" fill="#3163b8" stroke="currentColor" stroke-width="2"/>
+      <g font-size="14">
+        <text y="155" fill="#fff"><tspan x="109">Reset View</tspan><tspan x="196" fill="#d1dcf0">my_tool</tspan></text>
+        <text y="182"><tspan x="109">Reset All</tspan><tspan x="179" fill="#8d8d96">ResetPLS</tspan></text>
+      </g>
+    </g>
+  </defs>
+</svg>

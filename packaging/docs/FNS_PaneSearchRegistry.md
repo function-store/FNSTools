@@ -51,21 +51,24 @@ stays as TouchDesigner made it.**
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it, and there is
-nothing to set up. SearchFix is its first contributor: the checkboxes and the
-depth field SearchFix adds to the find bar arrive through this registry, in
-every pane's bar, including panes you open later. Contributions sit after
-Home, in the order their tools ask for.
+With the [DevKit](/dev/#panesearch), you can [add your own panel](#for-tool-authors)
+to the find bar. **Find Bar Order** positions it after Home alongside the
+other tools' controls.
+
+The full toolkit installs the registry automatically. SearchFix uses it to
+add checkboxes and a depth field to every pane's find bar, including panes
+you open later.
 
 ## For tool authors
 
-A tool that wants a control in the find bar ships a small host copy of this
-registry, the same shape as a toolbar or navbar entry. The host's Registration
-page names the contribution: the **Widget COMP** to copy (the host's parent by
-default), a **Canonical Name**, its **Find Bar Order** among the
-contributions, and whether it is **Displayed**. **Auto-register** keeps it
-published. A copy is stamped from the master with
-`op.FNS.op('FNS_PaneSearchRegistry').StampHost(tool, canonical_name='mytool')`.
+**With the [DevKit](/dev/#panesearch)**, drop `FNS_PaneSearchRegistry.tox`
+inside your panel COMP. Select that host and open **Registration**. Leave
+**Widget COMP** at `..` for the parent panel. Set **Canonical Name** and
+**Find Bar Order**, keep **Displayed** on and turn on **Auto-register**.
+The host sets up the shared registry when needed. Save it inside your tool.
+
+**With the full FNSTools toolkit**, you can also add a host from a script
+using `op.FNS.op('FNS_PaneSearchRegistry').StampHost(tool, canonical_name='mytool')`.
 
 From Python, guarded:
 

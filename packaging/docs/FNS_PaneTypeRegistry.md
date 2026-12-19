@@ -48,8 +48,12 @@ row, which TouchDesigner's own list leaves out.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. Tools that
-register a pane type simply appear in the dropdown:
+To give a COMP its own pane type with the [DevKit](/dev/#panetype),
+[put the registry inside it](#for-tool-authors) and choose **Pane Type**
+on its **Registration** page.
+
+The full toolkit installs the registry automatically. Tools that
+register a pane type appear in the dropdown:
 [PreviewPanel](/docs/fns-previewpanel/) and its **PopViewer** are two. Pick
 one and the pane turns into it.
 
@@ -78,11 +82,11 @@ editor on the network you are in.
 
 ## For tool authors
 
-A tool that wants its UI available as a pane type ships a host copy of this
-registry and registers on load. The host's Registration page declares the
-entry: the **COMP** that owns the pane (the host's parent by default), the
-**Canonical Name** shown in the dropdown (the host COMP's name when empty),
-and the **Pane Type** applied on recall. A few things to know:
+**With the [DevKit](/dev/#panetype)**, drop `FNS_PaneTypeRegistry.tox`
+inside your tool. On the host's **Registration** page, leave **COMP** at
+`..` for the parent tool, set **Canonical Name** to the name you want in
+the dropdown and choose **Pane Type**. Turn on **Auto-register** and save
+the tool with the host inside. It creates the shared registry if needed.
 
 - The Panel pane type needs a Panel COMP; the other types accept any COMP.
 - To place the entry among the custom rows, set **Menu Order**: 0 is first,

@@ -181,6 +181,8 @@ a.badge-plus:hover { border-color: var(--plus); color: var(--plus); }
   background: var(--bg-3); border: 1px solid var(--border);
   padding: 1px 5px; border-radius: 4px; color: var(--accent-bright);
 }
+/* Long inline API calls can wrap on phones. Code blocks scroll as a unit. */
+.docs-body :not(pre) > code { overflow-wrap: anywhere; }
 .docs-body pre {
   background: var(--bg-deep); border: 1px solid var(--border);
   border-radius: 10px; padding: 16px 18px;
