@@ -1,0 +1,477 @@
+[
+  {
+    "name": "FNS_ToolbarRegistry",
+    "label": "Toolbar",
+    "title": "Add a control to the toolbar",
+    "description": "Put a button or a small readout on the bookmark bar below the main menu. The bar shows a live mirror of your panel, so a click still reaches the original COMP.",
+    "examples": [
+      {
+        "label": "Button",
+        "illustration": "Button on the bookmark bar",
+        "quickStart": {
+          "title": "Put your button on the toolbar",
+          "prepare": "Create a Button COMP named `my_tool` and set its height to 19 pixels. Give it the label **My Tool**.",
+          "configure": "Set **Toolbar Order** to `20` and leave **Bar Width** at `0` to follow the button’s width.",
+          "check": "Click **My Tool** on the bookmark bar below the main menu. The click goes to your original button.",
+          "crop": "0 21 424 63"
+        },
+        "tip": "Use a 19-pixel-high button. The registry follows the width of your panel unless you set **Bar Width**.",
+        "parameters": {
+          "Menuorder": 20,
+          "Displayed": true
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool', order=20\n)"
+      },
+      {
+        "id": "meter",
+        "label": "Level meter",
+        "illustration": "Live level meter beside the button",
+        "quickStart": {
+          "title": "Put a level meter on the toolbar",
+          "tool": "audio_meter",
+          "prepare": "Create a Container COMP named `audio_meter`, 172 pixels wide and 19 high. Draw your level meter inside it.",
+          "configure": "Set **Toolbar Order** to `30` and **Bar Width** to `172`. Use a different name from any button already on the bar.",
+          "check": "Feed the meter a changing signal. Check that the bar follows it. If you also made the button at order 20, the meter sits after it.",
+          "crop": "0 21 424 63"
+        },
+        "tip": "Use a 19-pixel-high panel that draws the levels. Give the meter its own name so it can sit beside your button.",
+        "parameters": {
+          "Canonicalname": "audio_meter",
+          "Menuorder": 30,
+          "Barwidth": 172
+        },
+        "inputs": "meter",
+        "call": "RegisterWidget(\n    meter, 'audio_meter',\n    order=30, width=172\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_NavbarRegistry",
+    "label": "Pane bar",
+    "title": "Give each pane its own control",
+    "description": "Add a breadcrumb or a jump button to the left or right of the network path. Each pane gets a separate copy, so it can show the path for that pane.",
+    "examples": [
+      {
+        "illustration": "Shortcut beside the network path",
+        "quickStart": {
+          "title": "Add a shortcut beside the network path",
+          "prepare": "Make a Button COMP named `my_tool` and label it **Jump to**. Keep the button’s action inside it so it can run in each pane.",
+          "configure": "Choose **Left** for **Navbar Side** and **Widget** for **Item Kind**. This places your button before the path.",
+          "check": "Open a second network editor pane. Each pane should have its own **Jump to** button to the left of its path.",
+          "crop": "0 42 424 65"
+        },
+        "tip": "Keep references inside the widget or use a global shortcut. Each pane runs its own copy.",
+        "parameters": {
+          "Align": "left",
+          "Kind": "widget"
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool',\n    side='left', kind='widget'\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_MainMenuRegistry",
+    "label": "Main menu",
+    "title": "Put a control in the menu bar",
+    "description": "Keep a project name, status light or clickable panel beside TouchDesigner’s menus. Your panel handles the clicks and the registry positions its mirror.",
+    "examples": [
+      {
+        "illustration": "Project name in the menu bar",
+        "quickStart": {
+          "title": "Show the project name in the menu bar",
+          "prepare": "Create a 19-pixel-high panel COMP named `my_tool` that displays your project name. A fixed label is enough to check the placement.",
+          "configure": "Set **Anchor After** to `tutorials` and **Menu Bar Side** to **Right**. The side is the fallback if the anchor is missing.",
+          "check": "Look just after **Tutorials** for your label. Clear **Anchor After** to try the fallback position.",
+          "crop": "0 0 442 63"
+        },
+        "tip": "**Anchor After** follows a stock item such as `tutorials`. If that item disappears, the panel falls back to **Menu Bar Side**.",
+        "parameters": {
+          "Align": "right",
+          "Anchor": "tutorials"
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool',\n    side='right',\n    anchor='tutorials'\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_OpMenuRegistry",
+    "label": "OP Create",
+    "title": "Extend the OP Create dialog",
+    "description": "Add a panel to OP Create with custom parameters. For search aliases, right-click actions or alternatives, the same host can also run callbacks.",
+    "examples": [
+      {
+        "label": "Panel",
+        "illustration": "Favorites panel beside the search field",
+        "quickStart": {
+          "title": "Add favorites to OP Create",
+          "prepare": "Create a COMP named `my_tool`. Inside it, make a small panel COMP named `favorites` with buttons for your favorite operators.",
+          "configure": "Set **Panel** to `../favorites` and **Panel Anchor** to `searchpanel`. Leave **Callback DAT** empty.",
+          "check": "Open OP Create. Your favorites panel should sit beside the search field. Its buttons run the actions you supply.",
+          "crop": "81 80 480 83"
+        },
+        "tip": "Create a small panel COMP named `favorites` inside your tool, beside the registry. Set **Panel** to that COMP. Leave **Callback DAT** empty.",
+        "parameters": {
+          "Panel": "../favorites",
+          "Panelanchor": "searchpanel"
+        },
+        "inputs": "tool, panel",
+        "call": "RegisterContributor(\n    tool, 'my_tool',\n    panel=panel,\n    panel_anchor='searchpanel'\n)"
+      },
+      {
+        "label": "Alias",
+        "illustration": "Noise TOP found by typing “grain”",
+        "quickStart": {
+          "title": "Find Noise TOP by typing “grain”",
+          "prepare": "Create a COMP named `my_tool` to hold the registry and its search callback.",
+          "check": "Open OP Create, choose the TOP family and type `grain`. The search results should include **Noise**.",
+          "crop": "82 82 360 125"
+        },
+        "tip": "Add `grain` to the search words for `noiseTOP` in your callbacks DAT. The new word finds the same Noise TOP you get by typing its name.",
+        "id": "search",
+        "parameters": {
+          "Callback": "../opmenu_callbacks"
+        },
+        "inputs": "tool, callbacks",
+        "call": "RegisterContributor(\n    tool, 'my_tool',\n    callback=callbacks\n)",
+        "callback": "def onSearchWords():\n    return {'noiseTOP': ['grain']}"
+      },
+      {
+        "id": "menu",
+        "label": "Right-click",
+        "illustration": "Custom action on an operator row",
+        "quickStart": {
+          "title": "Add a right-click action to OP Create",
+          "prepare": "Create a COMP named `my_tool` to hold the registry and its menu callbacks.",
+          "check": "Open OP Create, right-click the Noise TOP row and choose **Print type**. Look for `noiseTOP` in the Textport.",
+          "crop": "82 104 371 155"
+        },
+        "tip": "Return a label from `onMenuItems()`, then handle it in `onMenuItem()`. Here, choosing **Print type** on Noise writes `noiseTOP` to the Textport.",
+        "parameters": {
+          "Callback": "../opmenu_callbacks"
+        },
+        "inputs": "tool, callbacks",
+        "call": "RegisterContributor(\n    tool, 'my_tool',\n    callback=callbacks\n)",
+        "callback": "def onMenuItems():\n    return ['Print type']\n\ndef onMenuItem(label, opType):\n    if label == 'Print type':\n        print(opType)"
+      },
+      {
+        "id": "alternative",
+        "label": "Alternative",
+        "illustration": "Noise with an alternative in the project",
+        "quickStart": {
+          "title": "Offer a custom alternative to Noise TOP",
+          "prepare": "Create a COMP named `my_tool`. Inside it, make a COMP named `grain` with an Out TOP connected to the result you want.",
+          "check": "Look for `>>>` beside Noise in OP Create. Hold **Ctrl+Alt** on Windows or **Cmd+Ctrl** on macOS while creating it to use `grain`.",
+          "crop": "82 82 360 125"
+        },
+        "tip": "Place a COMP named `grain` with an Out TOP inside your tool. The `>>>` marker means an alternative is ready. Hold **Ctrl+Alt** (**Cmd+Ctrl** on macOS) while creating Noise to use it.",
+        "parameters": {
+          "Callback": "../opmenu_callbacks"
+        },
+        "inputs": "tool, callbacks",
+        "call": "RegisterContributor(\n    tool, 'my_tool',\n    callback=callbacks\n)",
+        "callback": "def onAlternatives():\n    grain = me.parent().opex('grain')\n    return {'noiseTOP': [{\n        'label': 'Grain',\n        'source': grain,\n        'help': 'Use the Grain COMP.'\n    }]}"
+      }
+    ]
+  },
+  {
+    "name": "FNS_PaneSearchRegistry",
+    "label": "Find bar",
+    "title": "Add a search control to every pane",
+    "description": "Place a checkbox or a depth field beside Home in the network editor’s find bar. Each pane keeps its own state, including panes opened later.",
+    "examples": [
+      {
+        "illustration": "Depth field in the find bar",
+        "quickStart": {
+          "title": "Add a depth field to the find bar",
+          "prepare": "Create a panel COMP named `my_tool` with a field labeled **Depth**. The panel supplies the search behavior.",
+          "configure": "Set **Find Bar Order** to `10`. Keep the field and the logic it needs inside the panel so each pane can run its own copy.",
+          "check": "Open the find bar in two network editors. Change **Depth** in one pane and check that the other keeps its value.",
+          "crop": "216 62 424 66"
+        },
+        "tip": "Build the depth field inside the panel. Your tool supplies the search behaviour. **Find Bar Order** places it among the other controls.",
+        "parameters": {
+          "Menuorder": 10,
+          "Displayed": true
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool', order=10\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_TimelineRegistry",
+    "label": "Timeline",
+    "title": "Extend the timeline and Animation Editor",
+    "description": "Place a live panel behind the frame ruler, beside the playback controls or in the Animation Editor’s graph heading.",
+    "examples": [
+      {
+        "label": "Backdrop",
+        "illustration": "Waveform backdrop behind the frame ruler",
+        "quickStart": {
+          "title": "Put a backdrop behind the frame ruler",
+          "prepare": "Create a [Container COMP](https://derivative.ca/UserGuide/Container_COMP) named `my_tool`. Give it a solid background color or set **Background TOP** on its **Look** page to a TOP that draws your waveform.",
+          "configure": "Set **Timeline Zone** to **Background** and **Bar Height** to `36`.",
+          "check": "Look for your strip beneath the ruler. Turn **Displayed** off and on to see the timeline shrink and grow without covering the playback controls.",
+          "crop": "137 222 503 92"
+        },
+        "tip": "Set **Timeline Zone** to **Background** and choose a **Bar Height**. Your panel draws the backdrop, such as a waveform or filmstrip. The registry gives each tool’s strip its own row and restores the original height when the last strip leaves.",
+        "parameters": {
+          "Zone": "background",
+          "Barheight": 36
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool',\n    zone='background', height=36\n)"
+      },
+      {
+        "id": "transport",
+        "label": "Transport",
+        "illustration": "Cue buttons beside the playback controls",
+        "quickStart": {
+          "title": "Add cue buttons to the transport",
+          "prepare": "Make a panel COMP named `my_tool`, 90 pixels wide. Add two buttons for the previous and next cue and connect them to your cue logic.",
+          "configure": "Set **Timeline Zone** to **Transport** and **Bar Width** to `90`.",
+          "check": "Check the right end of the playback row. Both buttons should be visible beside TouchDesigner’s transport controls.",
+          "crop": "224 245 416 69"
+        },
+        "tip": "The registry places your buttons at the far right of the playback row and keeps the transport controls clear.",
+        "parameters": {
+          "Zone": "transport",
+          "Barwidth": 90
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool',\n    zone='transport', width=90\n)"
+      },
+      {
+        "id": "graph",
+        "label": "Graph heading",
+        "illustration": "Key buttons in the Animation Editor",
+        "quickStart": {
+          "title": "Put key buttons in the graph heading",
+          "prepare": "Create a 108 × 18 pixel panel COMP named `my_tool`. Add **KEY** and **UNKEY** buttons and supply their actions.",
+          "configure": "Choose **Graphheading** under **Timeline Zone** and set **Bar Width** to `108`.",
+          "check": "Open the Animation Editor. The buttons should sit at the right of the graph heading, above the curves.",
+          "crop": "184 57 446 91"
+        },
+        "tip": "The panel sits at the right of the graph heading. Your tool supplies the actions for adding and removing keys. For a backdrop behind the curves, use the graph’s own **Background TOP**.",
+        "parameters": {
+          "Zone": "graphheading",
+          "Barwidth": 108
+        },
+        "inputs": "panel",
+        "call": "RegisterWidget(\n    panel, 'my_tool',\n    zone='graphheading', width=108\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_PaneTypeRegistry",
+    "label": "Pane type",
+    "title": "Open your tool as a pane",
+    "description": "Give a component its own entry in the pane-type menu. Selecting it can change the pane’s owner and type, maximize it or open a floating pane.",
+    "examples": [
+      {
+        "illustration": "My Tool in the pane-type menu",
+        "quickStart": {
+          "title": "Open your tool from the pane menu",
+          "prepare": "Create a panel COMP named `my_tool` with the interface you want to open as a pane.",
+          "configure": "Set **Pane Type** to **Panel**, leave **Set Owner** and **Change Type** on, and enable **Maximize**.",
+          "check": "Choose **My Tool** from the pane-type menu. The pane should switch to your panel and maximize.",
+          "crop": "0 157 415 134"
+        },
+        "tip": "For **Panel**, put the registry inside a panel COMP. The pane opens maximized when you pick **My Tool**.",
+        "parameters": {
+          "Canonicalname": "My Tool",
+          "Panetype": "PANEL",
+          "Maximize": true
+        },
+        "inputs": "panel",
+        "call": "RegisterPanel(\n    panel, 'My Tool',\n    pane_type='PANEL',\n    maximize=True\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_PaletteRegistry",
+    "label": "Palette",
+    "title": "Add a tab to the Palette Browser",
+    "description": "Show a preset library or a custom browser beside the stock Palette tab. The same panel stays alive when you switch tabs, so it remembers your selection.",
+    "examples": [
+      {
+        "illustration": "Presets tab in the Palette Browser",
+        "quickStart": {
+          "title": "Add a Presets tab to the Palette Browser",
+          "prepare": "Create a COMP named `my_tool`. Inside it, build a panel COMP named `presets` that shows your preset library.",
+          "configure": "Set **Tab Panel** to `../presets` and **Tab Label** to `Presets`. Let the registry size the panel to fit the browser.",
+          "check": "Open the Palette Browser, choose **Presets**, then switch to **Palette** and back. Your panel should keep its selection.",
+          "crop": "0 60 382 143"
+        },
+        "tip": "Create a panel COMP named `presets` beside the registry. If the tool itself is the panel, leave **Tab Panel** empty. The name `palette` is reserved for the stock tab.",
+        "parameters": {
+          "Panel": "../presets",
+          "Tablabel": "Presets",
+          "Displayed": true
+        },
+        "inputs": "tool, panel",
+        "call": "RegisterTab(\n    tool, 'my_tool',\n    panel=panel, label='Presets'\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_OverlayRegistry",
+    "label": "Overlay",
+    "title": "Draw over the network editor",
+    "description": "Draw over operators or pin a clickable panel to the editor. Multiple tools can share the view without changing any operator’s display flag.",
+    "examples": [
+      {
+        "label": "Node layer",
+        "illustration": "Cook time above the Level TOP",
+        "quickStart": {
+          "title": "Draw a layer over the network editor",
+          "prepare": "Create a COMP named `my_tool`. Inside it, connect a graphic with a transparent background to an Out TOP named `out1`. Your tool draws the labels.",
+          "configure": "Point **Layer TOP** at `../out1` and set **Layer Order** to `100`. Check **Layer Active**. If your tool has an **Active** switch, turn it on.",
+          "check": "Check that your graphic appears over the network and that other nodes show through the transparent areas.",
+          "crop": "109 84 421 148"
+        },
+        "tip": "Set **Layer TOP** to your transparent output TOP, here `out1` beside the registry. Higher **Layer Order** values draw on top. **Layer Active** follows your tool’s **Active** switch if it has one.",
+        "parameters": {
+          "Layer": "../out1",
+          "Menuorder": 100,
+          "Displayed": true
+        },
+        "inputs": "layer_top",
+        "call": "RegisterWidget(\n    layer_top, 'my_tool',\n    order=100\n)"
+      },
+      {
+        "id": "corner",
+        "label": "Corner panel",
+        "illustration": "Cook time list pinned to the top left",
+        "quickStart": {
+          "title": "Pin a panel to a network editor corner",
+          "method": "PinPanel",
+          "panel": "cook_times",
+          "prepare": "Inside a COMP named `my_tool`, create a small panel COMP named `cook_times` to display your list.",
+          "configure": "Add the method shown to your extension. Call `self.PinPanel()` once the shared registry is ready and again on each project open.",
+          "check": "Look for the panel in the top left, 12 points from the edges. Pan the network to check that the panel stays in place.",
+          "crop": "0 82 409 130"
+        },
+        "tip": "A corner panel uses the Python API. Drop the registry inside your tool to start the shared overlay, then call `RegisterPanelWidget()` for the panel. The **Layer TOP** parameter is for drawn layers.",
+        "inputs": "panel",
+        "call": "RegisterPanelWidget(\n    panel, 'my_tool',\n    anchor='topleft', margin=12\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_HubRegistry",
+    "label": "Hub tabs",
+    "title": "Give your tool a tab in Hub",
+    "description": "Register a tab with the DevKit. To see the tab, install [Hub](/docs/fns-hub/) with the full toolkit. Each tab can show parameter pages, a custom panel or an operator viewer.",
+    "examples": [
+      {
+        "label": "Parameters",
+        "illustration": "Settings page in the My Tool tab",
+        "quickStart": {
+          "title": "Show your settings in a Hub tab",
+          "prepare": "Create a COMP named `my_tool` with a custom **Settings** page. Add the controls you want to expose, such as **Intensity** and **Speed**.",
+          "configure": "Set **Tab Parameters** to `Settings` and **Tab Label** to `My Tool`. The page name takes precedence over **Tab Content**.",
+          "check": "Open **My Tool** in Hub. Change a value there and check that the same custom parameter changes on your tool.",
+          "crop": "168 77 453 177"
+        },
+        "tip": "Use **Tab Parameters** to select a custom page on your tool, here **Settings**. Enter `*` for every page. This setting takes precedence over **Tab Content**.",
+        "parameters": {
+          "Tabparams": "Settings",
+          "Tablabel": "My Tool"
+        },
+        "inputs": "tool",
+        "call": "RegisterTab(\n    tool, 'my_tool',\n    params='Settings',\n    label='My Tool'\n)"
+      },
+      {
+        "id": "panel",
+        "label": "Custom panel",
+        "illustration": "Preset buttons from a panel COMP",
+        "quickStart": {
+          "title": "Show a custom panel in Hub",
+          "prepare": "Create a COMP named `my_tool` with a panel COMP named `presets` inside it. Add a few preset buttons to that panel.",
+          "configure": "Point **Tab Content** at `../presets`, leave **Tab Parameters** empty and set **Tab Label** to `My Tool`.",
+          "check": "Choose **My Tool** in Hub and press a preset button. Your original panel should receive the click.",
+          "crop": "168 77 453 177"
+        },
+        "tip": "Set **Tab Content** to a panel COMP inside your tool, here `presets`. Leave it empty to show the tool itself if it’s a panel. Clear **Tab Parameters**.",
+        "parameters": {
+          "Tabcontent": "../presets",
+          "Tablabel": "My Tool"
+        },
+        "inputs": "tool, panel",
+        "call": "RegisterTab(\n    tool, 'my_tool',\n    content=panel, label='My Tool'\n)"
+      },
+      {
+        "id": "viewer",
+        "label": "OP viewer",
+        "illustration": "Live TOP preview in the My Tool tab",
+        "quickStart": {
+          "title": "Show a live TOP viewer in Hub",
+          "prepare": "Create a COMP named `my_tool` and connect an image to an Out TOP named `out1` inside it.",
+          "configure": "Point **Tab Content** at `../out1`, leave **Tab Parameters** empty and set **Tab Label** to `My Tool`.",
+          "check": "Open **My Tool** in Hub. Change the image feeding `out1` and check that the viewer follows it.",
+          "crop": "168 77 453 177"
+        },
+        "tip": "Point **Tab Content** at a TOP such as `out1` and clear **Tab Parameters**. Hub also accepts DATs, CHOPs, SOPs, POPs and MATs.",
+        "parameters": {
+          "Tabcontent": "../out1",
+          "Tablabel": "My Tool"
+        },
+        "inputs": "tool, preview_top",
+        "call": "RegisterTab(\n    tool, 'my_tool',\n    content=preview_top,\n    label='My Tool'\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_ConfigRegistry",
+    "label": "Settings",
+    "title": "Remember a tool’s settings",
+    "description": "Save a component’s custom parameters under a stable name. Exclude individual parameters or whole pages, and use callbacks for extra state such as table rows.",
+    "anchor": "making-a-tool-remember-its-settings",
+    "examples": [
+      {
+        "illustration": "Settings saved with the project",
+        "quickStart": {
+          "title": "Register your tool’s settings",
+          "prepare": "Use a COMP named `my_tool` with custom parameters such as **Intensity**, **Speed** and **Active**.",
+          "configure": "Enable **Persist Parameters** and enter `Active` in **Exclude Pars** to leave that toggle out of the registry’s settings.",
+          "check": "Check **Registration Status**, then save and reopen the project. With the DevKit alone the `.toe` stores the values. Sharing settings between projects requires the full toolkit.",
+          "crop": "251 82 389 148"
+        },
+        "tip": "This example saves custom parameters except **Active**. With the DevKit, settings stay in the project. FNSTools adds the option to share settings across projects.",
+        "parameters": {
+          "Persistpars": true,
+          "Excludepars": "Active"
+        },
+        "inputs": "tool",
+        "call": "RegisterTool(\n    tool, 'my_tool',\n    exclude_pars='Active'\n)"
+      }
+    ]
+  },
+  {
+    "name": "FNS_CommandRegistry",
+    "label": "Commands",
+    "title": "Make a method searchable",
+    "description": "Expose an action such as Reset View to the command palette and TDX Launcher Ultra. Each consumer can list and run the same command.",
+    "anchor": "how-tools-are-found",
+    "examples": [
+      {
+        "illustration": "Reset View in CommandPalette",
+        "quickStart": {
+          "title": "Publish a Reset View command",
+          "method": "PublishCommand",
+          "prepare": "Use a COMP named `my_tool` with a promoted extension that implements `ResetView()`.",
+          "configure": "Add the method shown to the same extension. Call `self.PublishCommand()` when the registry is ready on each project open. This explicit registration needs no discovery tag.",
+          "check": "Look for **Reset View** in the separate [CommandPalette](/docs/fns-commandpalette/) and run it. The command should call your tool’s `ResetView()` method.",
+          "crop": "80 83 481 155"
+        },
+        "tip": "CommandRegistry has no host Registration page. Drop the registry into your project to discover tools tagged `fnscommands`. The separate [CommandKit](/docs/fns-commandkit/) can publish your actions. The [CommandPalette](/docs/fns-commandpalette/) pictured here is a separate tool.",
+        "inputs": "tool",
+        "call": "Register(tool, [{\n    'id': 'reset',\n    'label': 'Reset View',\n    'method': 'ResetView'\n}])"
+      }
+    ]
+  }
+]

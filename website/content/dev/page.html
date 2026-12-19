@@ -1,0 +1,180 @@
+<main class="dev">
+  <!-- ARTWORK -->
+  <section class="dev-hero">
+    <div class="wrap dev-intro">
+      <div class="dev-pitch">
+        <p class="dev-kicker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></svg> For TouchDesigner</p>
+        <h1>FNSTools <span>DevKit</span></h1>
+        <p class="dev-lead"><strong>Build mods that work together.</strong> Drop a registry inside your tool and set its custom parameters. The shared registry keeps creators’ controls from overriding each other.</p>
+      </div>
+      <div class="dev-actions">
+        <!-- DOWNLOAD -->
+        <div class="dev-links">
+          <a class="dev-jump" href="#quickstart">Quick start <span aria-hidden="true">↓</span></a>
+          <a class="dev-jump" href="#registries">Registries <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="dev-meta">12 standalone .tox files <span>·</span> <a href="#versions">Versions</a> <span>·</span> <a href="#license">MIT license</a></p>
+      </div>
+      <figure class="dev-demo" id="workspace">
+        <div class="dev-map-heading">
+          <div class="dev-map-mode" role="radiogroup" aria-label="Mods shown in the mockup">
+            <label><input type="radio" name="dev-mode" value="individual" checked><span>Individual</span></label>
+            <label><input type="radio" name="dev-mode" value="all"><span>All mods</span></label>
+          </div>
+          <div class="dev-mod-picker" hidden>
+            <button type="button" aria-label="Previous mod"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <div class="dev-mod-field">
+              <span class="dev-mod-caption"><label for="dev-mod-choice">Choose a mod</label><output for="dev-mod-choice"></output></span>
+              <select id="dev-mod-choice"><!-- MOD_OPTIONS --></select>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <button type="button" aria-label="Next mod"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <a class="dev-map-setup" href="#quickstart-<!-- FIRST_MOD -->">View setup ↓</a>
+          <p>Pick a highlighted mod to see its setup</p>
+          <button type="button" class="dev-map-expand" hidden aria-label="Enlarge mockup" aria-haspopup="dialog"><!-- ENLARGE --><span>Enlarge</span></button>
+        </div>
+        <div class="dev-map-frame">
+          <a class="dev-single" href="#<!-- FIRST_MOD -->" aria-label="Registry details for <!-- FIRST_LABEL -->">
+            <svg class="dev-screen" viewBox="0 0 640 314" aria-hidden="true">
+              <use href="#dev-editor"/>
+              <use class="dev-example" href="#example-<!-- FIRST_MOD -->"/>
+            </svg>
+          </a>
+          <div class="dev-network">
+            <!-- WORKSPACE -->
+            <span class="dev-map-tip" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+        <figcaption>
+          <span>All illustrations are mockups of TouchDesigner’s interface. <span class="dev-map-note">The overview includes Hub from the full toolkit and the separate CommandPalette.</span></span>
+          <!-- MOD_INDEX -->
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dev-start" id="quickstart" aria-label="Quick start">
+    <div class="wrap dev-section">
+      <select class="dev-start-choice" aria-label="Quick start example" hidden><!-- MOD_OPTIONS --></select>
+      <!-- QUICKSTART -->
+      <div class="dev-shipping">
+        <div id="versions">
+          <h3>Which registry version should I use?</h3>
+          <p>We always recommend the <strong>latest version of each registry</strong> for bug fixes and TouchDesigner compatibility. The DevKit has no updater, so download a fresh copy before you ship.</p>
+          <p>The public registry contract is unlikely to change. An older host inside your tool should keep working with a newer shared registry.</p>
+        </div>
+        <div id="license">
+          <h3>Can I ship registries with my tool?</h3>
+          <p>Yes. All 12 registries use the <a href="https://opensource.org/license/mit">MIT license</a>. You can modify them and include them in free or paid tools.</p>
+          <p>When you distribute a registry, keep its copyright and permission notices. You’ll find both in <code>LICENSE.txt</code> in the DevKit ZIP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap dev-section" id="registries" aria-labelledby="dev-explore">
+    <div class="dev-heading">
+      <h2 id="dev-explore">Registry explorer</h2>
+      <p>Pick a registry to see what it adds in yellow. The quick start follows your selection. <a href="#managers">How do managers fit in? ↓</a></p>
+    </div>
+    <div class="dev-explorer">
+      <!-- REGISTRIES -->
+    </div>
+    <dialog class="dev-zoom" aria-labelledby="dev-zoom-title">
+      <form method="dialog">
+        <p>TouchDesigner UI mockup<strong id="dev-zoom-title"></strong></p>
+        <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+      </form>
+      <div class="dev-zoom-view" tabindex="0" role="region" aria-label="Enlarged illustration"></div>
+    </dialog>
+  </section>
+
+  <section class="wrap dev-section dev-managers" id="managers" aria-labelledby="dev-managers-title">
+    <div>
+      <h2 id="dev-managers-title">Registries and managers</h2>
+      <p>You add a <a href="#toolbar">button</a>. Another creator adds a <a href="#toolbar-meter">level meter</a>. Each tool can ship its own copy of ToolbarRegistry. At runtime, <strong>one shared registry</strong> arranges both controls. Remove either tool and the other keeps working.</p>
+      <p><strong>The DevKit includes the manager API.</strong> A visual manager is a panel that lets people edit the layout. You can build your own without installing FNSTools. Give each widget a unique name so your panel can reorder or hide it independently.</p>
+      <p><strong>The full toolkit adds <a href="/docs/fns-hub/#how-to-use-it">FNSTools Hub</a>.</strong> Its five visual managers cover the toolbar, pane bars, main menu, OP Create dialog and network overlay. The DevKit ZIP includes <a href="#hub">HubRegistry</a> for registering tabs. You need Hub to see them.</p>
+      <p>Several panels can share a registry. Read the current layout from it before making edits. If two panels restore separate layouts on startup, one can undo the other’s changes.</p>
+    </div>
+    <figure class="dev-manager-demo">
+      <figcaption>
+        <h3>Two tools, one toolbar</h3>
+        <p>TouchDesigner UI mockup</p>
+      </figcaption>
+      <svg class="dev-screen" viewBox="0 0 424 84" role="img" aria-label="TouchDesigner toolbar with the My Tool button and the Out level meter">
+        <use href="#td-title"/>
+        <use href="#td-menu" y="21"/>
+        <use href="#td-bookmark-bar" y="42"/>
+        <use href="#td-panebar" y="63"/>
+        <use id="dev-button" href="#td-bar-button"/>
+        <use id="dev-meter" href="#td-bar-meter" class="dev-example"/>
+      </svg>
+      <div class="dev-manager-inputs" role="group" aria-label="Show on toolbar" hidden>
+        <label><input type="checkbox" checked value="my_tool" aria-controls="dev-button">Show button</label>
+        <label><input type="checkbox" checked value="audio_meter" aria-controls="dev-meter">Show level meter</label>
+      </div>
+      <p>Each tool has its own <strong>Displayed</strong> setting. Hiding one leaves the other registered and visible.</p>
+      <details class="dev-more">
+        <summary>Build a manager with Python</summary>
+        <!-- MANAGE -->
+        <p>The last line shows or hides one widget by name. With the <a href="/docs/fns-toolbarregistry/#for-tool-authors">toolbar registry</a> running, check <code>op.FNS_TOOLBARREGISTRY.Widgets</code> for names in your project.</p>
+      </details>
+    </figure>
+  </section>
+
+  <section class="wrap dev-section dev-faq" id="concepts" aria-labelledby="dev-concepts-title">
+    <div>
+      <h2 id="dev-concepts-title">How registration works</h2>
+      <p>One tool can use several registries. A panel might have a toolbar button, a tab in Hub and settings that follow it between projects.</p>
+      <a href="/docs/guides/architecture/">FNSTools architecture <span aria-hidden="true">→</span></a>
+    </div>
+    <div>
+      <details>
+        <summary>What travels with my tool?</summary>
+        <p>Save the component with its hosts inside. Each host keeps its own copy of the registry code and its registration settings. On project open, the hosts rebuild the shared registries and republish their entries. TouchDesigner leaves <code>/sys</code> out of the project file.</p>
+        <p>Drop a registry inside the tool for each place it should appear. For example, the same tool can contain both <code>FNS_ToolbarRegistry</code> and <code>FNS_NavbarRegistry</code>. Each sets up its own shared registry when needed.</p>
+      </details>
+      <details>
+        <summary>Where do I configure a host?</summary>
+        <p>Open the host’s <strong>Registration</strong> page. Pulse <strong>Register</strong> to try the current settings once. For a toolbar button that comes back every time the tool loads, enable <strong>Auto-register</strong>.</p>
+        <p>With <strong>Promote Parameters</strong> enabled, the host also exposes controls on the parent tool’s <a href="/docs/common-parameters/#registry-sections">Registry page</a>. Each host adds a section with its own parameter prefix, such as <code>Tb</code> for the toolbar or <code>Cf</code> for settings.</p>
+      </details>
+      <details>
+        <summary>What is a canonical name?</summary>
+        <p>It’s the key a registry uses to find your contribution. Pick a unique, stable name such as <code>StudioCueList</code>. Two tools using the same key can replace each other’s entry. Changing a settings key leaves saved values under the old name.</p>
+      </details>
+      <details>
+        <summary>Why is my toolbar button missing?</summary>
+        <p>Open the host’s <strong>Registration</strong> page. Check that <strong>Widget COMP</strong> points to a panel and read <strong>Registration Status</strong>. Turn on <strong>Auto-register</strong> to publish on load, then enable <strong>Displayed</strong> to show the button.</p>
+        <p>Turning off <strong>Displayed</strong> hides the button and preserves its slot. <strong>Unregister</strong> removes the entry and switches off automatic registration.</p>
+      </details>
+      <details>
+        <summary>When would I use Python?</summary>
+        <p>Use Python for dynamic registrations, callbacks or a custom manager. The direct calls in the explorer need a running registry. A host in your tool can start it, or you can load the registry <code>.tox</code> at the project root as a master. Call the registration function again on each open and unregister when you withdraw the contribution.</p>
+        <p>The <code>StampHost</code> example in the ZIP’s README is a shortcut for scripts. To automate the <a href="#quickstart-toolbar">toolbar setup</a>, put the master and <code>my_tool</code> side by side at the project root. Run this once to create the host inside the button.</p>
+        <!-- STAMP -->
+        <p>For commands, <a href="/docs/fns-commandkit/">CommandKit</a> can announce methods from inside your component. For settings, <a href="/docs/fns-confighost/">ConfigHost</a> is a ready-made host. Both are separate downloads.</p>
+      </details>
+      <details>
+        <summary>Which registry wins if two versions load?</summary>
+        <p>The newer version takes over the global shortcut and keeps the existing registrations. On a tie, the running copy stays in place. Resolve the shortcut each time you need the registry, since a stored path or reference can point to an older copy.</p>
+        <p><a href="/docs/guides/how-fnstools-is-built/#registries-how-tools-plug-in-without-knowing-each-other">How tools plug in without knowing each other <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>How do I switch to the full toolkit?</summary>
+        <p>Keep the hosts inside your tool. If you used loose masters at the project root for scripting, remove those before you <a href="/docs/guides/getting-started/#install">install FNSTools</a>. Test the tool again with the full toolkit, especially if it adds a Hub tab or publishes commands to the palette.</p>
+      </details>
+      <details>
+        <summary>What’s in the ZIP?</summary>
+        <p><code>FNSTools-DevKit.zip</code> contains the twelve registry masters, <code>README.md</code> and <code>LICENSE.txt</code>. The README names the release. The installer, Console, <a href="#managers">Hub and its visual managers</a>, and updater ship with the full toolkit.</p>
+        <p>Building a web tab? The <a href="/docs/fns-console/#contributing-a-tab">Console</a> has its own API for HTML pages and request handlers. Hub tabs show native TouchDesigner content.</p>
+      </details>
+    </div>
+  </section>
+  <div class="wrap dev-end">
+    <!-- DOWNLOAD -->
+    <a class="dev-jump" href="#registries">Back to registries <span aria-hidden="true">↑</span></a>
+  </div>
+</main>

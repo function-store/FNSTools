@@ -18,7 +18,13 @@ You can also use [the online picker](/get/) and paste its install command into t
 
 ## Building a tool against FNSTools
 
-A tool publishes into the toolkit's registries: a button on the toolbar, an entry in a pane bar or the main menu, a tab in the palette, a settings page. To build one without installing the toolkit, download the developer kit, [`FNSTools-DevKit.zip`](https://storage.functionstore.tools/fnstools/latest/FNSTools-DevKit.zip): the twelve registries, each as its own `.tox`, with a README. Drag the ones your tool publishes into at the root of a development project; one is enough, and they work together. No picker, no updater, so take the kit of the release you target. Each registry's page in the [docs](/docs/) carries its contract; stamp a host into your component from the registry and register from your component's init.
+The [FNSTools DevKit](/dev/) lets you add a toolbar button, a menu entry or a panel to TouchDesigner without installing the toolkit. [Download the latest DevKit ZIP](https://storage.functionstore.tools/fnstools/latest/FNSTools-DevKit.zip) and unzip it. The kit includes twelve individual `.tox` files, a README and the [MIT license](/dev/#license).
+
+Go inside your tool COMP, drop in the registry you need and set its **Registration** parameters. Save the tool with the registry inside. This host starts the shared registry automatically, even in an empty project. [Commands](/dev/#command) use discovery instead. The FNS button and Hub belong to the full toolkit.
+
+The public registry contract is unlikely to change. An older host should keep working with a newer shared registry. We always recommend the [latest version of each registry](/dev/#versions) for fixes and TouchDesigner compatibility. The DevKit has no updater.
+
+Try the [toolbar quick start](/dev/#quickstart) or [explore the registries](/dev/#registries) for examples and links to the author guides.
 
 ## Add or remove tools later
 

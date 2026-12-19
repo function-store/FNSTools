@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dev-workspace" viewBox="0 0 1080 526" role="group" aria-labelledby="workspace-title">
+  <title id="workspace-title">Interactive TouchDesigner mockup. Choose a highlighted control to open its registry example.</title>
+  <!-- Compose the editor from the same TD controls as the individual examples.
+       Each mod is a normal SVG link, including the whole visible hit surface. -->
+  <defs>
+    <g id="ws-window-controls" stroke="#ccc" fill="none">
+      <path d="M0 5h10m28-4h9v9h-9zM76 1l9 9m-9 0 9-9"/>
+    </g>
+    <g id="ws-tick"><path d="M0 0v5m8-5v5m8-5v5m8-5v5m8-5v5m8-5v9m8-9v5m8-5v5m8-5v5m8-5v5" stroke="#44474d"/></g>
+  </defs>
+  <rect width="1080" height="526" fill="#191a1d"/>
+
+  <!-- Title, main menu and bookmark bar. -->
+  <path d="M0 0h1080v23H0z" fill="#434342"/>
+  <use href="#td-window-icon" x="6" y="4"/>
+  <text x="27" y="16" fill="#f3f3f3">TouchDesigner 2025.33070: studio.toe</text>
+  <use href="#ws-window-controls" x="977" y="6"/>
+  <path d="M0 23h1080v27H0z" fill="#27292d"/>
+  <text y="41"><tspan x="10">File</tspan><tspan x="48">Edit</tspan><tspan x="86">Dialogs</tspan><tspan x="150">Help</tspan><tspan x="194">Tutorials</tspan></text>
+  <a href="#mainmenu">
+    <rect class="ws-hit" x="257" y="24" width="124" height="24"/>
+    <circle cx="272" cy="36" r="3.5"/>
+    <text x="286" y="41">studio.toe</text>
+  </a>
+  <g stroke="#62646c" fill="#35373f">
+    <path d="M394 26h25v20h-25z" fill="#c08243"/>
+    <path d="M422 26h34v20h-34zM460 26h72v20h-72zM536 26h68v20h-68zM616 30h12v12h-12z"/>
+    <path d="M618 32l8 8m-8 0 8-8" stroke="#bdbfca" stroke-width="1.5"/>
+    <path d="M718 26h355v20H718z" fill="#383940" stroke="#4a4b51"/>
+  </g>
+  <text y="41"><tspan x="398" fill="#22180f">O|I</tspan><tspan x="431" fill="#868894">60</tspan><tspan x="472">FPS  60</tspan><tspan x="551">GPU</tspan><tspan x="635">Realtime</tspan></text>
+  <path d="M0 50h1080v28H0z" fill="#303134"/>
+  <use href="#td-bookmark-bar" y="53"/>
+  <a href="#toolbar">
+    <rect class="ws-hit" x="58" y="52" width="121" height="24"/>
+    <use href="#bloom" transform="translate(76 64) scale(.18)"/>
+    <text x="94" y="69">My Tool</text>
+  </a>
+  <a href="#toolbar-meter">
+    <rect class="ws-hit" x="188" y="52" width="186" height="24"/>
+    <text x="196" y="69">Out</text>
+    <path d="M228 60h84m-84 8h84" stroke="#494746" stroke-width="5"/>
+    <path d="M228 60h61m-61 8h61" stroke="#64cf76" stroke-dasharray="4 1" stroke-width="5"/>
+    <path d="M288 60h15m-15 8h5" stroke="#ffc34c" stroke-dasharray="4 1" stroke-width="5"/>
+    <text x="321" y="69" fill="#f4f4f5" font-size="12">−6 dB</text>
+  </a>
+  <g stroke="#676870" fill="none">
+    <path d="M386 55v18M793 55v18M809 54h21v20h-21zM834 54h103v20H834zM949 55v18M961 54h23v20h-23zM988 54h23v20h-23zM1015 54h23v20h-23zM1042 54h23v20h-23z"/>
+    <path d="M812 62h3l4-4v12l-4-4h-3zM822 60q5 4 0 8M966 58h13v9h-13zM972 67v3m-4 0h9M997 60h9v9h-9zM993 65v-9h9M1021 58l11 6-11 6zM1054 57v13M1048 64h12" stroke="#abaeb7" stroke-width="1.4"/>
+    <path d="M838 64h94" stroke="#222326" stroke-width="3"/><rect x="907" y="57" width="6" height="14" fill="#878891"/>
+  </g>
+
+  <!-- Palette Browser and the Animation Editor. -->
+  <g transform="translate(0 78)">
+    <path d="M0 0h187v217H0z" fill="#30323a" stroke="#626572"/>
+    <path d="M2 3h83v25H2z" fill="#212228"/>
+    <text x="23" y="20">Palette</text>
+    <a href="#palette">
+      <rect x="2" y="31" width="182" height="182" fill="transparent"/>
+      <rect class="ws-hit" x="88" y="3" width="95" height="25"/>
+      <text x="112" y="20">Presets</text>
+      <path d="M4 33h179v24H4z" fill="#444650"/>
+      <path d="M11 43h10l-5 5z" fill="#babecb"/>
+      <text x="29" y="50" fill="#dddddf" font-weight="400">My presets</text>
+      <path d="M4 59h179v50H4zM4 161h179v50H4z" fill="#292b33"/>
+      <path d="M10 63h54v42H10zM10 114h54v42H10zM10 165h54v42H10z" fill="#101114"/>
+      <use href="#bloom" transform="translate(37 84) scale(.35)"/>
+      <use href="#bloom" transform="translate(37 135) scale(.44 .22)"/>
+      <use href="#bloom" transform="translate(37 186) rotate(45) scale(.24 .4)"/>
+      <g fill="#e1e2e8" font-weight="400">
+        <text x="76" y="89">Bloom</text><text x="76" y="140">Halo</text><text x="76" y="191">Orbit</text>
+      </g>
+    </a>
+    <path d="M0 218h187v139H0z" fill="#32343a" stroke="#686972"/>
+    <path d="M1 219h185v23H1z" fill="#35486a"/>
+    <text x="8" y="235" font-weight="600" fill="#e5e8ee">Animation Editor</text>
+    <text x="169" y="235">×</text>
+    <a href="#timeline-graph" class="ws-mint">
+      <rect class="ws-hit" x="64" y="246" width="119" height="25"/>
+      <path d="M114 247v23" stroke="currentColor" opacity=".55"/>
+      <text y="263"><tspan x="76">KEY</tspan><tspan x="124">UNKEY</tspan></text>
+    </a>
+    <text x="8" y="263">Graph</text>
+    <path d="M2 276h182v78H2z" fill="#1c1d20"/>
+    <path d="M2 294h182M2 314h182M2 334h182M26 276v78m44-78v78m44-78v78m44-78v78" fill="none" stroke="#34363b"/>
+    <path d="M3 334Q18 339 26 329C52 303 48 289 70 289S94 314 114 314S136 292 158 292Q166 292 184 308" fill="none" stroke="#65bd49" stroke-width="1.7"/>
+    <path d="M3 300l23 7 44 14h44l44 16h26" fill="none" stroke="#c6bd40" stroke-width="1.5"/>
+    <path d="M81 276v78" stroke="#98b9ff"/>
+    <g fill="#79c860"><circle cx="26" cy="329" r="3"/><circle cx="70" cy="289" r="3"/><circle cx="114" cy="314" r="3"/><circle cx="158" cy="292" r="3"/></g>
+  </g>
+
+  <!-- Network pane bar and find bar. -->
+  <g transform="translate(188 78)">
+    <path d="M0 0h613v26H0z" fill="#353740" stroke="#676a77"/>
+    <svg width="147" height="25" viewBox="0 0 147 21"><use href="#td-panebar"/></svg>
+    <a href="#navbar">
+      <rect class="ws-hit" x="151" y="1" width="108" height="24"/>
+      <path d="M162 18l10-10m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <text x="182" y="18">Jump to</text>
+    </a>
+    <text x="269" y="18">/　project1　/　&gt;&gt;</text>
+    <svg x="526" width="87" height="25" viewBox="553 0 87 21"><use href="#td-panebar"/></svg>
+    <path d="M0 27h613v26H0z" fill="#393a3e" stroke="#606168"/>
+    <path d="M42 30h122v20H42zM166 30h23v20h-23zM191 30h23v20h-23zM344 33h13v13h-13z" fill="#464850" stroke="#71747b"/>
+    <text y="45"><tspan x="4">Find:</tspan><tspan x="48">level</tspan><tspan x="221">1 node(s) found</tspan><tspan x="364">Home to Selected</tspan></text>
+    <path d="M346 35l9 9m-9 0 9-9" stroke="#c1c3ce" stroke-width="1.4"/>
+    <use href="#td-back" x="166" y="30"/><use href="#td-back" transform="translate(212 30) scale(-1 1)"/>
+    <a href="#panesearch">
+      <rect class="ws-hit" x="490" y="28" width="115" height="24"/>
+      <text x="500" y="45">Depth</text>
+      <rect x="550" y="31" width="50" height="18" fill="#484b54"/>
+      <text x="558" y="45" fill="#fff">2</text>
+    </a>
+    <!-- The pane type menu drops over the left side of the search strip. -->
+    <path d="M1 2h19v22H1z" fill="#586278"/><path d="M5 10h11l-5.5 6z" fill="#e1e2eb"/>
+    <rect x="6" y="31" width="146" height="139" fill="#050506" opacity=".56"/>
+    <rect x="1" y="26" width="146" height="140" fill="#30323b" stroke="#828390"/>
+    <path d="M2 27h144v22H2z" fill="#475371"/>
+    <text x="11" y="43" fill="#edeef4">Network Editor</text>
+    <text x="11" y="65">Panel</text><text x="11" y="87">Geometry Viewer</text>
+    <text x="11" y="109">TOP Viewer</text><text x="11" y="131">Animation Editor</text>
+    <a href="#panetype">
+      <rect class="ws-hit" x="5" y="137" width="138" height="25"/>
+      <text x="12" y="154">My Tool</text>
+    </a>
+  </g>
+  <g font-family="Consolas, 'Liberation Mono', monospace">
+    <path d="M478 207H523" fill="none" stroke="#a99ee0" stroke-width="1.7"/>
+    <a href="#quickstart" class="ws-tool">
+      <rect class="ws-hit" x="351" y="160" width="133" height="106"/>
+      <use href="#td-comp" x="357" y="166" fill="#d0d1d6" font-weight="400" font-size="13"/>
+    </a>
+    <use href="#td-top" x="523" y="173.5"/><text x="526" y="254">level1</text>
+  </g>
+  <a href="#overlay" class="ws-violet">
+    <rect class="ws-hit" x="516" y="141" width="135" height="26"/>
+    <path d="M516 166h81" stroke="currentColor" stroke-width="3"/>
+    <text x="524" y="159">0.38 ms</text>
+    <rect x="516" y="168" width="135" height="95" fill="transparent" stroke="currentColor" stroke-width="1.5"/>
+  </a>
+  <a href="#overlay-corner" class="ws-violet">
+    <rect class="ws-hit" x="665" y="141" width="125" height="87"/>
+    <path d="M666 170h123v28H666z" fill="#3c3b48"/>
+    <text x="674" y="161">Cook time</text>
+    <path d="M770 153h11l-5.5 6z"/>
+    <g font-family="Consolas, monospace" fill="#eeecf5" font-size="12" font-weight="400">
+      <text y="188"><tspan x="674">level1</tspan><tspan x="731">0.38 ms</tspan></text>
+      <text y="217"><tspan x="674">my_tool</tspan><tspan x="731">0.21 ms</tspan></text>
+    </g>
+  </a>
+  <!-- Each highlighted part of OP Create goes to the matching contribution. -->
+  <g transform="translate(200 282)">
+    <rect x="4" y="5" width="370" height="138" fill="#08090c"/>
+    <rect width="370" height="138" fill="#1c1e28" stroke="#828595"/>
+    <path d="M1 1h368v23H1z" fill="#344667"/>
+    <text x="9" y="17" font-weight="bold" fill="#e2e8fa">OP Create Dialog</text>
+    <a href="#opmenu-search" class="ws-violet">
+      <rect class="ws-hit" x="6" y="28" width="139" height="25"/>
+      <text x="14" y="45">grain</text>
+      <path d="M50 33v15" stroke="currentColor"/>
+    </a>
+    <a href="#opmenu" class="ws-violet">
+      <rect class="ws-hit" x="151" y="28" width="213" height="25"/>
+      <path d="M257 29v23m48-23v23" stroke="#777783"/>
+      <path d="m166 33 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z"/>
+      <text y="45"><tspan x="182">Favorites</tspan><tspan x="268">Blur</tspan><tspan x="318">Noise</tspan></text>
+    </a>
+    <g transform="translate(2 58)" font-size="12" text-anchor="middle" fill="#e1e2ea">
+      <path d="M0 0h57v22H0z" fill="#101114"/><path d="M57 0h48v22H57z" fill="#584790"/>
+      <path d="M105 0h57v22h-57z" fill="#32491e"/><path d="M162 0h51v22h-51z" fill="#223f5d"/>
+      <path d="M213 0h51v22h-51z" fill="#185269"/><path d="M264 0h51v22h-51z" fill="#554a1b"/>
+      <path d="M315 0h51v22h-51z" fill="#502d3e"/>
+      <text y="16"><tspan x="28">COMP</tspan><tspan x="81">TOP</tspan><tspan x="133">CHOP</tspan><tspan x="187">SOP</tspan><tspan x="238">POP</tspan><tspan x="289">MAT</tspan><tspan x="340">DAT</tspan></text>
+    </g>
+    <text x="8" y="99" fill="#9495a6">TOP</text>
+    <a href="#opmenu-alternative" class="ws-violet">
+      <rect class="ws-hit" x="6" y="106" width="139" height="26"/>
+      <text x="14" y="124" fill="#ded6ef">Noise</text><text x="72" y="124">&gt;&gt;&gt;</text>
+    </a>
+    <path d="M151 115l12-9V83h182v58H163v-17z" fill="#32343c" stroke="#888995"/>
+    <text x="174" y="102" fill="#d2d3db">Operator Snippets</text>
+    <a href="#opmenu-menu" class="ws-violet">
+      <rect class="ws-hit" x="168" y="109" width="172" height="27"/>
+      <text x="175" y="127">Print type</text>
+    </a>
+  </g>
+
+  <!-- CommandPalette, a separate consumer of CommandRegistry. -->
+  <g transform="translate(585 292)">
+    <rect x="4" y="5" width="205" height="116" fill="#090a0d"/>
+    <rect width="205" height="116" fill="#1c1c20" stroke="#555761"/>
+    <path d="M6 6h193v34H6z" fill="#2b2c31"/>
+    <use href="#icon-panesearch" x="11" y="11" fill="none" stroke="#a9a9b5" stroke-width="1.7"/>
+    <text x="41" y="29" fill="#f3f3f6" font-size="16">reset</text>
+    <path d="M78 14v18" stroke="#e9e9ef"/>
+    <a href="#command" class="ws-blue">
+      <rect class="ws-hit" x="6" y="49" width="193" height="30"/>
+      <text x="15" y="69">Reset View</text><text x="135" y="69" fill="#dae3fa" font-size="12" font-weight="400">my_tool</text>
+    </a>
+    <text x="15" y="101">Reset All</text><text x="135" y="101" font-size="12" fill="#9c9eac">ResetPLS</text>
+  </g>
+
+  <!-- Custom parameters and the optional Hub window. -->
+  <g transform="translate(802 78)">
+    <path d="M0 0h278v356H0z" fill="#2c2d31" stroke="#55585f"/>
+    <path d="M0 0h278v148H0z" fill="#404040"/>
+    <path d="M0 0h278v46H0z" fill="#232323"/>
+    <rect x="85" y="4" width="185" height="18" fill="#383838"/>
+    <text x="7" y="18" fill="#eee" font-weight="bold">Container</text>
+    <text x="92" y="18" font-family="Consolas, monospace" fill="#eee">my_tool</text>
+    <text y="40" font-weight="bold" fill="#dfdfdf"><tspan x="10">?</tspan><tspan x="31" fill="#f3c55e">?</tspan><tspan x="52">i</tspan><tspan x="235">+</tspan><tspan x="255">◎</tspan></text>
+    <text y="65"><tspan x="10" fill="#fafafa">Settings</tspan><tspan x="78">Registry</tspan><tspan x="145">Layout</tspan><tspan x="203">Panel</tspan><tspan x="255">…</tspan></text>
+    <path d="M6 71h264" stroke="#aaa"/><path d="M6 71h58" stroke="#eee" stroke-width="2.5"/>
+    <a href="#config" class="ws-blue">
+      <rect class="ws-hit" x="7" y="77" width="263" height="64"/>
+      <use href="#td-settings" transform="translate(10 86) scale(.884)" fill="#eee" font-weight="400" font-size="14"/>
+    </a>
+    <g transform="translate(6 156)">
+      <rect x="3" y="5" width="264" height="187" fill="#090a0e"/>
+      <rect width="264" height="187" fill="#0c0c0c" stroke="#707073"/>
+      <path d="M0 0h264v24H0z" fill="#494849"/>
+      <use href="#td-window-icon" x="6" y="5"/>
+      <text x="27" y="17" fill="#f5f5f5">FNS Hub</text>
+      <use href="#ws-window-controls" x="168" y="7"/>
+      <a href="#managers" class="ws-managers">
+        <rect class="ws-hit" x="4" y="27" width="256" height="23"/>
+        <path d="M89 28v21m86-21v21" stroke="#0c0c0c" stroke-width="2"/>
+        <text text-anchor="middle" font-size="12" font-weight="400" y="43"><tspan x="46">Toolbar</tspan><tspan x="132">Navbar</tspan><tspan x="218">Overlay</tspan></text>
+      </a>
+      <a href="#hub" class="ws-blue">
+        <rect class="ws-hit" x="4" y="54" width="82" height="26"/>
+        <text x="19" y="72">My Tool</text>
+      </a>
+      <a href="#hub-panel" class="ws-blue">
+        <rect class="ws-hit" x="91" y="54" width="82" height="26"/>
+        <text x="110" y="72">Presets</text>
+      </a>
+      <a href="#hub-viewer" class="ws-blue">
+        <rect class="ws-hit" x="178" y="54" width="82" height="26"/>
+        <text x="198" y="72">Viewer</text>
+        <rect x="5" y="86" width="254" height="96" fill="#151518"/>
+        <rect x="47" y="86" width="170" height="96" fill="#020205"/>
+        <use href="#bloom" transform="translate(132 134) scale(.82)"/>
+        <path d="M178 81h82" stroke="currentColor" stroke-width="3"/>
+      </a>
+    </g>
+  </g>
+
+  <!-- Timeline, frame ruler and transport. -->
+  <g transform="translate(0 434)">
+    <rect width="1080" height="92" fill="#36383e"/>
+    <use href="#td-time-settings" transform="translate(0 1) scale(1.37 1.32)"/>
+    <g transform="translate(206 0)">
+      <path d="M0 0h874v56H0z" fill="#0b0c0e"/>
+      <path d="M0 1h873v12H0z" fill="#374767" stroke="#647494"/>
+      <path d="M1 1h16v12H1zM857 1h16v12h-16z" fill="#393c42" stroke="#73757a"/>
+      <path d="M5 7h8m848 0h8" stroke="#bbb" stroke-dasharray="1 2"/>
+      <g transform="translate(1 14)">
+        <use href="#ws-tick"/><use href="#ws-tick" x="80"/><use href="#ws-tick" x="160"/><use href="#ws-tick" x="240"/>
+        <use href="#ws-tick" x="320"/><use href="#ws-tick" x="400"/><use href="#ws-tick" x="480"/><use href="#ws-tick" x="560"/>
+        <use href="#ws-tick" x="640"/><use href="#ws-tick" x="720"/><use href="#ws-tick" x="800"/>
+      </g>
+      <text y="28" font-size="11.5" fill="#abaeb7"><tspan x="5">1</tspan><tspan x="146">100</tspan><tspan x="292">200</tspan><tspan x="437">300</tspan><tspan x="583">400</tspan><tspan x="728">500</tspan><tspan x="849">600</tspan></text>
+      <a href="#timeline" class="ws-mint">
+        <rect class="ws-hit" x="2" y="31" width="869" height="25"/>
+        <g transform="translate(4 43.5) scale(1.175 .72)">
+          <use href="#wave"/><use href="#wave" x="184"/><use href="#wave" x="368"/><use href="#wave" x="552"/>
+        </g>
+        <path d="M262 13v43" stroke="#f5f0d7" stroke-width="1.5"/>
+      </a>
+      <path d="M0 58h874v34H0z" fill="#37393f"/>
+      <use href="#td-transport" transform="translate(3 55) scale(1.08)"/>
+      <path d="M539 61h91v27h-91zM635 61h91v27h-91z" fill="#323338" stroke="#5d6069"/>
+      <text y="79" font-size="12"><tspan x="551">Set In</tspan><tspan x="646">Set Out</tspan></text>
+      <a href="#timeline-transport" class="ws-mint">
+        <rect class="ws-hit" x="740" y="61" width="129" height="27"/>
+        <path d="M804 62v25" stroke="currentColor" opacity=".55"/>
+        <path d="M748 74l7-5v10zm112 0-7-5v10z"/>
+        <text y="79"><tspan x="763">Cue</tspan><tspan x="819">Cue</tspan></text>
+      </a>
+    </g>
+  </g>
+</svg>

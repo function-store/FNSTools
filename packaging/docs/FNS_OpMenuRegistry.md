@@ -1,6 +1,6 @@
 ---
 package: FNS_OpMenuRegistry
-summary: 'OP Create dialog surface registry: search words, row decorations, right-click items, filter stages, op alternatives. The raw master, promoted to /sys.'
+summary: 'Add a panel to OP Create from the Registration page. Add search words, row decorations, right-click items, filters and alternatives with callbacks.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -16,7 +16,7 @@ feature_list:
     does: 'Arbitrates between the tools that change the OP Create dialog, and the dialog goes back to stock when those tools are removed.'
   - name: Arrange contributions in Hub
     anchor: how-to-use-it
-    does: 'Hub''s OpMenu tab reorders what the tools add to the dialog and switches any contribution off without uninstalling its tool.'
+    does: 'The full toolkit adds an OpMenu tab in Hub to reorder or hide contributions. In the DevKit, set Contribution Order and Displayed on the host.'
   - name: Replace a stock operator with an alternative
     anchor: how-to-use-it
     does: 'Create a stock operator type with the alternatives shortcut held and installed alternatives are offered; one is placed with its wiring restored, several open a picker.'
@@ -41,11 +41,11 @@ feature_list:
     authors: true
   - name: Panel injection
     anchor: what-tools-contribute
-    does: 'Tools wire Panel COMPs into the dialog at a named anchor.'
+    does: 'Set Panel and Panel Anchor on the Registration page to add a panel COMP to the dialog without writing callbacks.'
     authors: true
   - name: Callbacks DAT inside each tool
     anchor: for-tool-authors
-    does: 'A tool''s whole contribution is one opmenu_callbacks DAT inside the tool, so its menu behaviour travels in its own .tox.'
+    does: 'For scripted contributions, one opmenu_callbacks DAT inside the tool carries its menu behaviour with the .tox.'
     authors: true
 ---
 
@@ -66,14 +66,15 @@ removed the dialog goes back to stock.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. What you see
-depends on which tools you have: words that find an operator under a name of
-your own, the `>>>` beside types with a template, IO filter buttons at the top
-right of the dialog, extra items when you right-click a row.
+With the [DevKit](/dev/#opmenu), [add a panel](#for-tool-authors) using the
+host's **Panel** and **Panel Anchor** parameters. The full toolkit installs
+the registry automatically. Depending on your tools, you may also see search
+aliases, the `>>>` beside types with a template, IO filter buttons at the
+top right of the dialog or extra items when you right-click a row.
 
-- **To reorder or switch off a contribution**, open the **OpMenu** tab of
-  [Hub](/docs/fns-hub/) (left-click the **FNS** button in the main-menu bar).
-  Switching one off keeps its tool installed.
+- **To reorder or switch off a contribution**, use **Contribution Order**
+  and **Displayed** on its host. The full FNSTools toolkit also has an
+  **OpMenu** tab in [Hub](/docs/fns-hub/), opened from the **FNS** button.
 - **To use an alternative**, create a stock operator type with the
   alternatives shortcut held: `Ctrl+Alt` by default (`Cmd+Ctrl` on macOS), set
   by **Alternatives Shortcut** on the registry's Alternatives page. Without the
@@ -87,10 +88,9 @@ right of the dialog, extra items when you right-click a row.
 
 ## What tools contribute
 
-Six kinds of contribution, and the code for every one of them lives in the
-publishing tool, in a callbacks DAT that tool owns. The registry holds only a
-reference to it, so it never names a tool, and a tool's menu behaviour
-travels inside its own `.tox`.
+The registry combines six kinds of contribution. A panel can be set up
+entirely through custom parameters. For scripted behaviour the tool carries
+a callbacks DAT inside its own `.tox`.
 
 - **Search words**: extra words that match an operator type, so `music` finds
   Audio File In. OpMenuMods' custom search keywords work this way.
@@ -108,20 +108,23 @@ travels inside its own `.tox`.
 
 ## For tool authors
 
-A tool contributes through one registry host and one callbacks DAT, however
-many kinds of contribution it makes:
+**With the [DevKit](/dev/#opmenu)**, drop `FNS_OpMenuRegistry.tox` inside
+your tool and open the host's **Registration** page. Leave **Widget COMP**
+at `..` for the parent tool, then set a unique **Canonical Name**. The host
+sets up the shared registry on load if needed.
 
-1. Put an OpMenuRegistry host in your tool (copy one from a shipped tool, or
-   `op.FNS.op('FNS_OpMenuRegistry').StampHost(tool, canonical_name='MyTool')`).
-   Leave **Widget COMP** on the tool (`..`, the default) and set **Canonical
-   Name**.
-2. Press **Create Callbacks**. It puts an `opmenu_callbacks` DAT into your tool
-   from the registry's template and points **Callback DAT** at it. Pressing it
-   again adopts the existing DAT and never overwrites it.
-3. Fill in the hooks you want and switch on **Auto-register**.
+**For a panel**, point **Panel** to a panel COMP in the tool, keep
+**Panel Anchor** at `searchpanel` to place it by the search field and
+turn on **Auto-register**. You can leave **Callback DAT** empty.
 
-The pulse is also promoted onto the tool's own **Registry** page, so the whole
-setup works without opening the host.
+**For callbacks**, pulse **Create Callbacks**. This creates
+`opmenu_callbacks` inside the tool and sets **Callback DAT**. Pressing it
+again reuses the DAT without overwriting it. Edit the hooks you need and
+turn on **Auto-register**. You can combine a panel and callbacks in one
+host. Save the tool with the host and its contributions inside.
+
+**With the full FNSTools toolkit**, you can automate host creation using
+`op.FNS.op('FNS_OpMenuRegistry').StampHost(tool, canonical_name='MyTool')`.
 
 Every hook is optional. The registry checks which ones the DAT defines and
 uses those; as the template ships, each returns empty and the tool contributes

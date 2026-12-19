@@ -1,6 +1,6 @@
 ---
 package: FNS_TimelineRegistry
-summary: 'Publish a widget into TouchDesigner''s timeline bar: controls in the transport row, a full-width strip in the frame-ruler band that gets its own row, or controls in the Animation editor''s graph heading.'
+summary: 'Add a backdrop behind TouchDesigner''s frame ruler, buttons beside the playback controls or a panel in the Animation Editor''s graph heading. Each backdrop gets its own row.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -14,9 +14,9 @@ feature_list:
   - name: Stock bar when unused
     anchor: why-use-it
     does: 'With nothing contributed the timeline bar stays stock, and it returns to its stock height when the last widget goes.'
-  - name: Background zone adds a row
+  - name: Custom backdrops behind the frame ruler
     anchor: the-three-zones
-    does: 'The background zone makes the bar taller by its own height, recomputed from the stock height each time so the bar never creeps taller.'
+    does: 'Your panel draws a waveform, filmstrip or other backdrop. The Background zone stacks each visible strip in its own row and restores the original height when the last strip leaves.'
   - name: Publish widgets to the timeline bar
     anchor: why-use-it
     does: 'A tool publishes a panel COMP and it appears in the timeline bar, shown through mirrors so the stock blocks stay as they are.'
@@ -58,15 +58,17 @@ its stock height.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it, and there is
-nothing to arrange in it directly. You see it through the tools that publish
-into the timeline. [TimelineTools](/docs/fns-timelinetools/) is the reference
-consumer: its media controls sit in the transport row, its filmstrip and
-waveform run in a strip behind the frame ruler, and its controls in the
-Animation editor arrive through the graph heading zone.
+With the [DevKit](/dev/#timeline), [put the host inside your panel](#for-tool-authors)
+and choose **Timeline Zone** on its **Registration** page.
 
-To show or hide what a tool puts there, use that tool's own settings, such as
-TimelineTools' **Show In Timeline Strip** or **Controls In Animation Editor**.
+For a **timeline backdrop**, draw a waveform, filmstrip or other visual in
+your panel. Set **Timeline Zone** to **Background** and **Bar Height** to
+the height you want in pixels, for example `36`. Turn on **Auto-register**.
+The registry places the panel behind the frame ruler. If another tool adds
+a strip, the registry stacks the two in separate rows.
+
+The full toolkit installs the registry automatically. To hide a registered
+panel and keep its place in the order, switch off **Displayed** on its host.
 
 ## The three zones
 
@@ -75,8 +77,9 @@ TimelineTools' **Show In Timeline Strip** or **Controls In Animation Editor**.
 - **background**: a full-width strip in the frame-ruler band, drawn underneath
   the ruler numbers. TouchDesigner's own ruler background is transparent, so
   the strip shows through.
-- **graphheading**: in the graph heading of the Animation editor,
-  right-aligned.
+- **graphheading**: controls at the right of the Animation Editor's graph
+  heading. To draw a backdrop behind the curves, use the graph's own
+  **Background TOP** parameter.
 
 `background` is a **grow** zone. It makes the bar taller by its own height and
 the bar's fixed-height blocks follow, so the transport row keeps its full
@@ -92,11 +95,12 @@ that block would be covered.
 
 ## For tool authors
 
-A tool that wants a timeline widget ships a small host copy of this registry,
-the same shape as a toolbar or navbar entry. The host's Registration page names
-the contribution: the **Widget COMP** (the host's parent by default), a
-**Canonical Name**, the **Timeline Zone**, its **Timeline Order** and whether
-it is **Displayed**. **Auto-register** keeps it published.
+**With the [DevKit](/dev/#timeline)**, drop `FNS_TimelineRegistry.tox`
+inside the panel COMP you want to show. Open **Registration** on the host.
+Leave **Widget COMP** at `..` for the parent panel, give it a unique
+**Canonical Name**, choose **Timeline Zone** and set **Timeline Order**.
+Turn on **Displayed** and **Auto-register**. Save the panel with the host
+inside. It starts the shared registry on load if needed.
 
 Size the widget for its zone. **Bar Height** at 0 uses the zone's own row
 height. The registry sizes your source panel to it, because a mirror shows

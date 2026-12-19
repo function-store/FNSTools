@@ -1,6 +1,6 @@
 ---
 package: FNS_ToolbarRegistry
-summary: 'The toolbar surface registry and mirror rail. The raw master, promoted to /sys; clone it to put your own tools on the bar.'
+summary: 'Put a live panel on the bookmark bar by dropping ToolbarRegistry inside your tool and setting its custom parameters.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -17,23 +17,23 @@ feature_list:
     does: 'Each button on the bar is a live view of the widget inside its tool, so no button COMP is ever copied into the bar.'
   - name: Arrange the bar in Hub
     anchor: how-to-use-it
-    does: 'The Toolbar tab of Hub reorders and groups widgets, sets their width and adds dividers between them.'
+    does: 'In the full toolkit, the Toolbar tab of Hub reorders and groups widgets, sets their width and adds dividers between them.'
   - name: Hide buttons you never use
     anchor: how-to-use-it
-    does: 'Hiding a button from its row in Hub takes it off the bar while the tool stays installed.'
+    does: 'Turn off Displayed on the host or hide the button in Hub. The tool stays installed.'
   - name: Layout follows you
     anchor: how-to-use-it
-    does: Your arrangement is saved with your settings and comes with you to every project.
+    does: 'The full toolkit can share your layout across projects. DevKit hosts keep their settings in the project.'
   - name: Reset the toolbar layout
     anchor: how-to-use-it
     does: Reset toolbar puts every tool back in the slot it shipped in.
-  - name: Drop a panel on the FNS button
-    anchor: for-tool-authors
-    does: 'Dropping any panel COMP on the FNS button gives it a self-registering host and puts it on the bar, the quickest way to add a tool of your own.'
-    authors: true
   - name: Register from a host or from Python
     anchor: for-tool-authors
-    does: 'A host copy inside a tool registers it on load; RegisterWidget(), SetWidgetDisplay() and WidgetTarget() do the same work from code.'
+    does: 'Drop the registry inside a panel COMP, set Canonical Name and turn on Auto-register. The host sets up the global registry on demand. RegisterWidget() is the scripting alternative.'
+    authors: true
+  - name: Drop a panel on the FNS button
+    anchor: for-tool-authors
+    does: 'Full toolkit only. Drop a panel COMP on the FNS button or Hub window and pick Toolbar to add the host automatically.'
     authors: true
 ---
 
@@ -55,9 +55,11 @@ in its slot; remove it and the bar closes up.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. You meet it
-through the tools that put buttons on the bar, and through
-[Hub](/docs/fns-hub/), where the bar is arranged.
+With the [DevKit](/dev/#quickstart), use the **Registration** page inside
+your tool to set the order, width and visibility of its button.
+
+The **full FNSTools toolkit** adds the [Hub](/docs/fns-hub/) window and the
+FNS button. To arrange the whole bar there, follow these steps.
 
 1. Left-click the **FNS** button at the right end of the main-menu bar to open
    Hub, and pick the **Toolbar** tab.
@@ -68,8 +70,9 @@ through the tools that put buttons on the bar, and through
    widget's width.
 5. Right-click a name to open that tool's docs.
 
-Your arrangement is saved with your settings through
-[ConfigRegistry](/docs/fns-configregistry/) and follows you to every project.
+The host saves your settings in the project. With the full toolkit,
+[ConfigRegistry](/docs/fns-configregistry/) can also share the layout
+across projects.
 
 - **To change one tool without opening Hub:** its **Registry** page carries
   **Toolbar Order**, **Displayed** and **Bar Width** for that tool alone, and
@@ -82,23 +85,21 @@ Your arrangement is saved with your settings through
 
 ## For tool authors
 
-There are three ways to put a tool on the bar:
+**With the [DevKit](/dev/#quickstart)** you can start in an empty project.
 
-- **Drop it on the FNS button.** Drop any panel COMP on the FNS button, or
-  anywhere on the Hub window, and pick **Toolbar** from the menu that opens.
-  The COMP receives a self-registering host, is placed after the bar's last
-  entry and appears at once. It stays where it is in your network.
-- **Stamp a host from a script:**
-  `op.FNS.op('FNS_ToolbarRegistry').StampHost(tool, canonical_name='MyTool')`.
-- **Copy the host** out of any shipped tool and repoint it.
+1. Go inside your panel COMP and drop `FNS_ToolbarRegistry.tox` into its
+   network. This copy is the **host**.
+2. Select the host and open **Registration**. Leave **Widget COMP** at
+   `..` for the parent panel and set a unique **Canonical Name**.
+3. Turn on **Displayed** and **Auto-register**. Check **Registration Status**
+   and look for the widget on the bookmark bar.
+4. Save the panel with its host inside. The first host to load creates the
+   shared registry in `/sys/FNS_Registries` if needed. Other tools join it.
 
-A host is a small copy of this registry living inside the tool. **Widget COMP**
-names the panel to publish (the host's parent by default), **Canonical Name**
-gives it a unique name, and **Auto-register** keeps it published for as long
-as the tool exists. The host registers when it loads. In a project that has
-no registry yet, the first host to load installs one in `/sys`, reachable as
-`op.FNS_TOOLBARREGISTRY`; when two versions meet, the newer one takes over and
-keeps every registration.
+**With the full FNSTools toolkit**, you can also drop the panel on the FNS
+button or Hub window and pick **Toolbar**. Hub puts the host inside the panel
+for you. The equivalent toolkit script is
+`op.FNS.op('FNS_ToolbarRegistry').StampHost(tool, canonical_name='MyTool')`.
 
 Building the widget:
 

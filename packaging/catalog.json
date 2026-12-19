@@ -431,7 +431,7 @@
   },
   "FNS_ConfigRegistry": {
    "category": "Core",
-   "description": "Settings persistence registry: one aggregated JSON in the user palette, so preferences follow you across projects and survive updates. The raw master, promoted to /sys."
+   "description": "Keep a tool's settings in the project. With the full FNSTools toolkit, you can also share preferences across projects and preserve them through updates."
   },
   "FNS_Console": {
    "category": "Core",
@@ -493,7 +493,7 @@
   },
   "FNS_HubRegistry": {
    "category": "Core",
-   "description": "The registry behind Hub's tab bar: tools contribute native panels, viewers or parameter pages as hub tabs. The raw master, promoted to /sys."
+   "description": "Register a panel, operator viewer or parameter page as a Hub tab from inside your tool. The DevKit includes the registry. The full toolkit supplies the Hub window."
   },
   "FNS_HydroHomie": {
    "category": "Miscellaneous",
@@ -511,7 +511,7 @@
   },
   "FNS_MainMenuRegistry": {
    "category": "Core",
-   "description": "TD main-menu surface registry, including project-name display. The raw master, promoted to /sys."
+   "description": "Add a control or project name to TouchDesigner's main menu bar. Place the registry inside your panel and choose a side or anchor on the Registration page."
   },
   "FNS_MediaBrowser": {
    "category": "Project",
@@ -537,7 +537,7 @@
   },
   "FNS_NavbarRegistry": {
    "category": "Core",
-   "description": "The pane-bar surface registry. The raw master, promoted to /sys; clone it to add your own pane-bar widgets."
+   "description": "Put a widget on every pane bar. Drop the registry inside your panel and choose a side on the Registration page. Each pane gets its own copy of the widget."
   },
   "FNS_OpenExt": {
    "category": "Developer",
@@ -561,7 +561,7 @@
   },
   "FNS_OpMenuRegistry": {
    "category": "Core",
-   "description": "OP Create dialog surface registry: search words, row decorations, right-click items, filter stages. The raw master, promoted to /sys."
+   "description": "Add a panel to the OP Create dialog with custom parameters. Use callbacks for search aliases, row decorations, right-click actions, filters and alternative operators."
   },
   "FNS_OpTemplates": {
    "category": "Network",
@@ -762,7 +762,7 @@
   },
   "FNS_TimelineRegistry": {
    "category": "Core",
-   "description": "Publish a widget into TouchDesigner's timeline bar: transport controls beside the stock ones, an entry on the time-properties block, or a full-width strip in the frame-ruler band that gets its own row."
+   "description": "Add a backdrop behind TouchDesigner's frame ruler, buttons beside the playback controls or a panel in the Animation Editor's graph heading. Each backdrop gets its own row."
   },
   "FNS_PaneSearchRegistry": {
    "category": "Core",
@@ -786,7 +786,7 @@
   },
   "FNS_ToolbarRegistry": {
    "category": "Core",
-   "description": "The toolbar surface registry and mirror rail. The raw master, promoted to /sys; clone it to put your own tools on the bar."
+   "description": "Put a live control on TouchDesigner's bookmark bar. Drop the registry inside your panel and turn on Auto-register. The first host starts the shared registry."
   },
   "FNS_Updater": {
    "category": "Core",

@@ -106,6 +106,13 @@
   pointer-events: auto;
 }
 
+/* Leave the brand room as the full set of links approaches the drawer
+   breakpoint. Site and landing styles load after this shared sheet. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  header.site nav.site-nav { gap: clamp(11px, 10vw - 80px, 28px); }
+  header.site nav.site-nav .btn { padding-inline: 10px; }
+}
+
 @media (max-width: 900px) {
   .nav-toggle {
     display: flex;
@@ -123,9 +130,10 @@
     min-width: 0;
   }
 
-  nav.site-nav {
+  header.site nav.site-nav {
+    --drawer-top: 72px;
     position: fixed;
-    top: 57px;
+    top: var(--drawer-top);
     left: 0;
     right: 0;
     z-index: 9;
@@ -138,8 +146,8 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border, #262626);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    max-height: calc(100vh - 57px);
-    max-height: calc(100dvh - 57px);
+    max-height: calc(100vh - var(--drawer-top));
+    max-height: calc(100dvh - var(--drawer-top));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     transform: translateY(-8px);
@@ -149,7 +157,7 @@
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
 
-  nav.site-nav.is-open {
+  header.site nav.site-nav.is-open {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
@@ -193,6 +201,8 @@
   header.site .site-inner {
     padding: 12px 16px;
   }
+
+  header.site nav.site-nav { --drawer-top: 64px; }
 
   .hero {
     padding: 48px 0 36px;

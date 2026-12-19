@@ -14,6 +14,8 @@ website/content/patreon.html /patreon/ prose, a fragment       (hand-written)
 website/content/about.html  /about/ prose, a fragment          (hand-written)
 website/content/family.json the other Function Store products  (curated)
 website/content/guides/*.md guides and reference pages, one per file (hand-written)
+website/content/dev/       DevKit guide, registry examples and SVG illustrations
+website/dev/               GENERATED — gitignored, built from content/dev/
 website/docs/              GENERATED — gitignored, built on every deploy
 website/get/               GENERATED — gitignored, the online configurator
 website/patreon/           GENERATED — gitignored, from content/patreon.html
@@ -94,6 +96,71 @@ Each links to the next one down and the deep page links back up, so a
 reader can stop at any rung. The internal record behind the deep page is
 `docs/ArchitectureResearch.md`. Guides are not in the CMS; edit the
 markdown.
+
+## Developer kit
+
+`/dev/` is the standalone registry guide. Edit `content/dev/page.html` for the
+walkthrough and concepts, `registries.json` for the entries, `workspace.svg`
+for the **All mods** view and `art.svg` for the individual illustrations and
+shared controls. All visuals are mockups of TouchDesigner’s interface.
+Each registry has an `examples` array. The first example keeps the registry’s
+permalink, so `FNS_ToolbarRegistry` becomes `/dev/#toolbar`, `icon-toolbar` and
+`example-toolbar`. Package pages link back to these IDs.
+
+To add a view, give each example a short `label` and each additional one
+an `id`. For example, `meter` adds `/dev/#toolbar-meter` and needs an SVG
+group called `example-toolbar-meter`. Put `data-focus=""` on the highlighted
+rectangle in editor coordinates so the enlarged view scrolls to it. Each
+view carries its own caption, tip and optional Python walkthrough. OP Create
+views can also include `callback` code for the tool’s callbacks DAT.
+
+The hero opens in **Individual** mode. Its picker follows the order of
+`registries.json` and uses the same drawings as the registry explorer.
+The hero, quick start and explorer share the selection. The drawing links to
+that example in the explorer. **View setup** opens the matching walkthrough,
+for example `/dev/#quickstart-timeline-transport`. The general
+`/dev/#quickstart` link still opens the toolbar button on a fresh visit.
+
+For **All mods**, wrap the matching control in `workspace.svg` in a link such as
+`<a href="#toolbar-meter">` and give its highlight rectangle the class
+`ws-hit`. The builder checks for exactly one link per example, adds the
+accessible names and generates the text index below the drawing. The
+tool COMP and Hub manager tabs link to the quick start and managers
+section. The same links work in the enlarged view and without script.
+
+Each example’s `quickStart` supplies its `title`, `prepare`, `configure` and
+`check` instructions. Its `crop` is an SVG viewBox within the 640 × 314
+editor. Include the highlighted control and enough of its surroundings to
+show where it sits. An optional `tool` overrides the parent name `my_tool`.
+For OP Create callbacks, the builder supplies the configuration step from
+`callback`. The two Python-only walkthroughs use `method` for the extension
+method name and `panel` when the method needs a child panel.
+
+The quick start and explorer both use an example’s `parameters` object for
+the host’s Registration page. Supply TD parameter names and menu values, e.g.
+`{"Zone": "transport", "Barwidth": 90}`. The builder reads the labels from
+`packaging/parameters.json`, supplies `Comp` = `..` and `Canonicalname` =
+`my_tool` unless overridden, and keeps the mockup in TouchDesigner’s parameter
+order. The explorer lists the registration toggle last. Omit
+`parameters` for commands and corner panels, which use other APIs.
+
+The manager demo at `/dev/#managers` reuses the button and meter from
+`example-toolbar-meter`. Keep its checkbox values in sync with the two
+toolbar registration names. Each toggle updates the mockup and the final
+line of the copyable Python example.
+
+`tools/build-dev.mjs` renders all entries, Python examples and the two
+`latest/FNSTools-DevKit.zip` links into the HTML. The expandable lists read
+the same `feature_list` as the package pages, with `authors: true` entries
+first. The build validates each link against published docs. `dev.js` adds
+keyboard navigation and switches between examples. With JavaScript off
+the links jump to the same articles and examples, all visible. Styles live
+in `dev.css`.
+
+Run `npm run build` here to generate `dev/index.html` from the public site
+inputs. In a development checkout with the registry sources and release
+docs, `python tests/test_devkit.py` from the repo root also checks the
+examples against the extensions and the contents of the ZIP.
 
 ## Features
 

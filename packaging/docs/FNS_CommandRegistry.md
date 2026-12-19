@@ -84,9 +84,9 @@ when you type into a palette. There is nothing to set up.
 
 ## How to use it
 
-- It comes with the toolkit's core, promoted to `/sys` with the global
-  shortcut `op.FNS_COMMANDREGISTRY`. The launcher's companion carries the
-  same copy, so running the launcher over a session brings one too.
+- Drop `FNS_CommandRegistry.tox` from the [DevKit](/dev/#command) into your
+  project to start the shared registry. The full toolkit and the launcher's
+  companion also supply it. The global shortcut is `op.FNS_COMMANDREGISTRY`.
 - To run commands, open a consumer: the CommandPalette inside TouchDesigner,
   or the launcher's tray palette, where `>` lists commands and `?` lists
   tools.
@@ -113,14 +113,18 @@ the other.
 
 A project can hold any subset. A tool alone announces into nothing and
 works as before; the registry alone serves the built-ins to nobody; a palette
-alone opens with no tool commands to list. The registry reaches a project two
-ways, as this core package and inside the launcher's companion, and a project
-with both sees a single registry, since the newer copy wins and the other is
-set aside. Favourites, hidden commands and presets are one machine-wide file
+alone opens with no tool commands to list. A project with several copies
+of CommandRegistry uses the newest one. Favourites, hidden commands and presets are one machine-wide file
 that both consumers read and write, keyed by tool name and command id, so
 curation made in one shows in the other.
 
 ## How tools are found
+
+**With the [DevKit](/dev/#command)**, the registry starts on load. Commands
+are the exception to the embedded host workflow. There is no **Registration**
+page for publishing actions. Tools declare commands through code or the
+separate [CommandKit](/docs/fns-commandkit/). To browse them, use a consumer
+such as [CommandPalette](/docs/fns-commandpalette/), also a separate package.
 
 Discovery works by tag. A tool that declares commands is tagged
 `fnscommands`, so a registry that arrives later, or is replaced by a newer

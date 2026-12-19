@@ -1,6 +1,6 @@
 ---
 package: FNS_HubRegistry
-summary: 'The registry behind Hub''s tab bar: tools contribute native panels, viewers or parameter pages as hub tabs. The raw master, promoted to /sys.'
+summary: 'Register panels, viewers or parameter pages as Hub tabs from your tool. The DevKit includes HubRegistry. The Hub window comes with FNSTools.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -23,7 +23,7 @@ feature_list:
     does: 'Hiding a tab is written back to its tool''s Shown in Hub parameter, so it stays hidden across projects until you show it again.'
   - name: Contribute a tab through a host
     anchor: for-tool-authors
-    does: 'A host copy names the tab: the tool''s own panel, a panel inside the tool, or an OP Viewer of a DAT, CHOP, TOP, SOP, POP or MAT.'
+    does: 'Register a tab with Show in Hub on the DevKit host. The full toolkit supplies the Hub window that displays the tab.'
     authors: true
   - name: Parameter page tabs
     anchor: for-tool-authors
@@ -56,9 +56,9 @@ so the tabs you see are exactly the tools you have installed.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. Everything
-you do with it happens in Hub (left-click the **FNS** button at the right end
-of the main-menu bar):
+The DevKit can register a tab in a project that has no Hub window yet.
+To view the tab, install the **full FNSTools toolkit** and left-click its
+**FNS** button at the right end of the main-menu bar.
 
 - **Reorder:** drag a tab onto another tab.
 - **Docs and settings:** right-click a tab. *Parameters* opens the owning
@@ -78,14 +78,16 @@ active tab roam with your settings.
 
 ## For tool authors
 
-A tool that wants a hub tab ships a small host copy of this registry and
-registers itself on load, the same shape as a toolbar or navbar entry. To get
-one:
+**With the [DevKit](/dev/#hub)**, drop `FNS_HubRegistry.tox` inside your
+tool COMP. On the host's **Registration** page, turn on **Show in Hub**
+to register and **Shown in Hub** to make the tab visible. Save the tool
+with its host inside. The host starts the shared registry when needed.
+It can register the tab before you install Hub.
 
-- Drop the panel COMP on the FNS button, or anywhere on the Hub window, and
-  pick **Hub tab**.
-- Or stamp it: `op.FNS.op('FNS_HubRegistry').StampHost(tool, canonical_name='mytool')`.
-- Or copy the host out of any shipped tool.
+**With the full FNSTools toolkit**, you can also drop a panel on the FNS
+button or Hub window and pick **Hub tab**. To automate this with the
+toolkit installed, use
+`op.FNS.op('FNS_HubRegistry').StampHost(tool, canonical_name='mytool')`.
 
 The host's Registration page names the tab. **Tool COMP** is the contributing
 tool (the host's parent by default), and **Canonical Name** a unique name made
@@ -101,9 +103,9 @@ of letters, digits, `_` and `-`. What the tab shows:
 **Tab Parameters** wins over **Tab Content**. **Help URL** adds the
 *Documentation* item to the tab's right-click menu.
 
-A mirror shows a panel at the panel's own size. To make a tool panel fill the
-tab area, bind its width and height to `op.FNS.op('FNS_Hub/panel/tabs')`, with
-the panel's standalone size as the fallback when there is no hub.
+A mirror shows a panel at the panel's own size. In the full toolkit, you
+can size the panel to match `op.FNS.op('FNS_Hub/panel/tabs')`. Keep the
+panel's standalone size as the fallback when Hub is absent.
 
 From Python, `op.FNS_HUBREGISTRY.RegisterTab(comp, 'mytool', content=panel,
 label='My Tool', order=50)` does the same. The full signature:

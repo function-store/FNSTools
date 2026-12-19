@@ -1,6 +1,6 @@
 ---
 package: FNS_NavbarRegistry
-summary: 'The pane-bar surface registry. The raw master, promoted to /sys; clone it to add your own pane-bar widgets.'
+summary: 'Put a widget on every pane bar by dropping NavbarRegistry inside your tool and choosing a side on its Registration page.'
 features:
   - name: Why use it
     anchor: why-use-it
@@ -14,16 +14,16 @@ feature_list:
     does: 'Registered widgets are placed in every pane bar TouchDesigner has open and in the default bar new panes start from, so they show in panes you open later too.'
   - name: Navbar layout in Hub
     anchor: how-to-use-it
-    does: 'Hub''s Navbar tab reorders pane-bar items, flips them between the left and right side, groups them and shows or hides them.'
+    does: 'In the full toolkit, Hub''s Navbar tab lets you reorder, group and hide items, or move them between sides.'
   - name: Layout follows you
     anchor: how-to-use-it
-    does: Your pane-bar arrangement is saved with your settings and comes with you to every project.
+    does: 'The full toolkit can share your pane-bar arrangement across projects. DevKit hosts keep their settings in the project.'
   - name: Panel COMP to navbar package
     anchor: for-tool-authors
-    does: Dropping any panel COMP on the FNS button registers it as its own self-installing navbar package.
+    does: 'With the full toolkit, drop a panel COMP on the FNS button and pick Navbar. In the DevKit, put the registry inside the panel yourself.'
   - name: Host copy registration
     anchor: for-tool-authors
-    does: 'A tool that wants a pane-bar widget ships a host copy of this registry, picks a side and a kind, and registers on load.'
+    does: 'Drop the registry inside the panel, choose Navbar Side and Item Kind on Registration and turn on Auto-register.'
     authors: true
   - name: Widget copy in each pane
     anchor: for-tool-authors
@@ -50,8 +50,9 @@ including the ones you open later.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. You arrange
-the pane bar from [Hub](/docs/fns-hub/):
+In the DevKit, use **Registration** on your embedded registry to position
+your own widget. The **full FNSTools toolkit** also lets you arrange the
+whole pane bar from [Hub](/docs/fns-hub/).
 
 1. Left-click the **FNS** button at the right end of the main-menu bar and pick
    the **Navbar** tab.
@@ -67,15 +68,11 @@ A tool's own **Registry** page carries **Navbar Order**, **Navbar Side** and
 
 ## For tool authors
 
-The quickest way to put your own panel on the pane bar is to drop the panel
-COMP on the FNS button and pick **Navbar** from the menu. It gets a
-self-registering host and becomes its own self-installing navbar package. A
-COMP that should also go on the toolbar is dropped a second time.
-
-A tool that ships a pane-bar widget carries a host copy of this registry and
-registers on load. The host publishes its **Widget COMP** (the host's parent
-by default) under a unique **Canonical Name**, and **Auto-register** keeps it
-published. Two settings are particular to the pane bar:
+**With the [DevKit](/dev/#navbar)**, drop `FNS_NavbarRegistry.tox` inside
+your panel COMP. This host creates the shared registry on load if needed.
+Open its **Registration** page, leave **Widget COMP** at `..` for the parent
+panel, set a unique **Canonical Name** and enable **Auto-register**.
+Keep the host inside the panel when you save it.
 
 - To choose where it docks, set **Navbar Side**: left of the path area, after
   TouchDesigner's own left-hand icons, or right of it, before TouchDesigner's
@@ -85,6 +82,9 @@ published. Two settings are particular to the pane bar:
   panel outside the flow, such as a click-through layer over the path cells:
   it is shown and hidden but never reordered. *Logic* is a non-panel COMP that
   only needs a running copy inside every pane bar.
+
+**With the full FNSTools toolkit**, you can also drop the panel on the FNS
+button and pick **Navbar**. Hub adds the host for you.
 
 The global registry lives in `/sys` as `op.FNS_NAVBARREGISTRY`. From Python:
 

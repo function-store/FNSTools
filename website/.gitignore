@@ -7,6 +7,7 @@
 # Run `npm run build` locally when you want to preview; the result stays
 # out of git by design.
 /docs/
+/dev/
 /get/
 /patreon/
 /plus/

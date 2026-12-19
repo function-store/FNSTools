@@ -65,8 +65,9 @@ disappear with the last.
 
 ## How to use it
 
-The registry is part of the toolkit's core and installs with it. Once a tool
-contributes a tab, the strip appears above the palette list:
+With the [DevKit](/dev/#palette), [put the host inside your tool](#for-tool-authors)
+and enable **Expose in Palette** on its **Registration** page.
+When a tool contributes a tab, the strip appears above the palette list:
 
 - Click a tab to show that tool's panel, and **Palette** to get the stock list
   back.
@@ -83,9 +84,13 @@ every open from whatever is registered.
 
 ## For tool authors
 
-A tool that wants a palette tab ships a small host copy of this registry, the
-same shape as a toolbar or navbar entry. Drop the panel COMP on the FNS button
-and pick **Palette tab**, or copy a host out of a shipped tool.
+**With the [DevKit](/dev/#palette)**, drop `FNS_PaletteRegistry.tox`
+inside your tool. Open **Registration** on this host and enable **Expose
+in Palette** and **Shown in Palette**. Save the host with your tool. It
+starts the shared registry if needed.
+
+**With the full FNSTools toolkit**, you can also drop a panel COMP on the
+FNS button and pick **Palette tab**. Hub adds the host for you.
 
 The host's Registration page names the tab. It belongs to the **Tool COMP**
 (the host's parent by default) and shows the **Tab Panel** (the tool itself
